@@ -109,6 +109,19 @@ p { margin: 0 0 1em; }
   .mock { transform: none; max-width: 460px; }
 }
 
+/* Scroll reminder */
+.scroll-cue { display: flex; flex-direction: column; align-items: center; gap: 6px; width: max-content; max-width: 100%; margin: 44px auto 0; text-decoration: none; color: var(--brand-dark); font-weight: 700; font-size: 16px; background: #fff; border: 1.5px solid var(--brand-200); padding: 12px 22px 10px; border-radius: 999px; box-shadow: var(--shadow); text-align: center; }
+.scroll-cue:hover { background: var(--brand-50); }
+.scroll-cue-inline { margin-top: 0; }
+.scroll-arrow { font-size: 22px; line-height: 1; animation: cue-bounce 1.6s ease-in-out infinite; }
+@keyframes cue-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .scroll-arrow { animation: none; } }
+.scroll-cue-mobile { display: none; }
+@media (max-width: 900px) {
+  .scroll-cue-mobile { display: flex; margin: 26px 0 0; width: 100%; }
+  .scroll-cue-desktop { display: none; }
+}
+
 /* ---------- Cards and grids ---------- */
 .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
 .grid { display: grid; gap: 20px; }
