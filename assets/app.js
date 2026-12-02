@@ -160,3 +160,33 @@ function grToast(msg) {
 function grOptions(list, selected) {
   return list.map(function (v) { return '<option' + (v === selected ? ' selected' : '') + '>' + grEsc(v) + '</option>'; }).join('');
 }
+
+/* ---------- Seasonal banner (switches itself by date) ---------- */
+(function seasonBar() {
+  const el = document.getElementById('season-bar');
+  if (!el) return;
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  function nthSunday(y, m, n) { const f = new Date(y, m, 1); return new Date(y, m, 1 + ((7 - f.getDay()) % 7) + (n - 1) * 7); }
+  function easter(y) {
+    const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+    const h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+    return new Date(y, Math.floor((h + l - 7 * m + 114) / 31) - 1, ((h + l - 7 * m + 114) % 31) + 1);
+  }
+  // Each holiday's banner shows for this many days before it.
+  const list = [];
+  [today.getFullYear(), today.getFullYear() + 1].forEach(function (y) {
+    list.push({ key: 'valentines', icon: '💝', name: "Valentine's Day", date: new Date(y, 1, 14), window: 30, line: 'Find something thoughtful for your favorite person.' });
+    list.push({ key: 'easter', icon: '🐣', name: 'Easter', date: easter(y), window: 25, line: 'Easter basket ideas the kids will love.' });
+    list.push({ key: 'mothersday', icon: '💐', name: "Mother's Day", date: nthSunday(y, 4, 2), window: 25, line: "Don't let Mom's day sneak up on you." });
+    list.push({ key: 'fathersday', icon: '👔', name: "Father's Day", date: nthSunday(y, 5, 3), window: 25, line: 'Gift ideas Dad will actually use.' });
+    list.push({ key: 'christmas', icon: '🎄', name: 'Christmas', date: new Date(y, 11, 25), window: 55, line: 'Get ideas for everyone on your list.' });
+  });
+  const now = list.filter(function (h) { const away = Math.round((h.date - today) / 86400000); h.away = away; return away >= 0 && away <= h.window; })
+    .sort(function (a, b) { return a.away - b.away; })[0];
+  if (!now) return;
+  const when = now.away === 0 ? 'is today!' : now.away === 1 ? 'is tomorrow!' : 'is in ' + now.away + ' days.';
+  el.className = 'season';
+  el.innerHTML = '<div class="container"><span>' + now.icon + ' <b>' + now.name + ' ' + when + '</b> <span class="season-line">' + now.line + '</span></span>' +
+    '<a href="gifts.html?holiday=' + now.key + '">Shop ' + now.name + ' ideas</a>' +
+    '<a class="season-2" href="index.html#signup">Remind me every year</a></div>';
+})();

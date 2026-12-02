@@ -12,6 +12,7 @@
 
 <div class="disclosure-bar">As an Amazon Associate we earn from qualifying purchases. It never costs you extra.</div>
 <header id="site-header"></header>
+<div id="season-bar"></div>
 
 <main>
   <section class="page-hero">
@@ -45,7 +46,24 @@
 
     <div class="card center" style="margin:36px 0" id="moreBox"></div>
 
-    <div class="cta-band" style="margin-bottom:72px">
+    <div class="capture" id="captureBox">
+      <div class="capture-text">
+        <span class="eyebrow">Free reminder</span>
+        <h2 id="captureTitle">Want ideas like these 7 days before their birthday?</h2>
+        <p class="muted" style="margin:0">Add them now. We'll email you matched gift ideas every year, right on time.</p>
+      </div>
+      <form class="capture-form" id="captureForm" novalidate>
+        <div><label for="cName">Their name</label><input id="cName" type="text" maxlength="60" placeholder="Emma"></div>
+        <div class="row">
+          <div><label for="cMonth">Month</label><select id="cMonth"><option value="">Month</option></select></div>
+          <div><label for="cDay">Day</label><select id="cDay"><option value="">Day</option></select></div>
+        </div>
+        <button class="btn btn-block" type="submit" style="margin-top:14px">Remind me 7 days before</button>
+        <div class="hint center" id="cMsg">Free. Zero spam. Unsubscribe anytime.</div>
+      </form>
+    </div>
+
+    <div class="cta-band" id="ctaBand" style="margin-bottom:72px">
       <div>
         <h2>Never be late with a gift again</h2>
         <p>Free reminders a week before every birthday, anniversary and holiday.</p>
@@ -186,6 +204,23 @@
       }).join('') + '</div>';
     $('wishBox').classList.remove('hidden');
   }
+
+  // Turn browsers into subscribers (hidden for people who came from a reminder email)
+  const fromEmail = ['reminder', 'holiday'].indexOf(q.get('utm_source')) > -1;
+  if (fromEmail) $('captureBox').classList.add('hidden'); else $('ctaBand').classList.add('hidden');
+  $('cMonth').insertAdjacentHTML('beforeend', GR.MONTHS.map(function (m, i) { return '<option value="' + (i + 1) + '">' + m + '</option>'; }).join(''));
+  for (let d = 1; d <= 31; d++) $('cDay').insertAdjacentHTML('beforeend', '<option value="' + d + '">' + d + '</option>');
+  function updateCapture() {
+    const n = $('cName').value.trim();
+    $('captureTitle').textContent = n ? 'Want ideas like these 7 days before ' + n + "'s birthday?" : 'Want ideas like these 7 days before their birthday?';
+  }
+  $('cName').addEventListener('input', updateCapture);
+  $('captureForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const n = $('cName').value.trim(), m = $('cMonth').value, d = $('cDay').value;
+    if (!n || !m || !d) { $('cMsg').textContent = 'Add their name, month and day.'; $('cMsg').style.color = 'var(--err)'; return; }
+    location.href = 'index.html?' + grQuery({ p: n, m: m, d: d, i: fInterest.value.trim(), rel: fRel.value, b: fBudget.value }) + '#signup';
+  });
 
   [fRel, fAge, fInterest, fBudget, fHoliday].forEach(function (el) { el.addEventListener('input', render); });
   fHoliday.addEventListener('change', function () {

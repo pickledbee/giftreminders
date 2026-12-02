@@ -13,6 +13,7 @@
 <body>
 
 <header id="site-header"></header>
+<div id="season-bar"></div>
 
 <main>
   <!-- HERO -->
@@ -31,7 +32,7 @@
           <span><i class="check">✓</i> 2-minute setup</span>
           <span><i class="check">✓</i> Unsubscribe anytime</span>
         </div>
-        <a class="scroll-cue scroll-cue-mobile" href="#how">
+        <a class="scroll-cue-link scroll-cue-mobile" href="#how">
           <span>Scroll down for more amazing features</span>
           <span class="scroll-arrow" aria-hidden="true">↓</span>
         </a>
@@ -78,6 +79,13 @@
           <div class="step-num">3</div>
           <h3>Pick a gift in minutes</h3>
           <p class="muted">One tap opens ideas matched to that exact person, already filtered for you.</p>
+        </div>
+      </div>
+      <div class="key-panel">
+        <div class="icon">🔑</div>
+        <div>
+          <h3>No password to remember</h3>
+          <p>Every email includes your private <b>My Reminders</b> link. Tap it to edit wish lists, save gift history, turn holiday emails on or off, or remove someone in seconds. The link is private to you, so there is nothing to log into.</p>
         </div>
       </div>
     </div>
@@ -156,7 +164,12 @@
           </div>
 
           <button type="submit" class="btn btn-lg btn-block" id="submitBtn">Start my free reminders</button>
-          <p class="hint center">By signing up you agree to get reminder emails. Unsubscribe anytime.</p>
+          <div class="reassure">
+            <span>🔒 Zero spam. Only emails about your dates.</span>
+            <span>🙅 Never sold or shared</span>
+            <span>👋 Unsubscribe in one click</span>
+          </div>
+          <p class="founder">Made in Wisconsin by a dad of three.</p>
           <div id="formMsg" class="alert hidden" role="status"></div>
         </form>
 
@@ -286,6 +299,10 @@
     banner.textContent = '💌 ' + from + ' invited you to get a reminder before ' + q.get('p') + "'s " + (q.get('o') || 'birthday').toLowerCase() + '. Just add your name and email.';
     banner.classList.remove('hidden');
     addPerson({ person: q.get('p'), occasion: q.get('o'), month: q.get('m'), day: q.get('d'), year: q.get('y'), interests: q.get('i'), relationship: 'Grandchild' });
+  } else if (q.get('p') || q.get('m')) {
+    addPerson({ person: q.get('p'), month: q.get('m'), day: q.get('d'), interests: q.get('i'), relationship: q.get('rel') || 'Child' });
+    const b = peopleEl.querySelector('.p-budget');
+    if (q.get('b') && GR.BUDGETS.indexOf(q.get('b')) > -1) b.value = q.get('b');
   } else {
     addPerson();
   }
