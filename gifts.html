@@ -3,225 +3,200 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gift Ideas - Gift Reminders</title>
-<meta name="description" content="Gift ideas picked by age, interest, relationship and budget.">
-<style>
-  :root { --purple:#7c3aed; --purple-dark:#5b21b6; --soft:#f5f3ff; --ink:#111827; --gray:#6b7280; --line:#e5e7eb; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:Arial, Helvetica, sans-serif; color:var(--ink); background:#fff; line-height:1.5; }
-  .wrap { max-width:900px; margin:0 auto; padding:0 20px; }
-  .disclose { background:#fef9c3; color:#854d0e; font-size:13px; text-align:center; padding:8px 12px; }
-  header { background:var(--soft); padding:36px 0 30px; text-align:center; }
-  .brand { color:var(--purple); font-weight:bold; letter-spacing:2px; font-size:14px; text-decoration:none; }
-  h1 { font-size:30px; margin:10px 0 6px; line-height:1.2; }
-  .sub { color:#374151; font-size:17px; margin:0; }
-  .filters { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:24px 0 6px; }
-  .filters label { font-size:12px; font-weight:bold; color:var(--gray); display:block; margin-bottom:4px; text-align:left; }
-  .filters input, .filters select { width:100%; padding:10px; font-size:15px; border:1px solid #d1d5db; border-radius:10px; background:#fff; }
-  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:28px 0; }
-  .gift { border:1px solid var(--line); border-radius:16px; padding:20px; display:flex; flex-direction:column; }
-  .emoji { font-size:34px; line-height:1; }
-  .gift h3 { font-size:18px; margin:12px 0 6px; }
-  .gift p { font-size:14px; color:#4b5563; margin:0 0 16px; flex:1; }
-  .tag { display:inline-block; font-size:12px; background:var(--soft); color:var(--purple-dark); padding:3px 9px; border-radius:20px; margin:0 4px 10px 0; }
-  .buy { display:block; text-align:center; background:var(--purple); color:#fff; text-decoration:none; font-weight:bold; padding:12px; border-radius:10px; }
-  .buy:hover { background:var(--purple-dark); }
-  .search-box { text-align:center; background:var(--soft); border-radius:16px; padding:24px; margin-bottom:30px; }
-  .search-box a { color:var(--purple); font-weight:bold; font-size:17px; }
-  .cta { text-align:center; margin:10px 0 40px; }
-  .cta a { display:inline-block; background:#fff; border:2px solid var(--purple); color:var(--purple); padding:12px 22px; border-radius:12px; font-weight:bold; text-decoration:none; }
-  footer { border-top:1px solid var(--line); padding:24px 0 40px; font-size:13px; color:var(--gray); text-align:center; }
-  footer a { color:var(--gray); }
-  @media (max-width:760px) { .grid { grid-template-columns:1fr 1fr; } .filters { grid-template-columns:1fr 1fr; } }
-  @media (max-width:480px) { .grid { grid-template-columns:1fr; } h1 { font-size:25px; } }
-</style>
+<title>Gift Ideas by Age, Interest and Budget | Gift Reminders</title>
+<meta name="description" content="Find the right gift fast. Gift ideas matched by age, interests, relationship, budget and holiday.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
-<div class="disclose">As an Amazon Associate I earn from qualifying purchases. It costs you nothing extra.</div>
+<div class="disclosure-bar">As an Amazon Associate we earn from qualifying purchases. It never costs you extra.</div>
+<header id="site-header"></header>
 
-<header>
-  <div class="wrap">
-    <a class="brand" href="index.html">GIFT REMINDERS</a>
-    <h1 id="headline">Gift ideas they will actually love</h1>
-    <p class="sub" id="subline">Pick who it's for and we'll narrow it down.</p>
-    <div class="filters">
-      <div>
-        <label for="fRel">Who is it for?</label>
-        <select id="fRel">
-          <option value="">Anyone</option>
-          <option>Child</option><option>Spouse/Partner</option><option>Mom</option><option>Dad</option>
-          <option>Grandparent</option><option>Grandchild</option><option>Sibling</option><option>Friend</option>
-          <option>Teacher</option><option>Coworker</option>
-        </select>
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow" id="eyebrow">Gift ideas</span>
+      <h1 id="headline" style="font-size:clamp(28px,4vw,44px)">Gift ideas they will actually love</h1>
+      <p class="lead" id="subline" style="margin:0">Tell us a little about them and we'll narrow it down.</p>
+
+      <div class="filters">
+        <div><label for="fRel">Who is it for?</label><select id="fRel"><option value="">Anyone</option></select></div>
+        <div><label for="fAge">Age</label><input id="fAge" type="number" inputmode="numeric" min="0" max="110" placeholder="Any age"></div>
+        <div><label for="fInterest">They love</label><input id="fInterest" type="text" placeholder="LEGO, cooking..."></div>
+        <div><label for="fBudget">Budget</label><select id="fBudget"><option value="">Any budget</option></select></div>
+        <div><label for="fHoliday">Occasion</label><select id="fHoliday"><option value="">Any occasion</option></select></div>
       </div>
+
+      <div class="chip-group"><b>Shop by person</b><div class="chips" id="chipsRel"></div></div>
+      <div class="chip-group"><b>Shop by age</b><div class="chips" id="chipsAge"></div></div>
+      <div class="chip-group"><b>Shop by holiday</b><div class="chips" id="chipsHol"></div></div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div id="wishBox" class="wish-box hidden"></div>
+
+    <div class="results-head">
+      <h2 id="resultsTitle">Top picks</h2>
+      <button class="btn btn-ghost btn-sm" id="clearBtn" type="button">Clear filters</button>
+    </div>
+    <div class="grid grid-3" id="grid"></div>
+
+    <div class="card center" style="margin:36px 0" id="moreBox"></div>
+
+    <div class="cta-band" style="margin-bottom:72px">
       <div>
-        <label for="fAge">Age</label>
-        <input id="fAge" type="number" inputmode="numeric" min="0" max="110" placeholder="Any">
+        <h2>Never be late with a gift again</h2>
+        <p>Free reminders a week before every birthday, anniversary and holiday.</p>
       </div>
-      <div>
-        <label for="fInterest">They love...</label>
-        <input id="fInterest" type="text" placeholder="LEGO, cooking...">
-      </div>
-      <div>
-        <label for="fBudget">Budget</label>
-        <select id="fBudget">
-          <option value="">Any</option>
-          <option>Under $25</option><option>$25-$50</option><option>$50-$100</option><option>$100+</option>
-        </select>
-      </div>
+      <a class="btn btn-lg" href="index.html#signup">Get free reminders</a>
     </div>
   </div>
-</header>
-
-<main class="wrap">
-  <div class="grid" id="grid"></div>
-  <div class="search-box" id="searchBox"></div>
-  <div class="cta"><a href="index.html">Get free reminders before every birthday</a></div>
 </main>
 
-<footer>
-  <div class="wrap">
-    Gift Reminders by Pickled Bee Studios LLC &middot; <a href="index.html">Sign up for reminders</a><br>
-    As an Amazon Associate I earn from qualifying purchases. Prices and availability are set by Amazon.
-  </div>
-</footer>
+<footer id="site-footer"></footer>
 
+<script src="assets/app.js"></script>
+<script src="assets/gifts-data.js"></script>
 <script>
-  /* Your Amazon Associates tracking ID */
-  const AMAZON_TAG = 'bumblepickleb-20';
+  const $ = function (id) { return document.getElementById(id); };
+  const fRel = $('fRel'), fAge = $('fAge'), fInterest = $('fInterest'), fBudget = $('fBudget'), fHoliday = $('fHoliday');
+  const q = new URLSearchParams(location.search);
+  const personName = q.get('name') || '';
+  const wish = (q.get('wish') || '').split('|').map(function (t) { return t.trim(); }).filter(Boolean);
 
-  /*
-    GIFT LIST - add, remove or edit ideas here.
-    q        = what to search on Amazon
-    ages     = [youngest, oldest]
-    rel      = who it fits (leave empty [] for anyone)
-    words    = interests that make it a strong match
-    budget   = which budgets it fits
-  */
-  const GIFTS = [
-    { icon:'🧱', title:'LEGO building set', desc:'Hours of building, then it lives on the shelf.', q:'LEGO sets', ages:[5,14], rel:['Child','Grandchild','Sibling'], words:['lego','building','build','blocks','star wars','minecraft'], budget:['$25-$50','$50-$100','$100+'] },
-    { icon:'🦖', title:'Dinosaur dig kit', desc:'Chip, brush and dig out real-looking fossils.', q:'dinosaur dig kit for kids', ages:[4,10], rel:['Child','Grandchild'], words:['dinosaur','dinosaurs','science','dig','fossils'], budget:['Under $25','$25-$50'] },
-    { icon:'🔬', title:'Kids science kit', desc:'Safe experiments that feel like magic.', q:'science experiment kit for kids', ages:[6,13], rel:['Child','Grandchild'], words:['science','experiments','stem','chemistry','space'], budget:['Under $25','$25-$50'] },
-    { icon:'🎨', title:'Art supply set', desc:'Markers, pencils and paints in one carry case.', q:'kids art supply set', ages:[4,14], rel:['Child','Grandchild'], words:['art','drawing','painting','crafts','coloring'], budget:['Under $25','$25-$50'] },
-    { icon:'⚽', title:'Sports gear', desc:'A good ball and gear for their favorite sport.', q:'kids sports gift', ages:[5,16], rel:['Child','Grandchild','Sibling'], words:['soccer','basketball','football','baseball','sports','hockey'], budget:['Under $25','$25-$50'] },
-    { icon:'🤖', title:'Coding robot', desc:'Learn to code by making a robot move.', q:'coding robot for kids', ages:[7,14], rel:['Child','Grandchild'], words:['robots','coding','tech','stem','computers'], budget:['$50-$100','$100+'] },
-    { icon:'📚', title:'Book box set', desc:'A whole series to binge, no screen needed.', q:'book box set for kids', ages:[6,16], rel:['Child','Grandchild'], words:['reading','books','stories','harry potter'], budget:['$25-$50','$50-$100'] },
-    { icon:'🧩', title:'Family board game', desc:'Something the whole house can play together.', q:'family board games', ages:[6,99], rel:[], words:['games','board games','puzzles','family'], budget:['Under $25','$25-$50'] },
-    { icon:'🎧', title:'Wireless headphones', desc:'For music, games and long car rides.', q:'wireless headphones', ages:[10,70], rel:[], words:['music','gaming','tech','podcasts'], budget:['$25-$50','$50-$100','$100+'] },
-    { icon:'🎮', title:'Video game accessory', desc:'Controller, headset or charging dock.', q:'gaming accessories', ages:[9,45], rel:['Child','Sibling','Spouse/Partner','Friend'], words:['gaming','video games','nintendo','xbox','playstation','minecraft'], budget:['$25-$50','$50-$100'] },
-    { icon:'📷', title:'Instant camera', desc:'Print photos on the spot. Always a hit.', q:'instant camera', ages:[10,60], rel:[], words:['photography','photos','camera','art'], budget:['$50-$100'] },
-    { icon:'🧸', title:'Plush animal', desc:'Soft, cuddly, and easy to love.', q:'plush stuffed animal', ages:[0,8], rel:['Child','Grandchild'], words:['animals','stuffed animals','cuddly'], budget:['Under $25'] },
-    { icon:'🚂', title:'Toddler activity toy', desc:'Bright, sturdy and good for little hands.', q:'toddler learning toys', ages:[1,4], rel:['Child','Grandchild'], words:['trains','cars','toddler','learning'], budget:['Under $25','$25-$50'] },
-    { icon:'🎻', title:'Music practice gear', desc:'Music stand, metronome or a beginner instrument.', q:'music gifts for musicians', ages:[7,99], rel:[], words:['music','violin','piano','guitar','band','singing'], budget:['Under $25','$25-$50','$50-$100'] },
-    { icon:'☕', title:'Coffee lover set', desc:'Good beans, a nice mug, or a pour-over kit.', q:'coffee lover gift set', ages:[18,99], rel:['Mom','Dad','Spouse/Partner','Grandparent','Friend','Teacher','Coworker'], words:['coffee','tea','mornings'], budget:['Under $25','$25-$50'] },
-    { icon:'🍳', title:'Kitchen upgrade', desc:'A tool they would never buy for themselves.', q:'kitchen gadgets gift', ages:[18,99], rel:['Mom','Dad','Spouse/Partner','Grandparent','Friend'], words:['cooking','baking','kitchen','food','grilling'], budget:['$25-$50','$50-$100','$100+'] },
-    { icon:'🔥', title:'Grilling set', desc:'Tools, rubs and a meat thermometer.', q:'grilling gift set', ages:[18,99], rel:['Dad','Spouse/Partner','Grandparent','Friend'], words:['grilling','bbq','cooking','smoking'], budget:['$25-$50','$50-$100'] },
-    { icon:'🌱', title:'Garden kit', desc:'Seeds, tools and a fresh start.', q:'gardening gift set', ages:[16,99], rel:['Mom','Dad','Grandparent','Friend','Teacher'], words:['gardening','plants','flowers','outdoors'], budget:['Under $25','$25-$50'] },
-    { icon:'🕯️', title:'Cozy night in', desc:'Candle, soft blanket and slippers.', q:'cozy gift basket for women', ages:[16,99], rel:['Mom','Spouse/Partner','Grandparent','Friend','Sibling'], words:['relaxing','cozy','reading','self care','spa'], budget:['$25-$50','$50-$100'] },
-    { icon:'💆', title:'Spa day at home', desc:'Bath set, massager or a weighted blanket.', q:'spa gift set', ages:[16,99], rel:['Mom','Spouse/Partner','Sibling','Friend'], words:['spa','self care','relaxing','bath'], budget:['$25-$50','$50-$100'] },
-    { icon:'🎣', title:'Fishing gear', desc:'Tackle box, lures or a new rod.', q:'fishing gifts for men', ages:[12,99], rel:['Dad','Grandparent','Spouse/Partner','Child','Friend'], words:['fishing','outdoors','lake','ice fishing'], budget:['$25-$50','$50-$100'] },
-    { icon:'🦌', title:'Hunting gear', desc:'Hand warmers, a headlamp or a good knife.', q:'hunting gifts', ages:[14,99], rel:['Dad','Grandparent','Spouse/Partner','Friend'], words:['hunting','deer','outdoors','camping'], budget:['$25-$50','$50-$100','$100+'] },
-    { icon:'⛺', title:'Camping essentials', desc:'Lantern, hammock or a camp cooking kit.', q:'camping gifts', ages:[10,99], rel:[], words:['camping','hiking','outdoors','nature'], budget:['$25-$50','$50-$100'] },
-    { icon:'🏃', title:'Fitness tracker', desc:'Counts steps, sleep and workouts.', q:'fitness tracker', ages:[12,99], rel:[], words:['running','fitness','gym','walking','health'], budget:['$50-$100','$100+'] },
-    { icon:'🧘', title:'Yoga starter set', desc:'Mat, blocks and a strap.', q:'yoga starter kit', ages:[14,99], rel:[], words:['yoga','fitness','stretching','pilates'], budget:['$25-$50'] },
-    { icon:'📖', title:'Kindle or e-reader', desc:'A whole library in one small device.', q:'kindle e-reader', ages:[10,99], rel:[], words:['reading','books','novels'], budget:['$100+'] },
-    { icon:'🧶', title:'Craft kit', desc:'Knitting, embroidery or a paint-by-number.', q:'adult craft kit', ages:[14,99], rel:['Mom','Grandparent','Sibling','Friend'], words:['crafts','knitting','sewing','painting','art'], budget:['Under $25','$25-$50'] },
-    { icon:'🖼️', title:'Digital photo frame', desc:'Load it with family photos from your phone.', q:'digital picture frame wifi', ages:[30,110], rel:['Grandparent','Mom','Dad'], words:['family','photos','grandkids'], budget:['$50-$100','$100+'] },
-    { icon:'🧩', title:'Large puzzle', desc:'1000 pieces of calm.', q:'1000 piece jigsaw puzzle', ages:[12,110], rel:['Grandparent','Mom','Dad','Friend'], words:['puzzles','games','relaxing'], budget:['Under $25'] },
-    { icon:'🍫', title:'Treat box', desc:'Chocolate, snacks or a tasting sampler.', q:'gourmet snack gift box', ages:[10,110], rel:[], words:['chocolate','snacks','food','candy','sweets'], budget:['Under $25','$25-$50'] },
-    { icon:'💍', title:'Keepsake jewelry', desc:'Engraved necklace, bracelet or watch.', q:'engraved anniversary jewelry', ages:[18,110], rel:['Spouse/Partner','Mom'], words:['jewelry','anniversary','romantic'], budget:['$25-$50','$50-$100','$100+'] },
-    { icon:'🥂', title:'Date night kit', desc:'Games, questions and ideas for two.', q:'date night gifts for couples', ages:[18,110], rel:['Spouse/Partner'], words:['anniversary','romantic','couples','date night'], budget:['Under $25','$25-$50'] },
-    { icon:'🍎', title:'Teacher thank-you', desc:'A nice mug, tumbler or desk plant.', q:'teacher appreciation gifts', ages:[20,99], rel:['Teacher'], words:['teacher','school','coffee'], budget:['Under $25'] },
-    { icon:'💼', title:'Desk upgrade', desc:'Desk organizer, phone stand or a good pen.', q:'office desk gifts', ages:[18,99], rel:['Coworker','Friend','Dad','Spouse/Partner'], words:['office','work','tech','desk'], budget:['Under $25','$25-$50'] },
-    { icon:'🛠️', title:'Tool upgrade', desc:'A multitool or a gadget for the garage.', q:'tool gifts for men', ages:[18,99], rel:['Dad','Grandparent','Spouse/Partner'], words:['tools','diy','woodworking','fixing','building','cars'], budget:['$25-$50','$50-$100','$100+'] }
-  ];
+  fRel.insertAdjacentHTML('beforeend', grOptions(GR.RELATIONSHIPS.filter(function (r) { return r !== 'Other'; })));
+  fBudget.insertAdjacentHTML('beforeend', grOptions(GR.BUDGETS));
+  fHoliday.insertAdjacentHTML('beforeend', Object.keys(HOLIDAY_INFO).map(function (k) { return '<option value="' + k + '">' + HOLIDAY_INFO[k].name + '</option>'; }).join(''));
 
-  const p = new URLSearchParams(location.search);
-  const fRel = document.getElementById('fRel');
-  const fAge = document.getElementById('fAge');
-  const fInterest = document.getElementById('fInterest');
-  const fBudget = document.getElementById('fBudget');
+  // Fill filters from the link in the reminder email
+  if (q.get('rel')) fRel.value = q.get('rel');
+  if (q.get('age')) fAge.value = q.get('age');
+  if (q.get('interest')) fInterest.value = q.get('interest');
+  if (q.get('budget')) fBudget.value = q.get('budget');
+  if (q.get('holiday') && HOLIDAY_INFO[q.get('holiday')]) fHoliday.value = q.get('holiday');
 
-  // Fill filters from the reminder email link
-  if (p.get('rel')) fRel.value = p.get('rel');
-  if (p.get('age')) fAge.value = p.get('age');
-  if (p.get('interest')) fInterest.value = p.get('interest');
-  if (p.get('budget')) fBudget.value = p.get('budget');
+  // Quick-pick chips
+  const REL_CHIPS = [['Mom', 'Mom'], ['Dad', 'Dad'], ['Spouse/Partner', 'Partner'], ['Child', 'Kids'], ['Grandparent', 'Grandparents'], ['Teacher', 'Teachers'], ['Friend', 'Friends'], ['Coworker', 'Coworkers']];
+  const AGE_CHIPS = [['1', 'Baby'], ['3', 'Toddler 2-4'], ['6', 'Kids 5-8'], ['10', 'Tweens 9-12'], ['15', 'Teens 13-17'], ['35', 'Adults']];
+  function chip(group, value, label) { return '<button type="button" class="chip" data-g="' + group + '" data-v="' + grEsc(value) + '">' + grEsc(label) + '</button>'; }
+  $('chipsRel').innerHTML = REL_CHIPS.map(function (c) { return chip('rel', c[0], c[1]); }).join('');
+  $('chipsAge').innerHTML = AGE_CHIPS.map(function (c) { return chip('age', c[0], c[1]); }).join('');
+  $('chipsHol').innerHTML = Object.keys(HOLIDAY_INFO).map(function (k) { return chip('hol', k, HOLIDAY_INFO[k].icon + ' ' + HOLIDAY_INFO[k].name); }).join('');
+  document.querySelectorAll('.chip').forEach(function (c) {
+    c.addEventListener('click', function () {
+      const g = c.getAttribute('data-g'), v = c.getAttribute('data-v');
+      const field = g === 'rel' ? fRel : g === 'age' ? fAge : fHoliday;
+      field.value = field.value === v ? '' : v;
+      if (g === 'hol' && field.value && HOLIDAY_INFO[v].rel && !fRel.value) fRel.value = HOLIDAY_INFO[v].rel;
+      render();
+    });
+  });
 
-  function amazonLink(query) {
-    return 'https://www.amazon.com/s?k=' + encodeURIComponent(query) + '&tag=' + AMAZON_TAG;
-  }
-
-  function esc(t) {
-    return String(t).replace(/[&<>"']/g, function (c) { return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]; });
-  }
-
-  function score(g, rel, age, interest, budget) {
+  function score(g, f) {
     let s = 0;
-    if (rel) { if (g.rel.length === 0) s += 1; else if (g.rel.indexOf(rel) > -1) s += 3; else s -= 4; }
-    if (age !== null) { if (age >= g.ages[0] && age <= g.ages[1]) s += 3; else s -= 6; }
-    if (budget) { if (g.budget.indexOf(budget) > -1) s += 2; else s -= 2; }
-    if (interest) {
-      const terms = interest.toLowerCase().split(',').map(function (t) { return t.trim(); }).filter(Boolean);
-      terms.forEach(function (t) {
-        g.words.forEach(function (w) { if (w.indexOf(t) > -1 || t.indexOf(w) > -1) s += 6; });
-        if (g.title.toLowerCase().indexOf(t) > -1) s += 3;
-      });
-    }
+    if (f.rel) { if (!g.rel.length) s += 1; else if (g.rel.indexOf(f.rel) > -1) s += 3; else s -= 4; }
+    if (f.age !== null) { if (f.age >= g.ages[0] && f.age <= g.ages[1]) s += 3; else s -= 8; }
+    if (f.budget) { if (g.budget.indexOf(f.budget) > -1) s += 2; else s -= 2; }
+    if (f.holiday && g.hol && g.hol.indexOf(f.holiday) > -1) s += 4;
+    f.terms.forEach(function (t) {
+      g.words.forEach(function (w) { if (w.indexOf(t) > -1 || t.indexOf(w) > -1) s += 6; });
+      if (g.title.toLowerCase().indexOf(t) > -1) s += 3;
+    });
     return s;
   }
 
+  function relWord(rel) {
+    return ({ 'Spouse/Partner': 'your partner', 'Child': 'kids', 'Grandparent': 'grandparents', 'Grandchild': 'grandkids', 'Niece/Nephew': 'nieces and nephews', 'Teacher': 'teachers', 'Coworker': 'coworkers', 'Friend': 'friends', 'Sibling': 'siblings' })[rel] || (rel ? rel : '');
+  }
+
   function render() {
-    const rel = fRel.value;
-    const age = fAge.value === '' ? null : Number(fAge.value);
-    const interest = fInterest.value.trim();
-    const budget = fBudget.value;
+    const f = {
+      rel: fRel.value,
+      age: fAge.value === '' ? null : Number(fAge.value),
+      budget: fBudget.value,
+      holiday: fHoliday.value,
+      terms: fInterest.value.toLowerCase().split(',').map(function (t) { return t.trim(); }).filter(Boolean)
+    };
+    const firstInterest = f.terms[0] ? fInterest.value.split(',')[0].trim() : '';
+    const hol = f.holiday ? HOLIDAY_INFO[f.holiday] : null;
 
     // Headline
-    const firstInterest = interest.split(',')[0].trim();
-    let who = 'someone special';
-    if (age !== null && p.get('occasion') !== 'Anniversary') who = 'a ' + age + '-year-old';
-    else if (rel) who = 'your ' + rel.toLowerCase().replace('spouse/partner', 'partner');
-    let head = 'Gift ideas for ' + who;
-    if (firstInterest) head += ' who loves ' + firstInterest;
-    if (p.get('occasion') === 'Anniversary') head = (p.get('years') ? p.get('years') + ' years together! ' : '') + 'Anniversary gift ideas';
-    document.getElementById('headline').textContent = head;
-    document.getElementById('subline').textContent = budget ? 'Budget: ' + budget + '. Change the filters anytime.' : 'Change the filters anytime.';
+    let who = '';
+    if (personName) who = personName + (f.age !== null && f.rel !== 'Spouse/Partner' ? ', ' + f.age : '');
+    else if (f.age !== null && f.age < 18) who = 'a ' + f.age + '-year-old';
+    else if (f.rel) who = relWord(f.rel);
+    let head = (hol ? hol.name + ' gift ideas' : (q.get('occasion') === 'Anniversary' ? 'Anniversary gift ideas' : 'Gift ideas'));
+    if (who) head += ' for ' + who;
+    if (firstInterest) head += (who ? ' who loves ' : ' for someone who loves ') + firstInterest;
+    if (q.get('years') && !hol) head = q.get('years') + ' years together! ' + head;
+    $('headline').textContent = head;
+    $('eyebrow').textContent = hol ? hol.icon + ' ' + hol.name : (personName ? '🎁 Picked for ' + personName : 'Gift ideas');
+    $('subline').textContent = f.budget ? 'Budget: ' + f.budget + '. Change any filter to see more.' : 'Change any filter to see more ideas.';
 
-    const ranked = GIFTS
-      .map(function (g) { return { g: g, s: score(g, rel, age, interest, budget) }; })
+    // Chip highlight
+    document.querySelectorAll('.chip').forEach(function (c) {
+      const g = c.getAttribute('data-g'), v = c.getAttribute('data-v');
+      const cur = g === 'rel' ? fRel.value : g === 'age' ? fAge.value : fHoliday.value;
+      c.classList.toggle('on', cur === v);
+    });
+
+    // Results
+    const ranked = GIFTS.map(function (g) { return { g: g, s: score(g, f) }; })
       .filter(function (x) { return x.s >= 0; })
       .sort(function (a, b) { return b.s - a.s; })
       .slice(0, 9);
+    const anyFilter = f.rel || f.age !== null || f.budget || f.holiday || f.terms.length;
+    $('resultsTitle').textContent = anyFilter ? ranked.length + ' ideas matched' : 'Popular gift ideas';
 
-    const grid = document.getElementById('grid');
-    if (!ranked.length) {
-      grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#6b7280">No exact matches. Try fewer filters, or search below.</p>';
-    } else {
-      grid.innerHTML = ranked.map(function (x) {
-        const g = x.g;
-        let q = g.q;
-        if (age !== null && age < 18 && g.ages[1] < 18) q += ' for ' + age + ' year old';
-        return '<div class="gift">' +
-          '<div class="emoji" aria-hidden="true">' + g.icon + '</div>' +
-          '<h3>' + esc(g.title) + '</h3>' +
-          '<div>' + g.budget.map(function (b) { return '<span class="tag">' + esc(b) + '</span>'; }).join('') + '</div>' +
-          '<p>' + esc(g.desc) + '</p>' +
-          '<a class="buy" href="' + amazonLink(q) + '" target="_blank" rel="nofollow sponsored noopener">See options on Amazon</a>' +
-        '</div>';
-      }).join('');
-    }
+    $('grid').innerHTML = ranked.length ? ranked.map(function (x, i) {
+      const g = x.g;
+      let search = g.q;
+      if (f.age !== null && f.age < 18 && g.ages[1] < 18) search += ' for ' + f.age + ' year old';
+      if (f.holiday && g.hol && g.hol.indexOf(f.holiday) > -1 && search.toLowerCase().indexOf(hol.name.toLowerCase()) === -1) search = hol.name + ' ' + search;
+      return '<article class="gift-card' + (i === 0 && anyFilter && x.s > 4 ? ' top-pick' : '') + '">' +
+        '<div class="gift-emoji" aria-hidden="true">' + g.icon + '</div>' +
+        '<h3>' + grEsc(g.title) + '</h3>' +
+        '<div class="gift-tags">' + g.budget.map(function (b) { return '<span class="pill">' + grEsc(b) + '</span>'; }).join('') +
+          (f.holiday && g.hol && g.hol.indexOf(f.holiday) > -1 ? '<span class="pill pill-orange">' + hol.icon + ' ' + grEsc(hol.name) + '</span>' : '') + '</div>' +
+        '<p>' + grEsc(g.desc) + '</p>' +
+        '<a class="btn btn-block" href="' + grAmazon(search) + '" target="_blank" rel="nofollow sponsored noopener">See options on Amazon</a>' +
+      '</article>';
+    }).join('') : '<div class="card center" style="grid-column:1/-1"><p class="lead">No exact matches.</p><p class="muted">Try clearing a filter or search below.</p></div>';
 
-    // Search box for the exact interest
-    const box = document.getElementById('searchBox');
-    let sq = firstInterest ? firstInterest + ' gifts' : 'gift ideas';
-    if (firstInterest && age !== null && age < 18) sq += ' for ' + age + ' year old';
-    if (firstInterest && rel && age === null) sq += ' for ' + rel.toLowerCase().replace('spouse/partner', 'partner');
-    box.innerHTML = 'Want more choices?<br><a href="' + amazonLink(sq) + '" target="_blank" rel="nofollow sponsored noopener">Search Amazon for "' + esc(sq) + '"</a>';
+    // More choices
+    let sq = firstInterest ? firstInterest + ' gifts' : (hol ? hol.name + ' gifts' : 'gift ideas');
+    if (f.age !== null && f.age < 18) sq += ' for ' + f.age + ' year old';
+    else if (f.rel && f.rel !== 'Child') sq += ' for ' + relWord(f.rel).replace('your ', '');
+    $('moreBox').innerHTML = '<h3>Want even more choices?</h3><p class="muted">See everything Amazon has for this search.</p>' +
+      '<a class="btn btn-outline" href="' + grAmazon(sq) + '" target="_blank" rel="nofollow sponsored noopener">Search Amazon for "' + grEsc(sq) + '"</a>';
+
+    // Keep the address bar in sync so the page can be shared
+    const keep = grQuery({ name: personName, rel: f.rel, age: f.age === null ? '' : f.age, interest: fInterest.value.trim(), budget: f.budget, holiday: f.holiday, wish: wish.join('|') });
+    history.replaceState(null, '', location.pathname + (keep ? '?' + keep : ''));
   }
 
-  [fRel, fAge, fInterest, fBudget].forEach(function (el) { el.addEventListener('input', render); });
+  // Wish list from the reminder email
+  if (wish.length) {
+    $('wishBox').innerHTML = '<h3 style="margin:0">⭐ ' + grEsc(personName ? personName + "'s wish list" : 'Wish list') + '</h3>' +
+      '<p class="muted" style="margin:4px 0 0">Straight from the list you saved. Tap to find each one.</p>' +
+      '<div class="wish-list">' + wish.map(function (w) {
+        return '<div class="wish-item"><span>' + grEsc(w) + '</span><a class="btn btn-sm" href="' + grAmazon(w) + '" target="_blank" rel="nofollow sponsored noopener">Find it</a></div>';
+      }).join('') + '</div>';
+    $('wishBox').classList.remove('hidden');
+  }
+
+  [fRel, fAge, fInterest, fBudget, fHoliday].forEach(function (el) { el.addEventListener('input', render); });
+  fHoliday.addEventListener('change', function () {
+    const h = HOLIDAY_INFO[fHoliday.value];
+    if (h && h.rel && !fRel.value) fRel.value = h.rel;
+    render();
+  });
+  $('clearBtn').addEventListener('click', function () {
+    [fRel, fAge, fInterest, fBudget, fHoliday].forEach(function (el) { el.value = ''; });
+    render();
+  });
   render();
 </script>
 </body>

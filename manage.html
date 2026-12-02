@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Reminders | Gift Reminders</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header id="site-header"></header>
+
+<main class="section" style="padding-top:48px">
+  <div class="container narrow">
+
+    <div id="loading" class="empty"><div class="big">🎁</div><p class="lead">Loading your reminders...</p></div>
+
+    <div id="noCode" class="empty hidden">
+      <div class="big">📬</div>
+      <h1 style="font-size:32px">Open this page from your email</h1>
+      <p class="lead">For your privacy, your reminders page opens from the <b>Manage my reminders</b> link at the bottom of any Gift Reminders email.</p>
+      <p class="muted">New here?</p>
+      <a class="btn btn-lg" href="index.html#signup">Get free reminders</a>
+    </div>
+
+    <div id="errorBox" class="empty hidden">
+      <div class="big">🔗</div>
+      <h1 style="font-size:30px">We couldn't open your reminders</h1>
+      <p class="lead" id="errorText"></p>
+      <a class="btn" href="index.html">Go to the home page</a>
+    </div>
+
+    <div id="app" class="hidden">
+      <div class="dash-head">
+        <div>
+          <span class="eyebrow">My reminders</span>
+          <h1 id="hello" style="font-size:clamp(28px,4vw,40px);margin:0">Hi there</h1>
+          <p class="muted" id="emailLine" style="margin:6px 0 0"></p>
+        </div>
+        <a class="btn" href="index.html#signup">+ Add people</a>
+      </div>
+
+      <div id="pendingNote" class="alert alert-info hidden" style="margin:0 0 20px">Your email is not confirmed yet. Click "Confirm my email" in the message we sent so your reminders can start.</div>
+
+      <label class="toggle" style="margin:0 0 28px">
+        <input type="checkbox" id="holidayToggle">
+        <span><b>Holiday reminders</b>Valentine's Day, Easter, Mother's Day, Father's Day and Christmas, with ideas for each person.</span>
+      </label>
+
+      <div id="list"></div>
+
+      <div id="emptyList" class="card empty hidden">
+        <div class="big">👋</div>
+        <h2>No one here yet</h2>
+        <p class="muted">Add the people you buy gifts for.</p>
+        <a class="btn" href="index.html#signup">Add people</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="assets/app.js"></script>
+<script>
+  const $ = function (id) { return document.getElementById(id); };
+  let code = new URLSearchParams(location.search).get('code') || '';
+  try {
+    if (code) localStorage.setItem('gr_code', code);
+    else code = localStorage.getItem('gr_code') || '';
+  } catch (e) { /* storage blocked: the email link still works */ }
+
+  let family = null;
+  let people = [];
+
+  function show(id) {
+    ['loading', 'noCode', 'errorBox', 'app'].forEach(function (x) { $(x).classList.toggle('hidden', x !== id); });
+  }
+
+  function giftLink(p) {
+    return 'gifts.html?' + grQuery({
+      name: p.name, rel: p.relationship, age: p.occasion === 'Birthday' && p.age !== null && p.age !== '' ? p.age + (p.daysAway > 0 ? 1 : 0) : '',
+      interest: (p.interests || '').split(',')[0].trim(), budget: p.budget,
+      wish: (p.wish || '').split(',').map(function (t) { return t.trim(); }).filter(Boolean).slice(0, 6).join('|')
+    });
+  }
+
+  function whenText(p) {
+    if (p.daysAway === 0) return { big: 'Today', small: '🎉' };
+    if (p.daysAway === 1) return { big: '1', small: 'day away' };
+    return { big: String(p.daysAway), small: 'days away' };
+  }
+
+  function card(p, i) {
+    const w = whenText(p);
+    const label = p.occasion === 'Birthday' && p.age !== null && p.age !== ''
+      ? 'Turns ' + (Number(p.age) + (p.daysAway > 0 ? 1 : 0)) + ' on ' + GR.MONTHS[p.month - 1] + ' ' + p.day
+      : p.occasion + ' · ' + GR.MONTHS[p.month - 1] + ' ' + p.day;
+    const years = [];
+    const y = new Date().getFullYear();
+    for (let k = y; k >= y - 5; k--) years.push(String(k));
+    return '<article class="person-card" data-i="' + i + '">' +
+      '<div class="person-top">' +
+        '<div class="avatar">' + grEsc(p.name.charAt(0).toUpperCase()) + '</div>' +
+        '<div class="who"><h3>' + grEsc(p.name) + '</h3><div class="small muted">' + grEsc(label) + (p.relationship ? ' · ' + grEsc(p.relationship) : '') + '</div></div>' +
+        '<div class="countdown"><b>' + w.big + '</b><span>' + w.small + '</span></div>' +
+      '</div>' +
+      '<div class="person-body">' +
+        '<div>' +
+          '<label>⭐ Wish list</label>' +
+          '<textarea class="m-wish" maxlength="300" placeholder="LEGO Friends treehouse, glitter gel pens">' + grEsc(p.wish) + '</textarea>' +
+          '<div class="hint">Separate with commas. Shows up in your reminder email.</div>' +
+          '<div class="row">' +
+            '<div><label>They love</label><input class="m-interests" type="text" maxlength="120" value="' + grEsc(p.interests) + '" placeholder="LEGO, art"></div>' +
+            '<div><label>Budget</label><select class="m-budget">' + grOptions(GR.BUDGETS, p.budget || '$25-$50') + '</select></div>' +
+          '</div>' +
+          '<div style="margin-top:14px;display:flex;align-items:center"><button class="btn btn-sm m-save" type="button">Save changes</button><span class="save-note m-note"></span></div>' +
+        '</div>' +
+        '<div>' +
+          '<label>📝 Gift history</label>' +
+          (p.history.length
+            ? '<ul class="history">' + p.history.slice().reverse().map(function (h) { return '<li>' + grEsc(h) + '</li>'; }).join('') + '</ul>'
+            : '<p class="small muted" style="margin:6px 0 0">Nothing saved yet. Add what you gave so you never repeat a gift.</p>') +
+          '<div class="row" style="grid-template-columns:110px 1fr;margin-top:6px">' +
+            '<div><label>Year</label><select class="m-year">' + grOptions(years, String(y)) + '</select></div>' +
+            '<div><label>Gift you gave</label><input class="m-gift" type="text" maxlength="120" placeholder="Art supply set"></div>' +
+          '</div>' +
+          '<button class="btn btn-outline btn-sm m-addgift" type="button" style="margin-top:12px">Add to history</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="person-foot">' +
+        '<a class="btn btn-sm" href="' + giftLink(p) + '">🎁 Gift ideas</a>' +
+        '<a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="' + grCalendarLink({ person: p.name, occasion: p.occasion, month: p.month, day: p.day }) + '">📅 Add to calendar</a>' +
+        '<button class="btn btn-outline btn-sm m-share" type="button">💌 Share with family</button>' +
+        '<button class="btn btn-danger btn-sm m-remove" type="button" style="margin-left:auto">Remove</button>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function render() {
+    $('hello').textContent = 'Hi ' + (family.name || 'there') + '!';
+    $('emailLine').textContent = 'Reminders go to ' + family.email;
+    $('pendingNote').classList.toggle('hidden', family.status !== 'Pending');
+    $('holidayToggle').checked = !!family.holidays;
+    $('list').innerHTML = people.map(card).join('');
+    $('emptyList').classList.toggle('hidden', people.length > 0);
+    wire();
+  }
+
+  function wire() {
+    document.querySelectorAll('.person-card').forEach(function (el) {
+      const p = people[Number(el.getAttribute('data-i'))];
+
+      el.querySelector('.m-save').addEventListener('click', async function (e) {
+        const b = e.currentTarget, note = el.querySelector('.m-note');
+        const fields = {
+          wish: el.querySelector('.m-wish').value.trim(),
+          interests: el.querySelector('.m-interests').value.trim(),
+          budget: el.querySelector('.m-budget').value
+        };
+        b.disabled = true; note.textContent = 'Saving...';
+        try {
+          await grApi('updateDate', { code: code, id: p.id, fields: fields });
+          Object.assign(p, fields);
+          note.textContent = '✓ Saved';
+          el.querySelector('.person-foot a').setAttribute('href', giftLink(p));
+        } catch (err) { note.textContent = ''; grToast(err.message); }
+        b.disabled = false;
+      });
+
+      el.querySelector('.m-addgift').addEventListener('click', async function (e) {
+        const b = e.currentTarget;
+        const gift = el.querySelector('.m-gift').value.trim();
+        if (!gift) { grToast('Type the gift you gave first.'); return; }
+        b.disabled = true;
+        try {
+          const r = await grApi('addGift', { code: code, id: p.id, gift: gift, year: el.querySelector('.m-year').value });
+          p.history.push(r.line);
+          render();
+          grToast('Added to gift history');
+        } catch (err) { grToast(err.message); b.disabled = false; }
+      });
+
+      el.querySelector('.m-share').addEventListener('click', function () {
+        grShare(grInviteLink({ person: p.name, occasion: p.occasion, month: p.month, day: p.day, year: p.year, interests: p.interests }, family.name),
+          'Get a reminder before ' + p.name + "'s " + p.occasion.toLowerCase());
+      });
+
+      el.querySelector('.m-remove').addEventListener('click', async function (e) {
+        if (!confirm('Remove ' + p.name + ' from your reminders?')) return;
+        e.currentTarget.disabled = true;
+        try {
+          await grApi('deleteDate', { code: code, id: p.id });
+          people = people.filter(function (x) { return x.id !== p.id; });
+          render();
+          grToast(p.name + ' removed');
+        } catch (err) { grToast(err.message); e.currentTarget.disabled = false; }
+      });
+    });
+  }
+
+  $('holidayToggle').addEventListener('change', async function (e) {
+    const on = e.target.checked;
+    try {
+      await grApi('setHolidays', { code: code, on: on });
+      family.holidays = on;
+      grToast(on ? 'Holiday reminders are on' : 'Holiday reminders are off');
+    } catch (err) { e.target.checked = !on; grToast(err.message); }
+  });
+
+  async function load() {
+    if (!code) { show('noCode'); return; }
+    try {
+      const data = await grApi('manage', { code: code });
+      family = data.family;
+      people = data.people;
+      show('app');
+      render();
+    } catch (err) {
+      try { localStorage.removeItem('gr_code'); } catch (e) { /* ignore */ }
+      $('errorText').textContent = err.message;
+      show('errorBox');
+    }
+  }
+  load();
+</script>
+</body>
+</html>
