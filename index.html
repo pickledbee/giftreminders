@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gift Reminders - Never miss a birthday again</title>
+<meta name="description" content="Free birthday and anniversary reminders, sent a week ahead with gift ideas that fit.">
+<style>
+  :root { --purple:#7c3aed; --purple-dark:#5b21b6; --soft:#f5f3ff; --ink:#111827; --gray:#6b7280; --line:#e5e7eb; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Arial, Helvetica, sans-serif; color:var(--ink); background:#fff; line-height:1.5; }
+  .wrap { max-width:720px; margin:0 auto; padding:0 20px; }
+  header { background:var(--soft); padding:48px 0 40px; text-align:center; }
+  .brand { color:var(--purple); font-weight:bold; letter-spacing:2px; font-size:14px; }
+  h1 { font-size:34px; margin:12px 0 10px; line-height:1.2; }
+  .lead { font-size:19px; color:#374151; margin:0 auto; max-width:540px; }
+  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:32px 0 8px; }
+  .step { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px; text-align:center; }
+  .step b { display:block; font-size:28px; color:var(--purple); }
+  .step span { font-size:14px; color:#374151; }
+  form { margin:36px 0 60px; }
+  .card { border:1px solid var(--line); border-radius:16px; padding:22px; margin-bottom:18px; background:#fff; }
+  .card h2 { font-size:20px; margin:0 0 14px; }
+  label { display:block; font-size:14px; font-weight:bold; margin:12px 0 6px; }
+  input, select { width:100%; padding:12px; font-size:16px; border:1px solid #d1d5db; border-radius:10px; background:#fff; }
+  input:focus, select:focus { outline:2px solid var(--purple); border-color:var(--purple); }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .row3 { display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:12px; }
+  .person { position:relative; background:var(--soft); border:1px solid #ddd6fe; }
+  .remove { position:absolute; top:14px; right:14px; background:none; border:none; color:var(--gray); font-size:14px; cursor:pointer; text-decoration:underline; }
+  .btn { display:block; width:100%; padding:16px; font-size:18px; font-weight:bold; border:none; border-radius:12px; cursor:pointer; }
+  .btn-main { background:var(--purple); color:#fff; }
+  .btn-main:hover { background:var(--purple-dark); }
+  .btn-main:disabled { opacity:.6; cursor:wait; }
+  .btn-add { background:#fff; color:var(--purple); border:2px dashed #c4b5fd; margin-bottom:18px; }
+  .hint { font-size:13px; color:var(--gray); margin-top:4px; }
+  .msg { padding:16px; border-radius:12px; margin-top:16px; font-size:16px; display:none; }
+  .msg.ok { display:block; background:#dcfce7; color:#166534; }
+  .msg.err { display:block; background:#fee2e2; color:#991b1b; }
+  .trap { position:absolute; left:-9999px; }
+  footer { border-top:1px solid var(--line); padding:24px 0 40px; font-size:13px; color:var(--gray); text-align:center; }
+  footer a { color:var(--gray); }
+  @media (max-width:560px) {
+    h1 { font-size:27px; }
+    .steps { grid-template-columns:1fr; }
+    .row, .row3 { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">GIFT REMINDERS</div>
+    <h1>Never miss a birthday again</h1>
+    <p class="lead">Add the people you love. We email you one week before each birthday and anniversary, with gift ideas that fit them. Free.</p>
+    <div class="steps">
+      <div class="step"><b>1</b><span>Add names and dates</span></div>
+      <div class="step"><b>2</b><span>Get an email 7 days ahead</span></div>
+      <div class="step"><b>3</b><span>Pick a gift in minutes</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <form id="signup" novalidate>
+    <div class="card">
+      <h2>About you</h2>
+      <label for="name">Your first name</label>
+      <input id="name" type="text" autocomplete="given-name" maxlength="80" placeholder="Jessica">
+      <label for="email">Your email</label>
+      <input id="email" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com">
+      <div class="hint">We only use it to send your reminders. Unsubscribe anytime.</div>
+      <input class="trap" id="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+    </div>
+
+    <div id="people"></div>
+    <button type="button" class="btn btn-add" id="addPerson">+ Add another person</button>
+
+    <button type="submit" class="btn btn-main" id="submitBtn">Start my reminders</button>
+    <div class="msg" id="msg" role="status"></div>
+  </form>
+</main>
+
+<footer>
+  <div class="wrap">
+    Gift Reminders by Pickled Bee Studios LLC &middot; <a href="gifts.html">Browse gift ideas</a><br>
+    Your dates stay private and are never sold.
+  </div>
+</footer>
+
+<template id="personTpl">
+  <div class="card person">
+    <h2 class="ptitle">Person 1</h2>
+    <button type="button" class="remove">Remove</button>
+    <div class="row">
+      <div>
+        <label>Their name</label>
+        <input class="p-person" type="text" maxlength="60" placeholder="Emma">
+      </div>
+      <div>
+        <label>Occasion</label>
+        <select class="p-occasion">
+          <option>Birthday</option>
+          <option>Anniversary</option>
+          <option>Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="row3">
+      <div>
+        <label>Month</label>
+        <select class="p-month">
+          <option value="">Month</option>
+          <option value="1">January</option><option value="2">February</option><option value="3">March</option>
+          <option value="4">April</option><option value="5">May</option><option value="6">June</option>
+          <option value="7">July</option><option value="8">August</option><option value="9">September</option>
+          <option value="10">October</option><option value="11">November</option><option value="12">December</option>
+        </select>
+      </div>
+      <div>
+        <label>Day</label>
+        <select class="p-day"><option value="">Day</option></select>
+      </div>
+      <div>
+        <label>Year <span style="font-weight:normal">(optional)</span></label>
+        <input class="p-year" type="number" inputmode="numeric" min="1900" max="2100" placeholder="2018">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>They are my...</label>
+        <select class="p-rel">
+          <option>Child</option><option>Spouse/Partner</option><option>Mom</option><option>Dad</option>
+          <option>Grandparent</option><option>Grandchild</option><option>Sibling</option><option>Friend</option>
+          <option>Teacher</option><option>Coworker</option><option>Other</option>
+        </select>
+      </div>
+      <div>
+        <label>Gift budget</label>
+        <select class="p-budget">
+          <option>Under $25</option><option selected>$25-$50</option><option>$50-$100</option><option>$100+</option>
+        </select>
+      </div>
+    </div>
+    <label>What do they love?</label>
+    <input class="p-interests" type="text" maxlength="120" placeholder="LEGO, dinosaurs, soccer">
+    <div class="hint">Separate with commas. This is how we pick gift ideas.</div>
+  </div>
+</template>
+
+<script>
+  /* ============================================================
+     PASTE YOUR APPS SCRIPT WEB APP URL BETWEEN THE QUOTES BELOW.
+     It starts with https://script.google.com/macros/s/ and ends with /exec
+     ============================================================ */
+  const WEB_APP_URL = 'PASTE_YOUR_WEB_APP_URL_HERE';
+
+  const people = document.getElementById('people');
+  const tpl = document.getElementById('personTpl');
+  const msg = document.getElementById('msg');
+  const btn = document.getElementById('submitBtn');
+
+  function addPerson() {
+    const node = tpl.content.firstElementChild.cloneNode(true);
+    const daySel = node.querySelector('.p-day');
+    for (let d = 1; d <= 31; d++) daySel.insertAdjacentHTML('beforeend', '<option value="' + d + '">' + d + '</option>');
+    node.querySelector('.remove').addEventListener('click', function () {
+      if (people.children.length > 1) { node.remove(); renumber(); }
+    });
+    people.appendChild(node);
+    renumber();
+  }
+
+  function renumber() {
+    Array.from(people.children).forEach(function (el, i) {
+      el.querySelector('.ptitle').textContent = 'Person ' + (i + 1);
+      el.querySelector('.remove').style.display = people.children.length > 1 ? 'block' : 'none';
+    });
+  }
+
+  function show(text, ok) {
+    msg.textContent = text;
+    msg.className = 'msg ' + (ok ? 'ok' : 'err');
+  }
+
+  document.getElementById('addPerson').addEventListener('click', addPerson);
+  addPerson();
+
+  document.getElementById('signup').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    msg.className = 'msg';
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    if (!name) return show('Please enter your first name.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return show('Please enter a valid email address.');
+
+    const dates = [];
+    let problem = '';
+    Array.from(people.children).forEach(function (el, i) {
+      const person = el.querySelector('.p-person').value.trim();
+      const month = el.querySelector('.p-month').value;
+      const day = el.querySelector('.p-day').value;
+      if (!person || !month || !day) { if (!problem) problem = 'Person ' + (i + 1) + ' needs a name, month, and day.'; return; }
+      dates.push({
+        person: person,
+        occasion: el.querySelector('.p-occasion').value,
+        month: Number(month),
+        day: Number(day),
+        year: el.querySelector('.p-year').value,
+        relationship: el.querySelector('.p-rel').value,
+        interests: el.querySelector('.p-interests').value.trim(),
+        budget: el.querySelector('.p-budget').value
+      });
+    });
+    if (problem) return show(problem);
+
+    if (WEB_APP_URL.indexOf('script.google.com') === -1) {
+      return show('Signups are not turned on yet. (Site owner: paste your Apps Script web app URL into index.html.)');
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Saving...';
+    try {
+      const res = await fetch(WEB_APP_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'signup', name: name, email: email, source: 'website',
+          website: document.getElementById('website').value, dates: dates
+        })
+      });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || 'Something went wrong.');
+      document.getElementById('signup').reset();
+      people.innerHTML = '';
+      addPerson();
+      if (data.status === 'Active') {
+        show('Saved! ' + data.added + ' date(s) added to your reminders.', true);
+      } else {
+        show('Almost done! Check your email and click "Confirm my email" to start your reminders.', true);
+      }
+    } catch (err) {
+      show(err.message || 'Something went wrong. Please try again.');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Start my reminders';
+    }
+  });
+</script>
+</body>
+</html>
