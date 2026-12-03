@@ -118,11 +118,27 @@
     if (f.age !== null) { if (f.age >= g.ages[0] && f.age <= g.ages[1]) s += 3; else s -= 8; }
     if (f.budget) { if (g.budget.indexOf(f.budget) > -1) s += 2; else s -= 2; }
     if (f.holiday && g.hol && g.hol.indexOf(f.holiday) > -1) s += 4;
+    return s + interestScore(g, f);
+  }
+
+  // How well an idea matches what they love. 0 = not related.
+  function interestScore(g, f) {
+    let s = 0;
     f.terms.forEach(function (t) {
       g.words.forEach(function (w) { if (w.indexOf(t) > -1 || t.indexOf(w) > -1) s += 6; });
       if (g.title.toLowerCase().indexOf(t) > -1) s += 3;
     });
     return s;
+  }
+
+  // Cards built from exactly what they typed, so a search is never off-topic.
+  function exactCards(text, f) {
+    const forAge = f.age !== null && f.age < 18 ? ' for ' + f.age + ' year old' : '';
+    return [
+      { icon: '🎯', title: text, desc: 'Everything for "' + text + '", the exact thing they love.', search: text + forAge, exact: true },
+      { icon: '🎁', title: text + ' gift ideas', desc: 'Gift-ready picks and bundles for ' + text + ' fans.', search: text + ' gifts' + forAge, exact: true },
+      { icon: '🧩', title: text + ' accessories', desc: 'Add-ons and extras that go with it.', search: text + ' accessories', exact: true }
+    ];
   }
 
   function relWord(rel) {
@@ -161,19 +177,41 @@
     });
 
     // Results
-    const ranked = GIFTS.map(function (g) { return { g: g, s: score(g, f) }; })
-      .filter(function (x) { return x.s >= 0; })
-      .sort(function (a, b) { return b.s - a.s; })
-      .slice(0, 9);
+    let ranked = GIFTS.map(function (g) { return { g: g, s: score(g, f), i: interestScore(g, f) }; })
+      .filter(function (x) { return x.s >= 0; });
+    // If they typed an interest, only show ideas that actually relate to it.
+    if (f.terms.length) ranked = ranked.filter(function (x) { return x.i > 0; });
+    ranked = ranked.sort(function (a, b) { return b.s - a.s; }).slice(0, 9);
     const anyFilter = f.rel || f.age !== null || f.budget || f.holiday || f.terms.length;
-    $('resultsTitle').textContent = anyFilter ? ranked.length + ' ideas matched' : 'Popular gift ideas';
 
-    $('grid').innerHTML = ranked.length ? ranked.map(function (x, i) {
+    // Few or no catalog matches for what they typed? Lead with exact searches.
+    let exact = [];
+    if (firstInterest && ranked.length < 6) exact = exactCards(firstInterest, f).slice(0, Math.max(1, 6 - ranked.length));
+    const total = exact.length + ranked.length;
+    $('resultsTitle').textContent = firstInterest ? total + ' ideas for "' + firstInterest + '"' : (anyFilter ? total + ' ideas matched' : 'Popular gift ideas');
+
+    const exactHtml = exact.map(function (c, i) {
+      return '<article class="gift-card' + (i === 0 ? ' top-pick' : '') + '">' +
+        '<div class="gift-emoji" aria-hidden="true">' + c.icon + '</div>' +
+        '<h3>' + grEsc(c.title.charAt(0).toUpperCase() + c.title.slice(1)) + '</h3>' +
+        '<div class="gift-tags"><span class="pill pill-green">Exact match</span></div>' +
+        '<p>' + grEsc(c.desc) + '</p>' +
+        '<a class="btn btn-block" href="' + grAmazon(c.search) + '" target="_blank" rel="nofollow sponsored noopener">See options on Amazon</a>' +
+      '</article>';
+    }).join('');
+
+    $('grid').innerHTML = total ? exactHtml + ranked.map(function (x, i) {
       const g = x.g;
       let search = g.q;
+      // Make the search specific, e.g. "playstation 5" + "gaming accessories".
+      f.terms.forEach(function (t) {
+        const hit = g.words.filter(function (w) { return t.indexOf(w) > -1 && t.length > w.length; })[0];
+        const low = search.toLowerCase();
+        if (hit && low.indexOf(t) === -1 && low.indexOf(hit) === -1) search = t + ' ' + search;
+      });
       if (f.age !== null && f.age < 18 && g.ages[1] < 18) search += ' for ' + f.age + ' year old';
       if (f.holiday && g.hol && g.hol.indexOf(f.holiday) > -1 && search.toLowerCase().indexOf(hol.name.toLowerCase()) === -1) search = hol.name + ' ' + search;
-      return '<article class="gift-card' + (i === 0 && anyFilter && x.s > 4 ? ' top-pick' : '') + '">' +
+      return '<article class="gift-card' + (i === 0 && !exact.length && anyFilter && x.s > 4 ? ' top-pick' : '') + '">' +
         '<div class="gift-emoji" aria-hidden="true">' + g.icon + '</div>' +
         '<h3>' + grEsc(g.title) + '</h3>' +
         '<div class="gift-tags">' + g.budget.map(function (b) { return '<span class="pill">' + grEsc(b) + '</span>'; }).join('') +

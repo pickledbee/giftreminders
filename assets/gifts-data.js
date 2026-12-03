@@ -25,6 +25,13 @@ const GIFTS = [
   { icon: '🐣', title: 'Easter basket fillers', desc: 'Small toys, books and treats that fit a basket.', q: 'easter basket stuffers for kids', ages: [1, 12], rel: ['Child', 'Grandchild', 'Niece/Nephew'], words: ['easter', 'candy', 'bunny'], budget: ['Under $25', '$25-$50'], hol: ['easter'] },
   { icon: '🧦', title: 'Stocking stuffers', desc: 'Little surprises for Christmas morning.', q: 'stocking stuffers for kids', ages: [3, 14], rel: ['Child', 'Grandchild', 'Niece/Nephew'], words: ['christmas', 'small gifts', 'candy'], budget: ['Under $25'], hol: ['christmas'] },
 
+  // Gaming
+  { icon: '🕹️', title: 'PlayStation games', desc: 'New and favorite games for PS5 and PS4.', q: 'PS5 games', ages: [7, 60], rel: [], words: ['playstation', 'ps5', 'ps4', 'gaming', 'video games'], budget: ['$25-$50', '$50-$100'], hol: ['christmas'] },
+  { icon: '🎮', title: 'PS5 controller', desc: 'An extra DualSense controller, so friends can play too.', q: 'PS5 DualSense controller', ages: [7, 60], rel: [], words: ['playstation', 'ps5', 'gaming', 'video games'], budget: ['$50-$100'], hol: ['christmas'] },
+  { icon: '💳', title: 'PlayStation Store gift card', desc: 'Lets them pick their own games and add-ons.', q: 'PlayStation Store gift card', ages: [9, 60], rel: [], words: ['playstation', 'ps5', 'ps4', 'gaming', 'video games', 'gift card'], budget: ['Under $25', '$25-$50', '$50-$100'], hol: ['christmas'] },
+  { icon: '🍄', title: 'Nintendo Switch games', desc: 'Family-friendly games for the Switch.', q: 'Nintendo Switch games', ages: [5, 60], rel: [], words: ['nintendo', 'switch', 'mario', 'pokemon', 'zelda', 'gaming', 'video games'], budget: ['$25-$50', '$50-$100'], hol: ['christmas'] },
+  { icon: '🟩', title: 'Xbox games and gear', desc: 'Games, controllers and Game Pass cards.', q: 'Xbox Series X games', ages: [7, 60], rel: [], words: ['xbox', 'gaming', 'video games', 'halo'], budget: ['$25-$50', '$50-$100'], hol: ['christmas'] },
+
   // Teens and anyone
   { icon: '🧩', title: 'Family board game', desc: 'Something the whole house can play together.', q: 'family board games', ages: [6, 99], rel: [], words: ['games', 'board games', 'puzzles', 'family'], budget: ['Under $25', '$25-$50'], hol: ['christmas'] },
   { icon: '🎧', title: 'Wireless headphones', desc: 'For music, games and long car rides.', q: 'wireless headphones', ages: [10, 70], rel: [], words: ['music', 'gaming', 'tech', 'podcasts'], budget: ['$25-$50', '$50-$100', '$100+'], hol: ['christmas'] },
