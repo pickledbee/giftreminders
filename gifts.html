@@ -2,6 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<!-- Keeps names and private codes out of analytics: saves the full address for this page, then hides those parts before analytics loads -->
+<script>window.__grQuery=location.search;(function(){try{var p=new URLSearchParams(location.search);['name','wish'].forEach(function(k){p.delete(k);});var q=p.toString();history.replaceState(null,'',location.pathname+(q?'?'+q:'')+location.hash);}catch(e){}})();</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-MP3DHD57');</script>
+<!-- End Google Tag Manager -->
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gift Ideas by Age, Interest and Budget | Gift Reminders</title>
 <meta name="description" content="Find the right gift fast. Gift ideas matched by age, interests, relationship, budget and holiday.">
@@ -9,6 +19,10 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MP3DHD57"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
 <div class="disclosure-bar">As an Amazon Associate we earn from qualifying purchases. It never costs you extra.</div>
 <header id="site-header"></header>
@@ -80,7 +94,7 @@
 <script>
   const $ = function (id) { return document.getElementById(id); };
   const fRel = $('fRel'), fAge = $('fAge'), fInterest = $('fInterest'), fBudget = $('fBudget'), fHoliday = $('fHoliday');
-  const q = new URLSearchParams(location.search);
+  const q = new URLSearchParams(window.__grQuery || location.search);
   const personName = q.get('name') || '';
   const wish = (q.get('wish') || '').split('|').map(function (t) { return t.trim(); }).filter(Boolean);
 
@@ -229,7 +243,7 @@
       '<a class="btn btn-outline" href="' + grAmazon(sq) + '" target="_blank" rel="nofollow sponsored noopener">Search Amazon for "' + grEsc(sq) + '"</a>';
 
     // Keep the address bar in sync so the page can be shared
-    const keep = grQuery({ name: personName, rel: f.rel, age: f.age === null ? '' : f.age, interest: fInterest.value.trim(), budget: f.budget, holiday: f.holiday, wish: wish.join('|') });
+    const keep = grQuery({ rel: f.rel, age: f.age === null ? '' : f.age, interest: fInterest.value.trim(), budget: f.budget, holiday: f.holiday });
     history.replaceState(null, '', location.pathname + (keep ? '?' + keep : ''));
   }
 
