@@ -8,7 +8,7 @@ const GR = {
   // Your Amazon Associates tracking ID
   AMAZON_TAG: 'bumblepickleb-20',
   SITE_NAME: 'Gift Reminders',
-  COMPANY: 'Pickled Bee Studios LLC',
+  COMPANY: 'Gift Reminders',
   MONTHS: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
   RELATIONSHIPS: ['Child', 'Spouse/Partner', 'Mom', 'Dad', 'Grandparent', 'Grandchild', 'Niece/Nephew', 'Sibling', 'Friend', 'Teacher', 'Coworker', 'Other'],
   BUDGETS: ['Under $25', '$25-$50', '$50-$100', '$100+']
