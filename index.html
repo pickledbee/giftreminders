@@ -221,7 +221,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="fq"><b>Budget</b><div class="chips chips-tight" id="fBudget"></div></div>
         </div>
         <div class="finder-out" aria-live="polite">
-          <div id="fEmpty" class="finder-empty">👈 Pick who it's for to see ideas.</div>
+          <div id="fEmpty" class="finder-empty">
+            <picture>
+              <source media="(max-width: 900px)" srcset="assets/img/creative-gift-ideas-wide.webp" width="800" height="450">
+              <img src="assets/img/creative-gift-ideas-640.webp" srcset="assets/img/creative-gift-ideas-640.webp 640w, assets/img/creative-gift-ideas.webp 1122w" sizes="(max-width: 1100px) 45vw, 520px" width="640" height="800" loading="lazy" decoding="async" alt="Colorful building bricks, art supplies and a wrapped gift">
+            </picture>
+            <span class="finder-empty-text">Pick who it's for to see ideas.</span>
+          </div>
           <div id="fResults" class="hidden">
             <h3 id="fHead" class="finder-head"></h3>
             <p class="finder-disc">These are general ideas, not specific products. Links open Amazon search results with current options and prices. As an Amazon Associate we earn from qualifying purchases, at no extra cost to you.</p>
@@ -319,7 +325,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <!-- FOUNDER -->
   <section class="section" style="padding-bottom:0">
-    <div class="container narrow">
+    <div class="container">
+      <div class="founder-row">
+      <picture class="founder-photo">
+        <source media="(max-width: 760px)" srcset="assets/img/family-gift-celebration-wide.webp" width="800" height="450">
+        <img src="assets/img/family-gift-celebration-640.webp" srcset="assets/img/family-gift-celebration-640.webp 640w, assets/img/family-gift-celebration.webp 1122w" sizes="(max-width: 1100px) 40vw, 440px" width="640" height="800" loading="lazy" decoding="async" alt="Grandmother opening a gift surrounded by smiling grandchildren">
+      </picture>
       <div class="founder-card">
         <div>
           <span class="eyebrow">Why I built this</span>
@@ -329,6 +340,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <p>It's free, and I'll never sell your information.</p>
           <p class="sig">Bruce, founder</p>
         </div>
+      </div>
       </div>
     </div>
   </section>
