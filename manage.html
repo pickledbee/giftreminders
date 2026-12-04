@@ -103,6 +103,12 @@
     });
   }
 
+  function occName(p) {
+    const t = (p.occasionName || '').trim();
+    if (p.occasion === 'Other') return t || 'Special day';
+    if (p.occasion === 'Anniversary' && t) return t.toLowerCase() === 'gotcha day' ? 'Gotcha Day' : (/anniversary/i.test(t) ? t : t + ' anniversary');
+    return p.occasion;
+  }
   function whenText(p) {
     if (p.daysAway === 0) return { big: 'Today', small: '🎉' };
     if (p.daysAway === 1) return { big: '1', small: 'day away' };
@@ -113,7 +119,7 @@
     const w = whenText(p);
     const label = p.occasion === 'Birthday' && p.age !== null && p.age !== ''
       ? 'Turns ' + (Number(p.age) + (p.daysAway > 0 ? 1 : 0)) + ' on ' + GR.MONTHS[p.month - 1] + ' ' + p.day
-      : (p.occasion === 'Other' && p.occasionName ? p.occasionName : p.occasion) + ' · ' + GR.MONTHS[p.month - 1] + ' ' + p.day;
+      : occName(p) + ' · ' + GR.MONTHS[p.month - 1] + ' ' + p.day;
     const years = [];
     const y = new Date().getFullYear();
     for (let k = y; k >= y - 5; k--) years.push(String(k));
@@ -165,13 +171,18 @@
     const soon = people.slice(0, 3);
     $('upcoming').classList.toggle('hidden', !soon.length);
     $('upcoming').innerHTML = '<h2 class="upcoming-title">Your upcoming special days</h2><div class="upcoming-list">' + soon.map(function (p) {
-      const icon = p.occasion === 'Anniversary' ? '💍' : p.occasion === 'Other' ? '⭐' : '🎂';
-      const occ = p.occasion === 'Other' && p.occasionName ? p.occasionName : p.occasion;
+      const tt = (p.occasionName || 'wedding').toLowerCase();
+      const icon = p.occasion === 'Other' ? '⭐' : p.occasion !== 'Anniversary' ? '🎂' : tt === 'gotcha day' ? '🐾' : tt === 'work' ? '💼' : (tt === 'wedding' || tt === 'dating') ? '💍' : '🎉';
+      const occ = occName(p);
       const bits = [];
       if (p.occasion === 'Birthday' && p.age !== null && p.age !== '') bits.push('Turning ' + (Number(p.age) + (p.daysAway > 0 ? 1 : 0)));
-      if (p.occasion === 'Anniversary' && p.year) bits.push((new Date(Date.now() + p.daysAway * 86400000).getFullYear() - Number(p.year)) + ' years together');
+      if (p.occasion === 'Anniversary' && p.year) {
+        const yrs = new Date(Date.now() + p.daysAway * 86400000).getFullYear() - Number(p.year);
+        const t = (p.occasionName || 'wedding').toLowerCase();
+        bits.push(t === 'wedding' || t === 'dating' ? yrs + (yrs === 1 ? ' year' : ' years') + ' together' : t === 'gotcha day' ? yrs + (yrs === 1 ? ' year' : ' years') + ' home' : yrs + (yrs === 1 ? ' year' : ' years'));
+      }
       if (p.interests) bits.push('Loves ' + p.interests.split(',')[0].trim().toLowerCase());
-      return '<a class="up-item" href="' + giftLink(p) + '"><span class="up-icon">' + icon + '</span><span class="up-text"><b>' + grEsc(p.name) + '\u2019s ' + grEsc(occ.toLowerCase()) + '</b><small>' + grEsc(bits.join(' · ') || GR.MONTHS[p.month - 1] + ' ' + p.day) + '</small></span><span class="up-days"><b>' + (p.daysAway === 0 ? 'Today' : p.daysAway) + '</b>' + (p.daysAway === 0 ? '' : (p.daysAway === 1 ? 'day' : 'days')) + '</span></a>';
+      return '<a class="up-item" href="' + giftLink(p) + '"><span class="up-icon">' + icon + '</span><span class="up-text"><b>' + grEsc(p.name) + '\u2019s ' + grEsc(occ === 'Gotcha Day' ? occ : occ.toLowerCase()) + '</b><small>' + grEsc(bits.join(' · ') || GR.MONTHS[p.month - 1] + ' ' + p.day) + '</small></span><span class="up-days"><b>' + (p.daysAway === 0 ? 'Today' : p.daysAway) + '</b>' + (p.daysAway === 0 ? '' : (p.daysAway === 1 ? 'day' : 'days')) + '</span></a>';
     }).join('') + '</div>';
     $('list').innerHTML = people.map(card).join('');
     $('emptyList').classList.toggle('hidden', people.length > 0);

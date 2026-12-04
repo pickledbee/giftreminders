@@ -103,6 +103,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <p class="name-hint">🔒 No last names or photos. Reminders only go to you, never to them.</p>
             <label>What's the occasion?</label>
             <div class="chips chips-tight" id="occasionChips"></div>
+            <div id="annTypeWrap" class="hidden">
+              <label>What kind of anniversary?</label>
+              <div class="chips chips-tight" id="annChips"></div>
+              <input id="pAnnOther" class="hidden" type="text" maxlength="40" placeholder="Retirement, sobriety, first date..." style="margin-top:8px">
+            </div>
             <div id="occNameWrap" class="hidden">
               <label for="pOccName">What's the occasion?</label>
               <input id="pOccName" type="text" maxlength="40" placeholder="Graduation, housewarming, retirement...">
@@ -121,7 +126,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <p class="muted small step-sub">All optional. Skip it and we'll still remind you.</p>
             <div class="row">
               <div><label for="pRel">Relationship</label><select id="pRel"></select></div>
-              <div><label for="pYear">Year born <span class="opt">(optional)</span></label><input id="pYear" type="number" inputmode="numeric" min="1900" max="2100" placeholder="2018"><p class="field-note">We update their age automatically every year.</p></div>
+              <div><label for="pYear"><span id="yearLabel">Year born</span> <span class="opt">(optional)</span></label><input id="pYear" type="number" inputmode="numeric" min="1900" max="2100" placeholder="2018"><p class="field-note" id="yearNote">We update their age automatically every year.</p></div>
             </div>
             <label>Gift budget</label>
             <div class="chips chips-tight" id="budgetChips"></div>

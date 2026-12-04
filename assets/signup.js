@@ -17,6 +17,10 @@
   let occasion = 'Birthday';
   let budget = '$25-$50';
   let editToken = '';
+  let annType = 'Wedding';
+  const ANN_TYPES = ['Wedding', 'Dating', 'Work', 'Gotcha Day', 'Other'];
+  const ANN_REL = { Wedding: 'Spouse/Partner', Dating: 'Spouse/Partner', Work: 'Coworker', 'Gotcha Day': 'Other', Other: 'Other' };
+  const YEAR_LABEL = { Wedding: 'Wedding year', Dating: 'Year you started dating', Work: 'Year they started', 'Gotcha Day': 'Year adopted', Other: 'Year it started' };
   let remindDays = 7;
   const DAY_CHOICES = [[7, '1 week before'], [14, '2 weeks before'], [30, '1 month before']];
   const q = new URLSearchParams(window.__grQuery || location.search);
@@ -64,6 +68,9 @@
   function drawOccasions() {
     chipRow($('occasionChips'), OCCASIONS, function (v) { return v === occasion; }, function (v) { occasion = v; drawOccasions(); updateWhen(); updatePreview(); });
     $('occNameWrap').classList.toggle('hidden', occasion !== 'Other');
+    $('annTypeWrap').classList.toggle('hidden', occasion !== 'Anniversary');
+    if (occasion === 'Anniversary' && ANN_REL[annType]) $('pRel').value = ANN_REL[annType];
+    syncYear();
     if (occasion === 'Other' && window.innerWidth > 900) setTimeout(function () { $('pOccName').focus(); }, 50);
   }
   function drawBudgets() {
@@ -102,8 +109,52 @@
     if (n < 14) return 'next ' + DAY_NAMES[d.getDay()];
     return 'on ' + GR.MONTHS[d.getMonth()] + ' ' + d.getDate();
   }
-  function occasionWord(o) { return o === 'Other' ? (($('pOccName').value.trim() || 'special day').toLowerCase()) : o.toLowerCase(); }
-  function occLabel(p) { return p.occasion === 'Other' && p.occasionName ? p.occasionName : p.occasion; }
+  function occasionWord(o) {
+    if (o === 'Other') return ($('pOccName').value.trim() || 'special day').toLowerCase();
+    if (o === 'Anniversary') { const l = annLabel(currentAnnType()); return l === 'Gotcha Day' ? l : l.toLowerCase(); }
+    return o.toLowerCase();
+  }
+  function annLabel(type) {
+    const t = (type || '').trim();
+    if (!t) return 'Anniversary';
+    if (t.toLowerCase() === 'gotcha day') return 'Gotcha Day';
+    return /anniversary/i.test(t) ? t : t + ' anniversary';
+  }
+  function currentAnnType() { return annType === 'Other' ? ($('pAnnOther').value.trim() || 'Special') : annType; }
+  function occLabel(p) {
+    if (p.occasion === 'Other' && p.occasionName) return p.occasionName;
+    if (p.occasion === 'Anniversary') return annLabel(p.occasionName);
+    return p.occasion;
+  }
+  function occIcon(p) {
+    if (p.occasion === 'Other') return '⭐';
+    if (p.occasion !== 'Anniversary') return '🎂';
+    const t = (p.occasionName || 'wedding').toLowerCase();
+    return t === 'gotcha day' ? '🐾' : t === 'work' ? '💼' : (t === 'wedding' || t === 'dating') ? '💍' : '🎉';
+  }
+  function lowerLabel(p) { const l = occLabel(p); return l === 'Gotcha Day' ? l : l.toLowerCase(); }
+  function ordinal(n) { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+  function drawAnn() {
+    const el = $('annChips');
+    el.innerHTML = ANN_TYPES.map(function (t) {
+      return '<button type="button" class="chip' + (t === annType ? ' on' : '') + '" aria-pressed="' + (t === annType) + '" data-v="' + t + '">' + t + '</button>';
+    }).join('');
+    el.querySelectorAll('.chip').forEach(function (b) {
+      b.addEventListener('click', function () {
+        annType = b.getAttribute('data-v');
+        if (ANN_REL[annType]) $('pRel').value = ANN_REL[annType];
+        if (annType === 'Gotcha Day' && !$('pInterests').value.trim()) { $('pInterests').value = 'Pets'; drawInterests(); }
+        $('pAnnOther').classList.toggle('hidden', annType !== 'Other');
+        if (annType === 'Other') setTimeout(function () { $('pAnnOther').focus(); }, 50);
+        drawAnn(); syncYear(); updateWhen(); updatePreview();
+      });
+    });
+  }
+  function syncYear() {
+    const isAnn = occasion === 'Anniversary';
+    $('yearLabel').textContent = isAnn ? (YEAR_LABEL[annType] || 'Year it started') : 'Year born';
+    $('yearNote').textContent = isAnn ? 'We count the years for you automatically.' : 'We update their age automatically every year.';
+  }
   function nameNow() { return $('pPerson').value.trim(); }
   function possessive(n) { return n ? n + (/s$/i.test(n) ? "'" : "'s") : 'Their'; }
 
@@ -134,7 +185,12 @@
     const years = year > 1900 ? date.getFullYear() - year : 0;
     let title;
     if (occasion === 'Birthday' && years > 0) title = n + ' turns ' + years + ' ' + whenWords(date) + '!';
-    else if (occasion === 'Anniversary' && years > 0) title = years + ' years with ' + n + ' ' + whenWords(date) + '!';
+    else if (occasion === 'Anniversary' && years > 0) {
+      const t = currentAnnType().toLowerCase();
+      if (t === 'wedding' || t === 'dating') title = n + ': ' + years + (years === 1 ? ' year' : ' years') + ' together ' + whenWords(date) + '!';
+      else if (t === 'gotcha day') title = possessive(n) + ' ' + ordinal(years) + ' Gotcha Day is ' + whenWords(date) + '!';
+      else title = possessive(n) + ' ' + years + '-year ' + annLabel(currentAnnType()).toLowerCase() + ' is ' + whenWords(date) + '!';
+    }
     else title = possessive(n) + ' ' + occasionWord(occasion) + ' is ' + whenWords(date) + '!';
     $('pvMeta').textContent = daysAway(date) > 7 ? 'Arrives ' + fmt(send) + ' · 7 days ahead' : 'Arrives a week ahead every year';
     $('pvTitle').textContent = title;
@@ -177,7 +233,7 @@
 
   function readPerson() {
     return {
-      person: nameNow(), occasion: occasion, occasionName: occasion === 'Other' ? $('pOccName').value.trim() : '', lastGift: $('pLast').value.trim(),
+      person: nameNow(), occasion: occasion, occasionName: occasion === 'Other' ? $('pOccName').value.trim() : occasion === 'Anniversary' ? currentAnnType() : '', lastGift: $('pLast').value.trim(),
       month: Number($('pMonth').value), day: Number($('pDay').value),
       year: $('pYear').value.trim(), relationship: $('pRel').value, budget: budget,
       interests: $('pInterests').value.trim(), wish: $('pWish').value.trim()
@@ -187,7 +243,15 @@
     p = p || {};
     $('pPerson').value = p.person || '';
     occasion = OCCASIONS.indexOf(p.occasion) > -1 ? p.occasion : 'Birthday';
-    $('pOccName').value = p.occasionName || '';
+    $('pOccName').value = occasion === 'Other' ? (p.occasionName || '') : '';
+    if (occasion === 'Anniversary') {
+      const t = p.occasionName || 'Wedding';
+      annType = ANN_TYPES.indexOf(t) > -1 ? t : 'Other';
+      $('pAnnOther').value = annType === 'Other' ? t : '';
+    } else { annType = 'Wedding'; $('pAnnOther').value = ''; }
+    $('pAnnOther').classList.toggle('hidden', annType !== 'Other');
+    $('annTypeWrap').classList.toggle('hidden', occasion !== 'Anniversary');
+    drawAnn(); syncYear();
     $('pLast').value = p.lastGift || '';
     $('occNameWrap').classList.toggle('hidden', occasion !== 'Other');
     $('pMonth').value = p.month ? String(p.month) : '';
@@ -219,7 +283,7 @@
     const box = $('peopleList');
     box.innerHTML = people.map(function (p, i) {
       return '<div class="person-chip">' +
-        '<span class="pc-icon">' + (p.occasion === 'Anniversary' ? '💍' : p.occasion === 'Other' ? '⭐' : '🎂') + '</span>' +
+        '<span class="pc-icon">' + occIcon(p) + '</span>' +
         '<span class="pc-text"><b>' + grEsc(p.person) + '</b><small>' + grEsc(occLabel(p)) + ' · ' + GR.MONTHS[p.month - 1] + ' ' + p.day + '</small></span>' +
         '<button type="button" class="btn btn-ghost btn-sm" data-edit="' + i + '">Edit</button>' +
         '<button type="button" class="btn btn-ghost btn-sm pc-remove" data-remove="' + i + '" aria-label="Remove ' + grEsc(p.person) + '">✕</button>' +
@@ -243,6 +307,7 @@
   $('pDay').addEventListener('change', updateWhen);
   $('pPerson').addEventListener('input', function () { updateWhen(); });
   $('pOccName').addEventListener('input', function () { updateWhen(); updatePreview(); });
+  $('pAnnOther').addEventListener('input', function () { updateWhen(); updatePreview(); });
   ['pYear', 'pWish', 'pRel'].forEach(function (id) { $(id).addEventListener('input', updatePreview); });
   $('pInterests').addEventListener('input', function () { drawInterests(); updatePreview(); });
 
@@ -353,10 +418,10 @@
     $('rewardBox').innerHTML = '<h3 class="reward-title">Don\'t wait for the email. Here are ideas now:</h3>' + disc +
       people.slice(0, 3).map(function (p, i) {
         const d = daysAway(grNextDate(p.month, p.day));
-        const icon = p.occasion === 'Anniversary' ? '💍' : p.occasion === 'Other' ? '⭐' : '🎂';
+        const icon = occIcon(p);
         const when = d === 0 ? 'is today!' : d === 1 ? 'is tomorrow!' : 'is in <b>' + d + ' days</b>';
         const ideas = grIdeasFor(p, 5);
-        return '<details class="reward-person"' + (i === 0 ? ' open' : '') + '><summary><span class="rp-icon">' + icon + '</span><span>' + grEsc(possessive(p.person)) + ' ' + grEsc(occLabel(p).toLowerCase()) + ' ' + when + '</span></summary>' +
+        return '<details class="reward-person"' + (i === 0 ? ' open' : '') + '><summary><span class="rp-icon">' + icon + '</span><span>' + grEsc(possessive(p.person)) + ' ' + grEsc(lowerLabel(p)) + ' ' + when + '</span></summary>' +
           '<ol class="reward-ideas">' + ideas.map(function (x) {
             return '<li><span class="ri-icon">' + x.icon + '</span><span class="ri-text"><b>' + grEsc(x.title) + '</b><small>' + grEsc(x.desc) + '</small></span>' +
               '<a class="btn btn-outline btn-sm" href="' + grAmazon(x.search) + '" target="_blank" rel="nofollow sponsored noopener" data-reward="1">See options</a></li>';
