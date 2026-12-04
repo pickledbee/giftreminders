@@ -32,6 +32,7 @@ const LOGO_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-widt
         '<button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>' +
         '<nav class="nav" aria-label="Main">' +
           link('gifts.html', 'Gift Ideas') +
+          link('wishlist.html', 'Wish Lists') +
           '<a href="index.html#how">How It Works</a>' +
           '<a href="index.html#faq">FAQ</a>' +
           link('manage.html', 'My Reminders') +
@@ -60,6 +61,7 @@ const LOGO_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-widt
           '<div><h4>Explore</h4>' +
             '<a href="index.html#signup">Get reminders</a>' +
             '<a href="gifts.html">Gift ideas</a>' +
+            '<a href="wishlist.html">Make a wish list</a>' +
             '<a href="gifts.html?holiday=christmas">Christmas gifts</a>' +
             '<a href="gifts.html?rel=Grandparent">Gifts for grandparents</a>' +
           '</div>' +
@@ -190,3 +192,16 @@ function grOptions(list, selected) {
     '<a href="gifts.html?holiday=' + now.key + '">Shop ' + now.name + ' ideas</a>' +
     '<a class="season-2" href="index.html#signup">Remind me every year</a></div>';
 })();
+
+/* ---------- Wish list builder: add an item from any page ---------- */
+function grAddToWishList(item) {
+  let d = {};
+  try { d = JSON.parse(localStorage.getItem('gr_wish_draft') || '{}'); } catch (e) { d = {}; }
+  if (!Array.isArray(d.items)) d.items = [];
+  item = String(item).replace(/\|/g, '/').trim().slice(0, 80);
+  if (d.items.indexOf(item) > -1) { grToast('Already on your wish list'); return; }
+  if (d.items.length >= 20) { grToast('Your wish list is full (20 items)'); return; }
+  d.items.push(item);
+  try { localStorage.setItem('gr_wish_draft', JSON.stringify(d)); } catch (e) { grToast('Could not save. Your browser may be blocking storage.'); return; }
+  grToast('⭐ Added to your wish list (' + d.items.length + '). Tap "Wish Lists" up top to share it.');
+}

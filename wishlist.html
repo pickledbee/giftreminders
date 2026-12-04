@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Keeps names and wish list items out of analytics: saves the full address for this page, then hides those parts before analytics loads -->
+<script>window.__grQuery=location.search;(function(){try{var p=new URLSearchParams(location.search);['n','o','m','d','i','note'].forEach(function(k){p.delete(k);});var q=p.toString();history.replaceState(null,'',location.pathname+(q?'?'+q:'')+location.hash);}catch(e){}})();</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-MP3DHD57');</script>
+<!-- End Google Tag Manager -->
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DW6H86B5SJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DW6H86B5SJ');
+</script>
+<!-- End Google Analytics -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make and Share a Wish List | Gift Reminders</title>
+<meta name="description" content="Make a wish list in one minute and send it to anyone by text, email or WhatsApp. Free, no account needed.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .wl-steps { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 22px 0 0; }
+  .wl-steps span { background: #fff; border: 1px solid var(--brand-100); border-radius: 999px; padding: 8px 14px; font-weight: 700; font-size: 14px; color: var(--brand-dark); }
+  .wl-wrap { max-width: 720px; margin: 0 auto; }
+  .item-add { display: flex; gap: 10px; }
+  .item-add input { flex: 1; }
+  .items { list-style: none; padding: 0; margin: 14px 0 0; }
+  .items li { display: flex; align-items: center; gap: 10px; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
+  .items li .num { width: 28px; height: 28px; border-radius: 8px; background: var(--brand); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 13px; flex: 0 0 auto; }
+  .items li .txt { flex: 1; font-weight: 600; word-break: break-word; }
+  .items li button { background: none; border: none; color: var(--muted); font-size: 20px; cursor: pointer; padding: 4px 8px; border-radius: 8px; }
+  .items li button:hover { background: var(--err-bg); color: var(--err); }
+  .empty-items { color: var(--muted); font-size: 14px; padding: 12px 0 0; }
+  .share-box { background: linear-gradient(135deg, var(--brand-50), var(--accent-50)); border: 2px solid var(--brand-200); border-radius: 22px; padding: 26px; text-align: center; }
+  .share-box h2 { font-size: 26px; margin-bottom: 6px; }
+  .link-row { display: flex; gap: 8px; margin: 18px 0; }
+  .link-row input { flex: 1; font-size: 14px; background: #fff; }
+  .share-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .share-grid .btn { width: 100%; }
+  .btn-sms { background: #16a34a; border-color: #16a34a; }
+  .btn-sms:hover { background: #15803d; border-color: #15803d; }
+  .btn-wa { background: #25d366; border-color: #25d366; color: #0b3d20; }
+  .btn-wa:hover { background: #1ebe5a; border-color: #1ebe5a; color: #0b3d20; }
+  .btn-mail { background: #2563eb; border-color: #2563eb; }
+  .btn-mail:hover { background: #1d4ed8; border-color: #1d4ed8; }
+  @media (max-width: 480px) { .share-grid { grid-template-columns: 1fr; } .link-row { flex-direction: column; } }
+  .view-head { text-align: center; }
+  .view-head .countdown-pill { display: inline-block; margin-top: 10px; }
+  .note-box { background: #fff; border: 1px dashed var(--brand-200); border-radius: 14px; padding: 14px 16px; margin: 20px 0 0; color: var(--ink-2); }
+  .wish-card { display: flex; align-items: center; gap: 14px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; box-shadow: var(--shadow); margin-bottom: 12px; }
+  .wish-card .num { width: 40px; height: 40px; border-radius: 12px; background: var(--brand-50); color: var(--brand-dark); display: grid; place-items: center; font-weight: 800; flex: 0 0 auto; }
+  .wish-card .txt { flex: 1; font-weight: 700; font-size: 17px; word-break: break-word; }
+  @media (max-width: 480px) { .wish-card { flex-wrap: wrap; } .wish-card .btn { width: 100%; } }
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MP3DHD57"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<header id="site-header"></header>
+
+<main>
+  <!-- ============ MAKE A LIST ============ -->
+  <div id="makeMode">
+    <section class="page-hero center">
+      <div class="container">
+        <span class="eyebrow">⭐ Free wish lists</span>
+        <h1 style="font-size:clamp(30px,4.5vw,46px)">Make a wish list. Send it to anyone.</h1>
+        <p class="lead" style="max-width:620px;margin:0 auto">Type what you (or your kids) are hoping for, then share one link by text, email or WhatsApp. No account, no app, no password.</p>
+        <div class="wl-steps"><span>1. Add items</span><span>2. Tap Create link</span><span>3. Send it to family</span></div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:40px">
+      <div class="container wl-wrap">
+        <div class="form-card" id="builder">
+          <div class="form-section">
+            <div class="form-title">Whose wish list is it?</div>
+            <div class="row">
+              <div><label for="wName">Name</label><input id="wName" type="text" maxlength="40" placeholder="Emma"></div>
+              <div><label for="wOcc">For</label>
+                <select id="wOcc">
+                  <option>Birthday</option><option>Christmas</option><option>Anniversary</option><option>Graduation</option><option>Wedding</option><option>Baby shower</option><option>Just because</option>
+                </select>
+              </div>
+            </div>
+            <div class="row">
+              <div><label for="wMonth">Date <span class="opt">(optional)</span></label><select id="wMonth"><option value="">Month</option></select></div>
+              <div><label for="wDay">&nbsp;</label><select id="wDay"><option value="">Day</option></select></div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="form-title">What's on the list? <span class="pill" id="itemCount">0</span></div>
+            <label for="wItem">Type one item, then tap Add</label>
+            <div class="item-add">
+              <input id="wItem" type="text" maxlength="80" placeholder="LEGO Friends treehouse" enterkeyhint="done">
+              <button class="btn" type="button" id="addItem">Add</button>
+            </div>
+            <ul class="items" id="items"></ul>
+            <div class="empty-items" id="emptyItems">Nothing yet. Add as many as you like, up to 20.</div>
+            <label for="wNote">Sizes, colors or notes <span class="opt">(optional)</span></label>
+            <input id="wNote" type="text" maxlength="160" placeholder="Shirt size kids M, shoe size 4, loves purple">
+          </div>
+
+          <button class="btn btn-lg btn-block" type="button" id="createBtn">Create my shareable link</button>
+          <div id="buildMsg" class="alert alert-err hidden"></div>
+          <p class="hint center">Your list lives in the link itself. We don't save it or see who you send it to.</p>
+        </div>
+
+        <!-- Share panel -->
+        <div id="sharePanel" class="share-box hidden">
+          <div style="font-size:44px">🎉</div>
+          <h2 id="shareTitle">Your wish list is ready!</h2>
+          <p class="muted" style="margin:0">Send it to anyone. They'll see the list with a button to find each item.</p>
+          <div class="link-row">
+            <input id="shareLink" type="text" readonly aria-label="Your wish list link">
+            <button class="btn" type="button" id="copyBtn">📋 Copy link</button>
+          </div>
+          <div class="share-grid">
+            <a class="btn btn-sms" id="smsBtn" href="#">💬 Send by text</a>
+            <a class="btn btn-mail" id="mailBtn" href="#">✉️ Send by email</a>
+            <a class="btn btn-wa" id="waBtn" href="#" target="_blank" rel="noopener">🟢 WhatsApp</a>
+            <button class="btn btn-outline" type="button" id="moreBtn">📤 More ways to share</button>
+          </div>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px">
+            <a class="btn btn-ghost" id="previewBtn" href="#" target="_blank" rel="noopener">👀 Preview what they'll see</a>
+            <button class="btn btn-ghost" type="button" id="editBtn">✏️ Edit list</button>
+            <button class="btn btn-ghost" type="button" id="newBtn">➕ Start a new list</button>
+          </div>
+        </div>
+
+        <div class="key-panel" style="margin-top:28px">
+          <div class="icon">💡</div>
+          <div>
+            <h3>Tip: build it while you browse</h3>
+            <p>On our <a href="gifts.html">gift ideas page</a>, tap <b>+ Wish list</b> on anything you like and it lands here automatically.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ VIEW A LIST ============ -->
+  <div id="viewMode" class="hidden">
+    <section class="page-hero">
+      <div class="container wl-wrap view-head">
+        <span class="eyebrow" id="vEyebrow">⭐ Wish list</span>
+        <h1 id="vTitle" style="font-size:clamp(30px,4.5vw,46px)">Wish list</h1>
+        <p class="lead" id="vSub" style="margin:0">Tap any item to find it.</p>
+        <span class="pill pill-orange countdown-pill hidden" id="vCount"></span>
+      </div>
+    </section>
+    <section class="section" style="padding-top:36px">
+      <div class="container wl-wrap">
+        <div id="vItems"></div>
+        <div id="vNote" class="note-box hidden"></div>
+        <p class="small muted center" style="margin-top:16px">As an Amazon Associate we earn from qualifying purchases. It never costs you extra.</p>
+
+        <div class="grid grid-2" style="margin-top:28px">
+          <div class="card center">
+            <div style="font-size:34px">⏰</div>
+            <h3 id="vRemindTitle">Never miss the day</h3>
+            <p class="muted">Get a free email a week before, with this wish list inside.</p>
+            <a class="btn btn-block" id="vRemindBtn" href="index.html#signup">Remind me</a>
+          </div>
+          <div class="card center">
+            <div style="font-size:34px">⭐</div>
+            <h3>Make your own wish list</h3>
+            <p class="muted">Takes one minute. Share it with anyone.</p>
+            <a class="btn btn-outline btn-block" href="wishlist.html">Make my list</a>
+          </div>
+        </div>
+        <p class="center" style="margin-top:18px"><button class="btn btn-ghost" type="button" id="vShareBtn">📤 Pass this list along</button></p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="assets/app.js"></script>
+<script>
+  const $ = function (id) { return document.getElementById(id); };
+  const q = new URLSearchParams(window.__grQuery || location.search);
+  const MAX_ITEMS = 20;
+  const DRAFT_KEY = 'gr_wish_draft';
+
+  function loadDraft() { try { return JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}'); } catch (e) { return {}; } }
+  function saveDraft(d) { try { localStorage.setItem(DRAFT_KEY, JSON.stringify(d)); } catch (e) { /* storage blocked */ } }
+  function possessive(n) { return n ? n + (/s$/i.test(n) ? "'" : "'s") : 'My'; }
+
+  function buildLink(d) {
+    const base = new URL('wishlist.html', location.href).href.split('?')[0];
+    return base + '?' + grQuery({ n: d.name, o: d.occasion, m: d.month, d: d.day, i: d.items.join('|'), note: d.note });
+  }
+
+  function listTitle(d) {
+    const occ = d.occasion && d.occasion !== 'Just because' ? ' ' + d.occasion : '';
+    return possessive(d.name) + occ + ' Wish List';
+  }
+
+  /* ---------------- VIEW MODE ---------------- */
+  if (q.get('i')) {
+    const d = {
+      name: (q.get('n') || '').slice(0, 40),
+      occasion: (q.get('o') || '').slice(0, 30),
+      month: Number(q.get('m')) || '',
+      day: Number(q.get('d')) || '',
+      items: q.get('i').split('|').map(function (t) { return t.trim().slice(0, 80); }).filter(Boolean).slice(0, MAX_ITEMS),
+      note: (q.get('note') || '').slice(0, 160)
+    };
+    $('makeMode').classList.add('hidden');
+    $('viewMode').classList.remove('hidden');
+    document.title = listTitle(d) + ' | Gift Reminders';
+    $('vTitle').textContent = '🎁 ' + listTitle(d);
+    $('vEyebrow').textContent = '⭐ ' + d.items.length + (d.items.length === 1 ? ' wish' : ' wishes');
+    $('vSub').textContent = 'Tap "Find it" on any item to see options and prices.';
+
+    if (d.month && d.day) {
+      const next = grNextDate(d.month, d.day);
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const away = Math.round((next - today) / 86400000);
+      $('vCount').textContent = '📅 ' + GR.MONTHS[d.month - 1] + ' ' + d.day + ' · ' + (away === 0 ? 'today!' : away === 1 ? 'tomorrow' : away + ' days away');
+      $('vCount').classList.remove('hidden');
+    }
+    $('vItems').innerHTML = d.items.map(function (t, i) {
+      return '<div class="wish-card"><div class="num">' + (i + 1) + '</div><div class="txt">' + grEsc(t) + '</div>' +
+        '<a class="btn" href="' + grAmazon(t) + '" target="_blank" rel="nofollow sponsored noopener">Find it</a></div>';
+    }).join('');
+    if (d.note) { $('vNote').innerHTML = '<b>📝 Notes:</b> ' + grEsc(d.note); $('vNote').classList.remove('hidden'); }
+
+    if (d.name) {
+      $('vRemindTitle').textContent = "Never miss " + possessive(d.name) + ' ' + (d.occasion && d.occasion !== 'Just because' ? d.occasion.toLowerCase() : 'big day');
+      $('vRemindBtn').textContent = 'Remind me before ' + possessive(d.name) + ' day';
+      $('vRemindBtn').setAttribute('href', 'index.html?' + grQuery({
+        p: d.name, m: d.month, d: d.day, w: d.items.join(', ').slice(0, 300),
+        o: ['Birthday', 'Anniversary'].indexOf(d.occasion) > -1 ? d.occasion : ''
+      }) + '#signup');
+    }
+    $('vShareBtn').addEventListener('click', function () { grShare(buildLink(d), listTitle(d)); });
+  }
+
+  /* ---------------- MAKE MODE ---------------- */
+  let draft = Object.assign({ name: '', occasion: 'Birthday', month: '', day: '', items: [], note: '' }, loadDraft());
+  if (!Array.isArray(draft.items)) draft.items = [];
+
+  $('wMonth').insertAdjacentHTML('beforeend', GR.MONTHS.map(function (m, i) { return '<option value="' + (i + 1) + '">' + m + '</option>'; }).join(''));
+  for (let k = 1; k <= 31; k++) $('wDay').insertAdjacentHTML('beforeend', '<option value="' + k + '">' + k + '</option>');
+
+  function fillForm() {
+    $('wName').value = draft.name || '';
+    $('wOcc').value = draft.occasion || 'Birthday';
+    $('wMonth').value = draft.month ? String(draft.month) : '';
+    $('wDay').value = draft.day ? String(draft.day) : '';
+    $('wNote').value = draft.note || '';
+    renderItems();
+  }
+
+  function readForm() {
+    draft.name = $('wName').value.trim();
+    draft.occasion = $('wOcc').value;
+    draft.month = $('wMonth').value;
+    draft.day = $('wDay').value;
+    draft.note = $('wNote').value.trim();
+    saveDraft(draft);
+  }
+
+  function renderItems() {
+    $('items').innerHTML = draft.items.map(function (t, i) {
+      return '<li><span class="num">' + (i + 1) + '</span><span class="txt">' + grEsc(t) + '</span>' +
+        '<button type="button" aria-label="Remove ' + grEsc(t) + '" data-del="' + i + '">×</button></li>';
+    }).join('');
+    $('emptyItems').classList.toggle('hidden', draft.items.length > 0);
+    $('itemCount').textContent = draft.items.length;
+    $('items').querySelectorAll('[data-del]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        draft.items.splice(Number(b.getAttribute('data-del')), 1);
+        saveDraft(draft); renderItems();
+      });
+    });
+  }
+
+  function addItem() {
+    const v = $('wItem').value.replace(/\|/g, '/').trim();
+    if (!v) { $('wItem').focus(); return; }
+    if (draft.items.length >= MAX_ITEMS) { grToast('Lists can have up to 20 items.'); return; }
+    draft.items.push(v.slice(0, 80));
+    $('wItem').value = '';
+    saveDraft(draft); renderItems();
+    $('wItem').focus();
+  }
+
+  $('addItem').addEventListener('click', addItem);
+  $('wItem').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); addItem(); } });
+  ['wName', 'wOcc', 'wMonth', 'wDay', 'wNote'].forEach(function (id) { $(id).addEventListener('input', readForm); });
+
+  function showShare() {
+    const link = buildLink(draft);
+    const title = listTitle(draft);
+    const msg = 'Here is ' + (draft.name ? possessive(draft.name) : 'my') + ' wish list' +
+      (draft.occasion && draft.occasion !== 'Just because' ? ' for ' + (draft.occasion === 'Christmas' ? 'Christmas' : 'the ' + draft.occasion.toLowerCase()) : '') + ' 🎁 ';
+    $('shareTitle').textContent = title + ' is ready!';
+    $('shareLink').value = link;
+    $('smsBtn').setAttribute('href', 'sms:?&body=' + encodeURIComponent(msg + link));
+    $('mailBtn').setAttribute('href', 'mailto:?subject=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(msg + '\n\n' + link));
+    $('waBtn').setAttribute('href', 'https://wa.me/?text=' + encodeURIComponent(msg + link));
+    $('previewBtn').setAttribute('href', link);
+    $('moreBtn').onclick = function () { grShare(link, title); };
+    $('builder').classList.add('hidden');
+    $('sharePanel').classList.remove('hidden');
+    $('sharePanel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  $('createBtn').addEventListener('click', function () {
+    if ($('wItem').value.trim()) addItem();
+    readForm();
+    const err = $('buildMsg');
+    if (!draft.items.length) { err.textContent = 'Add at least one item first.'; err.classList.remove('hidden'); return; }
+    if ((draft.month && !draft.day) || (!draft.month && draft.day)) { err.textContent = 'Pick both a month and a day, or leave the date blank.'; err.classList.remove('hidden'); return; }
+    err.classList.add('hidden');
+    showShare();
+  });
+
+  $('copyBtn').addEventListener('click', function () {
+    grCopy($('shareLink').value, 'Link copied! Paste it in a text or email.');
+    $('copyBtn').textContent = '✓ Copied';
+    setTimeout(function () { $('copyBtn').textContent = '📋 Copy link'; }, 2000);
+  });
+  $('shareLink').addEventListener('focus', function (e) { e.target.select(); });
+  $('editBtn').addEventListener('click', function () { $('sharePanel').classList.add('hidden'); $('builder').classList.remove('hidden'); fillForm(); });
+  $('newBtn').addEventListener('click', function () {
+    if (draft.items.length && !confirm('Start a new, empty list? (Your current link still works.)')) return;
+    draft = { name: '', occasion: 'Birthday', month: '', day: '', items: [], note: '' };
+    saveDraft(draft);
+    $('sharePanel').classList.add('hidden'); $('builder').classList.remove('hidden'); fillForm();
+  });
+
+  fillForm();
+</script>
+</body>
+</html>

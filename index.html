@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- Keeps names and private codes out of analytics: saves the full address for this page, then hides those parts before analytics loads -->
-<script>window.__grQuery=location.search;(function(){try{var p=new URLSearchParams(location.search);['p','from','i','y'].forEach(function(k){p.delete(k);});var q=p.toString();history.replaceState(null,'',location.pathname+(q?'?'+q:'')+location.hash);}catch(e){}})();</script>
+<script>window.__grQuery=location.search;(function(){try{var p=new URLSearchParams(location.search);['p','from','i','y','w'].forEach(function(k){p.delete(k);});var q=p.toString();history.replaceState(null,'',location.pathname+(q?'?'+q:'')+location.hash);}catch(e){}})();</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -124,7 +124,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="grid grid-3">
         <div class="card feature"><div class="icon">🎂</div><div><h3>Birthdays and anniversaries</h3><p>Knows their age every year, like "Emma turns 8" or "25 years together."</p></div></div>
         <div class="card feature"><div class="icon">🎄</div><div><h3>Holiday reminders</h3><p>Valentine's Day, Easter, Mother's Day, Father's Day and Christmas, with ideas for each person.</p></div></div>
-        <div class="card feature"><div class="icon">⭐</div><div><h3>Wish lists</h3><p>Save what they asked for. It shows up right inside the reminder email.</p></div></div>
+        <div class="card feature"><div class="icon">⭐</div><div><h3>Wish lists</h3><p>Make a list in one minute and send it to anyone by text or email. <a href="wishlist.html">Make one now</a></p></div></div>
         <div class="card feature"><div class="icon">💌</div><div><h3>Share with Grandma</h3><p>Send one link so grandparents, aunts and uncles get the same reminder.</p></div></div>
         <div class="card feature"><div class="icon">📝</div><div><h3>Gift history</h3><p>Remember what you gave last year so you never give the same gift twice.</p></div></div>
         <div class="card feature"><div class="icon">📅</div><div><h3>Add to calendar</h3><p>One tap adds each date to Google Calendar, repeating every year.</p></div></div>
@@ -207,6 +207,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </section>
 
+  <!-- WISH LIST PROMO -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2>⭐ Make a wish list and send it to anyone</h2>
+          <p>Type what you want, tap Create link, then text or email it to family. No account needed.</p>
+        </div>
+        <a class="btn btn-lg" href="wishlist.html">Make my wish list</a>
+      </div>
+    </div>
+  </section>
+
   <!-- FAQ -->
   <section class="section section-soft" id="faq">
     <div class="container narrow">
@@ -219,6 +232,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <details><summary>When will I get emails?</summary><p>Seven days before each date, plus a short "last chance" email two days before. Holiday emails arrive about two weeks ahead so you have time to shop.</p></details>
         <details><summary>How do I add a wish list or change someone's info?</summary><p>Every email has a "Manage my reminders" link. It opens your personal page where you can edit wish lists, interests, budgets and gift history.</p></details>
         <details><summary>How does "Share with Grandma" work?</summary><p>After you sign up, each person has a Share button. Send that link to family. It fills in the name and date for them, so they only add their own email.</p></details>
+        <details><summary>How do I share a wish list?</summary><p>Go to <a href="wishlist.html">Wish Lists</a>, add the items, and tap Create my shareable link. Then tap Send by text, Send by email or WhatsApp. Whoever opens it sees the whole list with a Find it button for each item. No account needed for you or them.</p></details>
         <details><summary>Do I need the year someone was born?</summary><p>No, it's optional. If you add it, emails can say "turns 8" and gift ideas match their age.</p></details>
         <details><summary>How do I stop the emails?</summary><p>Click Unsubscribe at the bottom of any email. It works right away.</p></details>
       </div>
@@ -323,7 +337,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     banner.classList.remove('hidden');
     addPerson({ person: q.get('p'), occasion: q.get('o'), month: q.get('m'), day: q.get('d'), year: q.get('y'), interests: q.get('i'), relationship: 'Grandchild' });
   } else if (q.get('p') || q.get('m')) {
-    addPerson({ person: q.get('p'), month: q.get('m'), day: q.get('d'), interests: q.get('i'), relationship: q.get('rel') || 'Child' });
+    addPerson({ person: q.get('p'), month: q.get('m'), day: q.get('d'), interests: q.get('i'), relationship: q.get('rel') || 'Child', occasion: q.get('o') || '' });
+    if (q.get('w')) peopleEl.querySelector('.p-wish').value = q.get('w').slice(0, 300);
     const b = peopleEl.querySelector('.p-budget');
     if (q.get('b') && GR.BUDGETS.indexOf(q.get('b')) > -1) b.value = q.get('b');
   } else {

@@ -157,6 +157,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         '<a class="btn btn-sm" href="' + giftLink(p) + '">🎁 Gift ideas</a>' +
         '<a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="' + grCalendarLink({ person: p.name, occasion: p.occasion, month: p.month, day: p.day }) + '">📅 Add to calendar</a>' +
         '<button class="btn btn-outline btn-sm m-share" type="button">💌 Share with family</button>' +
+        (p.wish ? '<button class="btn btn-outline btn-sm m-wishshare" type="button">⭐ Send wish list</button>' : '') +
         '<button class="btn btn-danger btn-sm m-remove" type="button" style="margin-left:auto">Remove</button>' +
       '</div>' +
     '</article>';
@@ -204,6 +205,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           render();
           grToast('Added to gift history');
         } catch (err) { grToast(err.message); b.disabled = false; }
+      });
+
+      const ws = el.querySelector('.m-wishshare');
+      if (ws) ws.addEventListener('click', function () {
+        const items = (p.wish || '').split(',').map(function (t) { return t.trim(); }).filter(Boolean).slice(0, 20);
+        const link = new URL('wishlist.html', location.href).href.split('?')[0] + '?' + grQuery({
+          n: p.name, o: ['Birthday', 'Anniversary'].indexOf(p.occasion) > -1 ? p.occasion : '', m: p.month, d: p.day, i: items.join('|')
+        });
+        grShare(link, p.name + "'s wish list");
       });
 
       el.querySelector('.m-share').addEventListener('click', function () {
