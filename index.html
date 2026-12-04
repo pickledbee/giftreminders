@@ -47,6 +47,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="hero hero-v3">
     <div class="container hero-grid">
       <div class="hero-copy">
+        <a class="video-box" href="#video" id="videoBox">
+          <span class="video-box-play" aria-hidden="true">▶</span>
+          <span><b>Click here for the explainer video</b><small>70 seconds, sound on</small></span>
+        </a>
         <span class="eyebrow">Free for family &amp; friends</span>
         <h1 id="heroHead">Never let someone you love <span>feel forgotten.</span></h1>
         <p class="lead">Remember every special occasion. Find thoughtful gifts. We email you <b>7 days before</b> with ideas picked for that person, automatically.</p>
@@ -386,11 +390,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var v = document.getElementById('howVideo'), link = document.getElementById('watchVideo');
   if (!v) return;
   function track(n, x) { try { if (window.gtag) gtag('event', n, x || {}); } catch (e) {} }
-  if (link) link.addEventListener('click', function (e) {
+  [link, document.getElementById('videoBox')].forEach(function (el) { if (el) el.addEventListener('click', function (e) {
     e.preventDefault();
+    track('video_link', { from: el.id });
     document.getElementById('video').scrollIntoView({ behavior: 'smooth', block: 'center' });
     setTimeout(function () { try { v.play(); } catch (err) {} }, 500);
-  });
+  }); });
   var started = false, done = false;
   v.addEventListener('play', function () { if (!started) { started = true; track('video_play'); } });
   v.addEventListener('ended', function () { if (!done) { done = true; track('video_complete'); } });
