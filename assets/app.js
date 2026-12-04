@@ -58,6 +58,7 @@ const LOGO_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-widt
         '<div class="footer-grid">' +
           '<div>' +
             '<a class="logo" href="index.html"><span class="logo-mark">' + LOGO_SVG + '</span>' + GR.SITE_NAME + '</a>' +
+            '<p class="footer-slogan">Be the one who always remembers.</p>' +
             '<p class="small" style="max-width:340px">Free birthday, anniversary and holiday reminders with gift ideas matched to each person. Never scramble for a gift again.</p>' +
           '</div>' +
           '<div><h4>Explore</h4>' +

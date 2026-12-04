@@ -391,7 +391,7 @@
   $('inviteFamily').addEventListener('click', function () {
     track('invite_family');
     grCount('invite_family');
-    grShare('https://weekaheadgifts.com/', 'I use Gift Reminders so I never forget a birthday. It emails you a week ahead with gift ideas. It\'s free.');
+    grShare('https://weekaheadgifts.com/', 'Be the one who always remembers. I use Gift Reminders: it emails you a week before birthdays with gift ideas. It\'s free.');
   });
 
   $('againBtn').addEventListener('click', function () {
