@@ -565,3 +565,4 @@ h1, h2, .step-title { font-family: Georgia, "Iowan Old Style", "Palatino Linotyp
 .preview-wish, .mock .wish { background: #eaf3ea; border: 1px solid #a9c9ae; }
 .preview-wish b, .mock .wish b { color: var(--brand-dark); }
 @media (max-width: 900px) { .hero-ctas { align-items: stretch; text-align: center; } .hero-ctas .hero-alt { align-self: center; } }
+.link-btn.inline { display: inline; margin: 0 0 0 4px; }

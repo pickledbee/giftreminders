@@ -94,6 +94,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <p class="name-hint">🔒 No last names or photos. Reminders only go to you, never to them.</p>
             <label>What's the occasion?</label>
             <div class="chips chips-tight" id="occasionChips"></div>
+            <div id="occNameWrap" class="hidden">
+              <label for="pOccName">What's the occasion?</label>
+              <input id="pOccName" type="text" maxlength="40" placeholder="Graduation, housewarming, retirement...">
+            </div>
             <div class="row">
               <div><label for="pMonth">Month</label><select id="pMonth"><option value="">Month</option></select></div>
               <div><label for="pDay">Day</label><select id="pDay"><option value="">Day</option></select></div>
@@ -117,6 +121,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div class="chips chips-tight chips-quick" id="interestChips"></div>
             <label for="pWish">Wish list <span class="opt">(optional)</span></label>
             <input id="pWish" type="text" maxlength="300" placeholder="LEGO treehouse, glitter gel pens">
+            <label for="pLast">Last gift you gave them <span class="opt">(optional)</span></label>
+            <input id="pLast" type="text" maxlength="120" placeholder="Dinosaur dig kit">
+            <p class="field-note">So your reminder can say "last time you gave..." and you never repeat a gift.</p>
 
             <div class="preview" aria-label="Preview of your reminder email">
               <div class="preview-bar">📬 YOUR EMAIL WILL LOOK LIKE THIS</div>

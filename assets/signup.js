@@ -16,6 +16,7 @@
   let step = 1;
   let occasion = 'Birthday';
   let budget = '$25-$50';
+  let editToken = '';
   const q = new URLSearchParams(window.__grQuery || location.search);
   const isInvite = !!(q.get('invite') && q.get('p'));
 
@@ -60,6 +61,8 @@
   }
   function drawOccasions() {
     chipRow($('occasionChips'), OCCASIONS, function (v) { return v === occasion; }, function (v) { occasion = v; drawOccasions(); updateWhen(); updatePreview(); });
+    $('occNameWrap').classList.toggle('hidden', occasion !== 'Other');
+    if (occasion === 'Other' && window.innerWidth > 900) setTimeout(function () { $('pOccName').focus(); }, 50);
   }
   function drawBudgets() {
     chipRow($('budgetChips'), GR.BUDGETS, function (v) { return v === budget; }, function (v) { budget = v; drawBudgets(); updatePreview(); });
@@ -90,7 +93,8 @@
     if (n < 14) return 'next ' + DAY_NAMES[d.getDay()];
     return 'on ' + GR.MONTHS[d.getMonth()] + ' ' + d.getDate();
   }
-  function occasionWord(o) { return o === 'Other' ? 'special day' : o.toLowerCase(); }
+  function occasionWord(o) { return o === 'Other' ? (($('pOccName').value.trim() || 'special day').toLowerCase()) : o.toLowerCase(); }
+  function occLabel(p) { return p.occasion === 'Other' && p.occasionName ? p.occasionName : p.occasion; }
   function nameNow() { return $('pPerson').value.trim(); }
   function possessive(n) { return n ? n + (/s$/i.test(n) ? "'" : "'s") : 'Their'; }
 
@@ -163,7 +167,7 @@
 
   function readPerson() {
     return {
-      person: nameNow(), occasion: occasion,
+      person: nameNow(), occasion: occasion, occasionName: occasion === 'Other' ? $('pOccName').value.trim() : '', lastGift: $('pLast').value.trim(),
       month: Number($('pMonth').value), day: Number($('pDay').value),
       year: $('pYear').value.trim(), relationship: $('pRel').value, budget: budget,
       interests: $('pInterests').value.trim(), wish: $('pWish').value.trim()
@@ -173,6 +177,9 @@
     p = p || {};
     $('pPerson').value = p.person || '';
     occasion = OCCASIONS.indexOf(p.occasion) > -1 ? p.occasion : 'Birthday';
+    $('pOccName').value = p.occasionName || '';
+    $('pLast').value = p.lastGift || '';
+    $('occNameWrap').classList.toggle('hidden', occasion !== 'Other');
     $('pMonth').value = p.month ? String(p.month) : '';
     fillDays();
     $('pDay').value = p.day ? String(p.day) : '';
@@ -203,7 +210,7 @@
     box.innerHTML = people.map(function (p, i) {
       return '<div class="person-chip">' +
         '<span class="pc-icon">' + (p.occasion === 'Anniversary' ? '💍' : p.occasion === 'Other' ? '⭐' : '🎂') + '</span>' +
-        '<span class="pc-text"><b>' + grEsc(p.person) + '</b><small>' + grEsc(p.occasion) + ' · ' + GR.MONTHS[p.month - 1] + ' ' + p.day + '</small></span>' +
+        '<span class="pc-text"><b>' + grEsc(p.person) + '</b><small>' + grEsc(occLabel(p)) + ' · ' + GR.MONTHS[p.month - 1] + ' ' + p.day + '</small></span>' +
         '<button type="button" class="btn btn-ghost btn-sm" data-edit="' + i + '">Edit</button>' +
         '<button type="button" class="btn btn-ghost btn-sm pc-remove" data-remove="' + i + '" aria-label="Remove ' + grEsc(p.person) + '">✕</button>' +
       '</div>';
@@ -225,6 +232,7 @@
   $('pMonth').addEventListener('change', function () { fillDays(); updateWhen(); });
   $('pDay').addEventListener('change', updateWhen);
   $('pPerson').addEventListener('input', function () { updateWhen(); });
+  $('pOccName').addEventListener('input', function () { updateWhen(); updatePreview(); });
   ['pYear', 'pWish', 'pRel'].forEach(function (id) { $(id).addEventListener('input', updatePreview); });
   $('pInterests').addEventListener('input', function () { drawInterests(); updatePreview(); });
 
@@ -266,10 +274,16 @@
     btn.disabled = true;
     btn.textContent = 'Saving...';
     try {
-      const data = await grApi('signup', {
+      let data;
+      if (editToken) {
+        try { data = await grApi('changeEmail', { token: editToken, email: email }); }
+        catch (e) { if (/Unknown action/i.test(e.message)) editToken = ''; else throw e; }
+      }
+      if (!data) data = await grApi('signup', {
         name: name, email: email, source: 'website', invite: isInvite ? (q.get('from') || 'family') : '',
         holidays: $('holidays').checked, website: $('website').value, dates: people
       });
+      if (data.editToken) editToken = data.editToken;
       try { localStorage.setItem('gr_me', JSON.stringify({ name: name, email: email })); } catch (e) { /* ignore */ }
       track('sign_up', { method: 'website', people: people.length, variant: window.__grHead });
       showSuccess(name, email, data.status);
@@ -301,13 +315,19 @@
     } else {
       $('successTitle').textContent = 'One last step: confirm your email';
       $('successBox').classList.add('needs-confirm');
-      steps.push('<b class="must">Important:</b> open the email we just sent to <b>' + grEsc(email) + '</b> and tap <b>Confirm my email</b>. Your reminders don\'t start until you do.<span class="spam-tip">📥 Not there in 2 minutes? Check Spam, and in Gmail the Promotions tab. Moving it to your inbox makes sure every reminder arrives.</span>');
+      steps.push('<b class="must">Important:</b> open the email we just sent to <b>' + grEsc(email) + '</b> and tap <b>Confirm my email</b>. Your reminders don\'t start until you do.<span class="spam-tip">📥 Not there in 2 minutes? Check Spam, and in Gmail the Promotions tab. Moving it to your inbox makes sure every reminder arrives. <button type="button" class="link-btn inline" id="resendBtn">Resend the email</button></span>');
     }
     steps.push(firstEmail);
     steps.push('Tap a gift idea and you\'re done. It repeats every year on its own.');
     steps.push('Need to change something later? Every email has a link to edit your list. No password needed.');
     $('nextSteps').innerHTML = steps.map(function (s) { return '<li><span>' + s + '</span></li>'; }).join('');
     if (status !== 'Active') $('nextSteps').firstChild.firstChild.insertAdjacentHTML('beforeend', '<button type="button" class="link-btn" id="fixEmailBtn">✏️ Typo in your email? Fix it</button>');
+    const rb = $('resendBtn');
+    if (rb) rb.addEventListener('click', async function () {
+      rb.disabled = true; rb.textContent = 'Sending...';
+      try { await grApi('resend', { email: email }); rb.textContent = '✓ Sent again. Give it a minute.'; track('resend_confirm'); }
+      catch (e) { rb.textContent = 'Couldn\'t resend right now. Try again in a few minutes.'; rb.disabled = false; }
+    });
     const fb = $('fixEmailBtn');
     if (fb) fb.addEventListener('click', function () {
       track('fix_email');
@@ -321,7 +341,7 @@
     $('successPeople').innerHTML =
       '<p class="small muted" style="margin-bottom:6px">Optional extras:</p>' +
       people.map(function (p, i) {
-        return '<div class="share-row"><div><b>' + grEsc(p.person) + '</b><div class="small muted">' + grEsc(p.occasion) + ' · ' + GR.MONTHS[p.month - 1] + ' ' + p.day + '</div></div>' +
+        return '<div class="share-row"><div><b>' + grEsc(p.person) + '</b><div class="small muted">' + grEsc(occLabel(p)) + ' · ' + GR.MONTHS[p.month - 1] + ' ' + p.day + '</div></div>' +
           '<div class="share-actions">' +
             '<a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="' + grCalendarLink(p) + '">📅 Add to calendar</a>' +
             '<button class="btn btn-sm" type="button" data-share="' + i + '">💌 Remind family too</button>' +

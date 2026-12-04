@@ -102,7 +102,7 @@
     const w = whenText(p);
     const label = p.occasion === 'Birthday' && p.age !== null && p.age !== ''
       ? 'Turns ' + (Number(p.age) + (p.daysAway > 0 ? 1 : 0)) + ' on ' + GR.MONTHS[p.month - 1] + ' ' + p.day
-      : p.occasion + ' · ' + GR.MONTHS[p.month - 1] + ' ' + p.day;
+      : (p.occasion === 'Other' && p.occasionName ? p.occasionName : p.occasion) + ' · ' + GR.MONTHS[p.month - 1] + ' ' + p.day;
     const years = [];
     const y = new Date().getFullYear();
     for (let k = y; k >= y - 5; k--) years.push(String(k));
