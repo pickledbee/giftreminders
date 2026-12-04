@@ -49,6 +49,17 @@
 
       <div id="pendingNote" class="alert alert-info hidden" style="margin:0 0 20px">Your email is not confirmed yet. Click "Confirm my email" in the message we sent so your reminders can start.</div>
 
+      <div id="upcoming" class="upcoming hidden"></div>
+
+      <div class="days-setting">
+        <label for="daysSelect"><b>⏰ How early should we remind you?</b></label>
+        <select id="daysSelect">
+          <option value="7">1 week before</option>
+          <option value="14">2 weeks before</option>
+          <option value="30">1 month before</option>
+        </select>
+      </div>
+
       <label class="toggle" style="margin:0 0 28px">
         <input type="checkbox" id="holidayToggle">
         <span><b>Holiday reminders</b>Valentine's Day, Easter, Mother's Day, Father's Day and Christmas, with ideas for each person.</span>
@@ -150,6 +161,18 @@
     $('emailLine').textContent = 'Reminders go to ' + family.email;
     $('pendingNote').classList.toggle('hidden', family.status !== 'Pending');
     $('holidayToggle').checked = !!family.holidays;
+    $('daysSelect').value = String(family.days || 7);
+    const soon = people.slice(0, 3);
+    $('upcoming').classList.toggle('hidden', !soon.length);
+    $('upcoming').innerHTML = '<h2 class="upcoming-title">Your upcoming special days</h2><div class="upcoming-list">' + soon.map(function (p) {
+      const icon = p.occasion === 'Anniversary' ? '💍' : p.occasion === 'Other' ? '⭐' : '🎂';
+      const occ = p.occasion === 'Other' && p.occasionName ? p.occasionName : p.occasion;
+      const bits = [];
+      if (p.occasion === 'Birthday' && p.age !== null && p.age !== '') bits.push('Turning ' + (Number(p.age) + (p.daysAway > 0 ? 1 : 0)));
+      if (p.occasion === 'Anniversary' && p.year) bits.push((new Date(Date.now() + p.daysAway * 86400000).getFullYear() - Number(p.year)) + ' years together');
+      if (p.interests) bits.push('Loves ' + p.interests.split(',')[0].trim().toLowerCase());
+      return '<a class="up-item" href="' + giftLink(p) + '"><span class="up-icon">' + icon + '</span><span class="up-text"><b>' + grEsc(p.name) + '\u2019s ' + grEsc(occ.toLowerCase()) + '</b><small>' + grEsc(bits.join(' · ') || GR.MONTHS[p.month - 1] + ' ' + p.day) + '</small></span><span class="up-days"><b>' + (p.daysAway === 0 ? 'Today' : p.daysAway) + '</b>' + (p.daysAway === 0 ? '' : (p.daysAway === 1 ? 'day' : 'days')) + '</span></a>';
+    }).join('') + '</div>';
     $('list').innerHTML = people.map(card).join('');
     $('emptyList').classList.toggle('hidden', people.length > 0);
     wire();
@@ -223,6 +246,15 @@
       family.holidays = on;
       grToast(on ? 'Holiday reminders are on' : 'Holiday reminders are off');
     } catch (err) { e.target.checked = !on; grToast(err.message); }
+  });
+
+  $('daysSelect').addEventListener('change', async function (e) {
+    const days = Number(e.target.value), old = String(family.days || 7);
+    try {
+      await grApi('setDays', { code: code, days: days });
+      family.days = days;
+      grToast('Got it. We\'ll remind you ' + (days === 7 ? '1 week' : days === 14 ? '2 weeks' : '1 month') + ' before each day.');
+    } catch (err) { e.target.value = old; grToast(/Unknown action/i.test(err.message) ? 'This option is almost ready. Please try again later.' : err.message); }
   });
 
   async function load() {

@@ -265,7 +265,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     if (f.age !== null && f.age < 18) sq += ' for ' + f.age + ' year old';
     else if (f.rel && f.rel !== 'Child') sq += ' for ' + relWord(f.rel).replace('your ', '');
     $('moreBox').innerHTML = '<h3>Want even more choices?</h3><p class="muted">See everything Amazon has for this search.</p>' +
-      '<a class="btn btn-outline" href="' + grAmazon(sq) + '" target="_blank" rel="nofollow sponsored noopener">Search Amazon for "' + grEsc(sq) + '"</a>';
+      '<a class="btn btn-outline" href="' + grAmazon(sq) + '" target="_blank" rel="nofollow sponsored noopener">Search Amazon for "' + grEsc(sq) + '"</a>' +
+      (typeof FREE_IDEAS !== 'undefined' ? '<div class="free-ideas" style="text-align:left;margin-top:22px"><h4>💌 Thoughtful ideas that cost nothing</h4><p class="small muted" style="margin:0 0 8px">The best gift is often you. Pair any of these with a present, or give them on their own.</p><div class="free-grid">' +
+        FREE_IDEAS.map(function (x) { return '<div class="free-card"><span>' + x.icon + '</span><b>' + x.title + '</b><small>' + x.desc + '</small></div>'; }).join('') + '</div></div>' : '');
 
     // Keep the address bar in sync so the page can be shared
     const keep = grQuery({ rel: f.rel, age: f.age === null ? '' : f.age, interest: fInterest.value.trim(), budget: f.budget, holiday: f.holiday });

@@ -159,6 +159,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <div><label for="email">Your email</label><input id="email" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com"></div>
             </div>
             <input class="trap" id="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <label>How early should we remind you?</label>
+            <div class="chips chips-tight" id="daysChips"></div>
+            <p class="field-note">One week works for most gifts. Choose more time for custom gifts, shipping far away, or planning a party.</p>
             <label class="toggle" style="margin-top:16px">
               <input type="checkbox" id="holidays" checked>
               <span><b>Also remind me before holidays</b>Valentine's Day, Easter, Mother's Day, Father's Day and Christmas. You can turn any of them off later from the edit link in your emails.</span>
@@ -181,7 +184,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="big">🎉</div>
           <h2 id="successTitle" style="font-size:26px;margin-top:10px">Almost done!</h2>
           <ol class="next-steps" id="nextSteps"></ol>
+          <div id="rewardBox" class="reward"></div>
           <div id="successPeople" style="margin:8px 0 18px"></div>
+          <div class="share-love">
+            <div class="share-love-title">Thoughtfulness runs in the family ❤️</div>
+            <p>Help someone else remember the people they love.</p>
+            <button type="button" class="btn" id="inviteFamily">💌 Invite a family member</button>
+          </div>
           <button class="btn btn-outline" id="againBtn" type="button">+ Add more people</button>
         </div>
         <p class="founder">Made in Wisconsin by a dad of three.</p>
@@ -312,7 +321,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="section" style="padding-bottom:0">
     <div class="container narrow">
       <div class="founder-card">
-        <div class="founder-mark" aria-hidden="true">B</div>
+        <div class="founder-mark" aria-hidden="true">B<img src="assets/bruce.jpg" alt="" onerror="this.remove()"></div>
         <div>
           <span class="eyebrow">Why I built this</span>
           <h2>Hi, I'm Bruce.</h2>

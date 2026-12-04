@@ -133,3 +133,40 @@ function grAngles(text, age, budget) {
     return { icon: x.icon, title: x.title, desc: x.why, search: x.q + (x.who === 'kid' || x.who === 'any' ? kidAge : '') + under };
   });
 }
+
+/* ---------- Free, no-cost ideas: thoughtfulness, not just shopping ---------- */
+const FREE_IDEAS = [
+  { icon: '✉️', title: 'Write a handwritten letter', desc: 'Share three favorite memories. It often gets kept for years.' },
+  { icon: '📞', title: 'Call them on the day', desc: 'Even five minutes. A voice means more than a text.' },
+  { icon: '🍪', title: 'Make something homemade', desc: 'Cookies, a card, or their favorite meal.' },
+  { icon: '📸', title: 'Make a photo memory', desc: 'A few photos of the two of you, printed or in a collage.' },
+  { icon: '🎟️', title: 'Plan time together', desc: 'An afternoon doing something they love, with you.' },
+  { icon: '🎥', title: 'Record a family video', desc: 'Everyone says one thing they love about them.' }
+];
+
+// Five gift ideas for one person: specific angles first, then the best catalog matches.
+function grIdeasFor(p, n) {
+  n = n || 5;
+  let age = null;
+  if (p.occasion === 'Birthday' && Number(p.year) > 1900) {
+    const next = typeof grNextDate === 'function' ? grNextDate(p.month, p.day) : new Date();
+    age = next.getFullYear() - Number(p.year);
+  }
+  const interest = String(p.interests || '').split(',')[0].trim();
+  const out = [], seen = {};
+  function add(x) { const k = x.title.toLowerCase(); if (!seen[k] && out.length < n) { seen[k] = 1; out.push(x); } }
+  (typeof grAngles === 'function' ? grAngles(interest, age, p.budget) : []).forEach(add);
+  if (typeof GIFTS !== 'undefined') {
+    const forAge = age !== null && age < 18 ? ' for ' + age + ' year old' : '';
+    GIFTS.map(function (g) {
+      let s = 0;
+      if (p.relationship && g.rel.length) { if (g.rel.indexOf(p.relationship) > -1) s += 3; else s -= 4; }
+      if (age !== null) { if (age >= g.ages[0] && age <= g.ages[1]) s += 3; else s -= 8; }
+      if (p.budget && g.budget.indexOf(p.budget) > -1) s += 2;
+      if (interest && g.words.some(function (w) { return interest.toLowerCase().indexOf(w) > -1; })) s += 6;
+      return { g: g, s: s };
+    }).filter(function (x) { return x.s >= 0; }).sort(function (a, b) { return b.s - a.s; })
+      .forEach(function (x) { add({ icon: x.g.icon, title: x.g.title, desc: x.g.desc, search: x.g.q + (x.g.ages[1] < 18 ? forAge : '') }); });
+  }
+  return out;
+}

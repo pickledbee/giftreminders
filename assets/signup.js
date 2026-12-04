@@ -17,6 +17,8 @@
   let occasion = 'Birthday';
   let budget = '$25-$50';
   let editToken = '';
+  let remindDays = 7;
+  const DAY_CHOICES = [[7, '1 week before'], [14, '2 weeks before'], [30, '1 month before']];
   const q = new URLSearchParams(window.__grQuery || location.search);
   const isInvite = !!(q.get('invite') && q.get('p'));
 
@@ -80,7 +82,14 @@
       drawInterests(); updatePreview();
     });
   }
-  drawOccasions(); drawBudgets(); drawInterests();
+  function drawDays() {
+    const el = $('daysChips');
+    el.innerHTML = DAY_CHOICES.map(function (c) {
+      return '<button type="button" class="chip' + (c[0] === remindDays ? ' on' : '') + '" aria-pressed="' + (c[0] === remindDays) + '" data-v="' + c[0] + '">' + c[1] + '</button>';
+    }).join('');
+    el.querySelectorAll('.chip').forEach(function (b) { b.addEventListener('click', function () { remindDays = Number(b.getAttribute('data-v')); drawDays(); }); });
+  }
+  drawOccasions(); drawBudgets(); drawInterests(); drawDays();
 
   /* ---------- Dates in plain words ---------- */
   function fmt(d) { return DAY_NAMES[d.getDay()] + ', ' + GR.MONTHS[d.getMonth()] + ' ' + d.getDate(); }
@@ -281,7 +290,7 @@
       }
       if (!data) data = await grApi('signup', {
         name: name, email: email, source: 'website', invite: isInvite ? (q.get('from') || 'family') : '',
-        holidays: $('holidays').checked, website: $('website').value, dates: people
+        holidays: $('holidays').checked, remindDays: remindDays, website: $('website').value, dates: people
       });
       if (data.editToken) editToken = data.editToken;
       try { localStorage.setItem('gr_me', JSON.stringify({ name: name, email: email })); } catch (e) { /* ignore */ }
@@ -303,9 +312,9 @@
     // The first reminder they'll get, so "what happens next" has a real date
     const soonest = people.map(function (p) {
       const date = grNextDate(p.month, p.day);
-      return { p: p, date: date, send: new Date(date.getTime() - 7 * 86400000) };
+      return { p: p, date: date, send: new Date(date.getTime() - remindDays * 86400000) };
     }).sort(function (a, b) { return a.date - b.date; })[0];
-    const firstEmail = daysAway(soonest.date) > 7
+    const firstEmail = daysAway(soonest.date) > remindDays
       ? 'On <b>' + fmt(soonest.send) + '</b> we\'ll email you gift ideas for ' + grEsc(soonest.p.person) + '.'
       : grEsc(possessive(soonest.p.person)) + ' day is coming up fast. <a href="gifts.html?' + grQuery({ interest: (soonest.p.interests || '').split(',')[0].trim(), rel: soonest.p.relationship, budget: soonest.p.budget }) + '">Browse gift ideas now</a>.';
 
@@ -338,6 +347,27 @@
       setTimeout(function () { $('email').focus(); $('email').select(); }, 300);
     });
 
+    // Instant reward: countdown and five ideas for each person, right now
+    const disc = '<p class="finder-disc">General ideas, not specific products. Links open Amazon search results. As an Amazon Associate we earn from qualifying purchases, at no extra cost to you.</p>';
+    $('rewardBox').innerHTML = '<h3 class="reward-title">Don\'t wait for the email. Here are ideas now:</h3>' + disc +
+      people.slice(0, 3).map(function (p, i) {
+        const d = daysAway(grNextDate(p.month, p.day));
+        const icon = p.occasion === 'Anniversary' ? '💍' : p.occasion === 'Other' ? '⭐' : '🎂';
+        const when = d === 0 ? 'is today!' : d === 1 ? 'is tomorrow!' : 'is in <b>' + d + ' days</b>';
+        const ideas = grIdeasFor(p, 5);
+        return '<details class="reward-person"' + (i === 0 ? ' open' : '') + '><summary><span class="rp-icon">' + icon + '</span><span>' + grEsc(possessive(p.person)) + ' ' + grEsc(occLabel(p).toLowerCase()) + ' ' + when + '</span></summary>' +
+          '<ol class="reward-ideas">' + ideas.map(function (x) {
+            return '<li><span class="ri-icon">' + x.icon + '</span><span class="ri-text"><b>' + grEsc(x.title) + '</b><small>' + grEsc(x.desc) + '</small></span>' +
+              '<a class="btn btn-outline btn-sm" href="' + grAmazon(x.search) + '" target="_blank" rel="nofollow sponsored noopener" data-reward="1">See options</a></li>';
+          }).join('') + '</ol>' +
+          '<a class="small" href="gifts.html?' + grQuery({ name: p.person, rel: p.relationship, interest: (p.interests || '').split(',')[0].trim(), budget: p.budget }) + '">More ideas for ' + grEsc(p.person) + ' →</a>' +
+        '</details>';
+      }).join('') +
+      '<div class="free-ideas"><h4>💌 Ideas that cost nothing</h4><div class="free-grid">' +
+        FREE_IDEAS.slice(0, 3).map(function (f) { return '<div class="free-card"><span>' + f.icon + '</span><b>' + f.title + '</b><small>' + f.desc + '</small></div>'; }).join('') +
+      '</div></div>';
+    $('rewardBox').querySelectorAll('[data-reward]').forEach(function (a) { a.addEventListener('click', function () { track('gift_click', { source: 'signup_reward' }); }); });
+
     $('successPeople').innerHTML =
       '<p class="small muted" style="margin-bottom:6px">Optional extras:</p>' +
       people.map(function (p, i) {
@@ -355,6 +385,11 @@
     });
     card.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+
+  $('inviteFamily').addEventListener('click', function () {
+    track('invite_family');
+    grShare('https://weekaheadgifts.com/', 'I use Gift Reminders so I never forget a birthday. It emails you a week ahead with gift ideas. It\'s free.');
+  });
 
   $('againBtn').addEventListener('click', function () {
     $('successBox').classList.add('hidden');
