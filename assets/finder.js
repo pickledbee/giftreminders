@@ -78,17 +78,25 @@
     $('fEmpty').classList.toggle('hidden', !!any);
     $('fResults').classList.toggle('hidden', !any);
     if (!any) return;
-    const list = rank();
+    let list = rank();
     const love = $('fLove').value.split(',')[0].trim();
     let head = 'Ideas for ' + (f.who ? WHO_WORDS[f.who] : (AGE_WORDS[f.age] || 'them'));
     if (love) head += ' who loves ' + love.toLowerCase();
     $('fHead').textContent = head;
     const age = f.age === '' ? null : Number(f.age);
-    // Too few catalog matches? Add clearly labeled searches for exactly what they typed.
-    if (love && list.length < 4) {
+    // Specific, age-aware angles for what they love (e.g. gardening for a grandparent)
+    const angles = grAngles(love, age, f.budget).map(function (a) {
+      return { g: { icon: a.icon, title: a.title, desc: a.desc, q: a.search, ages: [0, 120] }, why: [], hit: true, search: true };
+    });
+    if (angles.length) {
+      const seen = {};
+      list = list.slice(0, 1).concat(angles).filter(function (x) { const k = x.g.title.toLowerCase(); if (seen[k]) return false; seen[k] = 1; return true; }).slice(0, 4);
+    }
+    // Still short and we don't know this interest? Add clearly labeled searches for exactly what they typed.
+    if (love && list.length < 3) {
       const forAge = age !== null && age < 18 ? ' for ' + age + ' year old' : (f.who === 'Grandparent' ? ' for grandparents' : '');
       [[love + ' gifts', 'Gift-ready picks for someone who loves ' + love.toLowerCase() + '.'], [love + ' starter kit', 'Something new to try in what they already love.'], [love + ' books', 'Ideas and inspiration to read.']]
-        .slice(0, 4 - list.length).forEach(function (e) {
+        .slice(0, 3 - list.length).forEach(function (e) {
           list.push({ g: { icon: '🔎', title: e[0].charAt(0).toUpperCase() + e[0].slice(1), desc: e[1], q: e[0].toLowerCase() + forAge, ages: [0, 120] }, why: [], hit: false, search: true });
         });
     }

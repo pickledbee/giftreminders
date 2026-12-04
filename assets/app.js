@@ -32,6 +32,7 @@ const LOGO_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-widt
         '<a class="header-cta" href="index.html#signup">Get reminders</a>' +
         '<button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>' +
         '<nav class="nav" aria-label="Main">' +
+          '<a href="index.html#finder">Gift Finder</a>' +
           link('gifts.html', 'Gift Ideas') +
           link('wishlist.html', 'Wish Lists') +
           '<a href="index.html#how">How It Works</a>' +

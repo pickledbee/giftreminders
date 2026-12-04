@@ -47,7 +47,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="hero hero-v3">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow">Free for families</span>
+        <span class="eyebrow">Free for family &amp; friends</span>
         <h1 id="heroHead">Never let someone you love <span>feel forgotten.</span></h1>
         <p class="lead">Remember every special occasion. Find thoughtful gifts. We email you <b>7 days before</b> with ideas picked for that person, automatically.</p>
         <p class="tagline">You remember the people. We'll remember the dates.</p>
@@ -59,6 +59,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </ol>
 
         <p class="trust-line">Free • Quick setup • No password</p>
+        <div class="hero-ctas">
+          <a class="btn btn-lg" href="#signup" id="heroStart">Add your first reminder →</a>
+          <a class="hero-alt" href="#finder">🎁 Need a gift today? Find one in 10 seconds</a>
+        </div>
         <ul class="promise">
           <li><span>✏️</span><span><b>Edit anytime.</b> Every email has a 1-click link to add, change or remove birthdays.</span></li>
           <li><span>🔒</span><span><b>No spam, never sold.</b> We're supported only when you choose to shop through our Amazon links.</span></li>
@@ -104,7 +108,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <p class="muted small step-sub">All optional. Skip it and we'll still remind you.</p>
             <div class="row">
               <div><label for="pRel">Relationship</label><select id="pRel"></select></div>
-              <div><label for="pYear">Year born <span class="opt">(for age)</span></label><input id="pYear" type="number" inputmode="numeric" min="1900" max="2100" placeholder="2018"></div>
+              <div><label for="pYear">Year born <span class="opt">(optional)</span></label><input id="pYear" type="number" inputmode="numeric" min="1900" max="2100" placeholder="2018"><p class="field-note">We update their age automatically every year.</p></div>
             </div>
             <label>Gift budget</label>
             <div class="chips chips-tight" id="budgetChips"></div>
@@ -145,7 +149,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <input class="trap" id="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
             <label class="toggle" style="margin-top:16px">
               <input type="checkbox" id="holidays" checked>
-              <span><b>Also remind me before holidays</b>Valentine's, Easter, Mother's Day, Father's Day and Christmas.</span>
+              <span><b>Also remind me before holidays</b>Valentine's Day, Easter, Mother's Day, Father's Day and Christmas. You can turn any of them off later from the edit link in your emails.</span>
             </label>
             <button type="button" class="btn btn-lg btn-block" id="submitBtn" style="margin-top:18px">Set up my free reminders</button>
             <div class="reassure">
@@ -357,6 +361,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <script src="assets/app.js"></script>
 <script src="assets/gifts-data.js"></script>
+<script src="assets/angles.js"></script>
 <script src="assets/signup.js"></script>
 <script src="assets/finder.js"></script>
 </body>

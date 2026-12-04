@@ -307,6 +307,16 @@
     steps.push('Tap a gift idea and you\'re done. It repeats every year on its own.');
     steps.push('Need to change something later? Every email has a link to edit your list. No password needed.');
     $('nextSteps').innerHTML = steps.map(function (s) { return '<li><span>' + s + '</span></li>'; }).join('');
+    if (status !== 'Active') $('nextSteps').firstChild.firstChild.insertAdjacentHTML('beforeend', '<button type="button" class="link-btn" id="fixEmailBtn">✏️ Typo in your email? Fix it</button>');
+    const fb = $('fixEmailBtn');
+    if (fb) fb.addEventListener('click', function () {
+      track('fix_email');
+      $('successBox').classList.add('hidden');
+      $('wizardSteps').classList.remove('hidden');
+      go(3);
+      showMsg('Fix your email below, then tap the button again. We\'ll send a fresh confirmation.', true);
+      setTimeout(function () { $('email').focus(); $('email').select(); }, 300);
+    });
 
     $('successPeople').innerHTML =
       '<p class="small muted" style="margin-bottom:6px">Optional extras:</p>' +
@@ -359,6 +369,15 @@
     go(1);
     setTimeout(function () { if (!nameNow()) $('pPerson').focus({ preventScroll: true }); }, 400);
   };
+
+  const heroStart = $('heroStart');
+  if (heroStart) heroStart.addEventListener('click', function (e) {
+    e.preventDefault();
+    track('hero_cta');
+    if (!$('successBox').classList.contains('hidden') || step !== 1) { /* keep where they are */ }
+    card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(function () { if (step === 1) $('pPerson').focus({ preventScroll: true }); }, 500);
+  });
 
   /* ---------- Phone-only floating button when the form is off screen ---------- */
   const sticky = $('stickyCta');
