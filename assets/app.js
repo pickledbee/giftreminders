@@ -28,7 +28,8 @@ const LOGO_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-widt
     header.className = 'site-header';
     header.innerHTML =
       '<div class="container">' +
-        '<a class="logo" href="index.html"><span class="logo-mark">' + LOGO_SVG + '</span>' + GR.SITE_NAME + '</a>' +
+        '<a class="logo" href="index.html"><span class="logo-mark">' + LOGO_SVG + '</span><span class="logo-text">' + GR.SITE_NAME + '<small>A week ahead, every year</small></span></a>' +
+        '<a class="header-cta" href="index.html#signup">Get reminders</a>' +
         '<button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>' +
         '<nav class="nav" aria-label="Main">' +
           link('gifts.html', 'Gift Ideas') +
