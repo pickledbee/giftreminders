@@ -62,6 +62,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="hero-ctas">
           <a class="btn btn-lg" href="#signup" id="heroStart">Add your first reminder →</a>
           <a class="hero-alt" href="#finder">🎁 Need a gift today? Find one in 10 seconds</a>
+          <a class="hero-alt" href="#video" id="watchVideo">▶ Watch how it works (70 seconds)</a>
         </div>
         <ul class="promise">
           <li><span>✏️</span><span><b>Edit anytime.</b> Every email has a 1-click link to add, change or remove birthdays.</span></li>
@@ -232,6 +233,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2>Set it once. It runs itself every year.</h2>
         <p class="lead">No app to download and no account to remember.</p>
       </div>
+      <div class="video-wrap" id="video">
+        <div class="video-frame">
+          <video id="howVideo" controls playsinline preload="none" poster="assets/video/how-it-works-poster.jpg" width="720" height="1280" aria-label="Video: how Gift Reminders works">
+            <source src="assets/video/how-it-works.mp4" type="video/mp4">
+            Your browser can't play this video. <a href="assets/video/how-it-works.mp4">Download it here</a>.
+          </video>
+        </div>
+        <p class="video-note">▶ 70 seconds · turn your sound on 🔊 · captions included</p>
+      </div>
       <div class="how-grid">
         <div class="timeline">
           <div class="tl-item">
@@ -371,5 +381,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script src="assets/angles.js"></script>
 <script src="assets/signup.js"></script>
 <script src="assets/finder.js"></script>
+<script>
+(function () {
+  var v = document.getElementById('howVideo'), link = document.getElementById('watchVideo');
+  if (!v) return;
+  function track(n, x) { try { if (window.gtag) gtag('event', n, x || {}); } catch (e) {} }
+  if (link) link.addEventListener('click', function (e) {
+    e.preventDefault();
+    document.getElementById('video').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(function () { try { v.play(); } catch (err) {} }, 500);
+  });
+  var started = false, done = false;
+  v.addEventListener('play', function () { if (!started) { started = true; track('video_play'); } });
+  v.addEventListener('ended', function () { if (!done) { done = true; track('video_complete'); } });
+})();
+</script>
 </body>
 </html>
