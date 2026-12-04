@@ -299,11 +299,13 @@
     if (status === 'Active') {
       $('successTitle').textContent = 'Saved! You\'re all set.';
     } else {
-      $('successTitle').textContent = 'Last step: check your email';
-      steps.push('Open the email we just sent to <b>' + grEsc(email) + '</b> and tap <b>Confirm my email</b>. Not there in 2 minutes? Check your spam folder.');
+      $('successTitle').textContent = 'One last step: confirm your email';
+      $('successBox').classList.add('needs-confirm');
+      steps.push('<b class="must">Important:</b> open the email we just sent to <b>' + grEsc(email) + '</b> and tap <b>Confirm my email</b>. Your reminders don\'t start until you do.<span class="spam-tip">📥 Not there in 2 minutes? Check Spam, and in Gmail the Promotions tab. Moving it to your inbox makes sure every reminder arrives.</span>');
     }
     steps.push(firstEmail);
     steps.push('Tap a gift idea and you\'re done. It repeats every year on its own.');
+    steps.push('Need to change something later? Every email has a link to edit your list. No password needed.');
     $('nextSteps').innerHTML = steps.map(function (s) { return '<li><span>' + s + '</span></li>'; }).join('');
 
     $('successPeople').innerHTML =

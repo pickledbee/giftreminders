@@ -157,13 +157,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   // Cards built from exactly what they typed, so a search is never off-topic.
   function exactCards(text, f) {
-    const forAge = f.age !== null && f.age < 18 ? ' for ' + f.age + ' year old' : '';
+    // Specific angles on what they typed, so it never just repeats their word back.
+    const T = text.charAt(0).toUpperCase() + text.slice(1);
+    const kid = f.age !== null && f.age < 18;
+    const forAge = kid ? ' for ' + f.age + ' year old' : '';
+    const ageLabel = kid ? (f.age <= 2 ? 'for little ones' : 'for ages ' + Math.max(1, f.age - 1) + '-' + (f.age + 1)) : '';
+    const m = (f.budget || '').match(/\$(\d+)(?!.*\$\d)/);
+    const top = f.budget === '$100+' ? '' : (m ? m[1] : '');
+    const under = top ? ' under $' + top : '';
     return [
-      { icon: '🎯', title: text, desc: 'Everything for "' + text + '", the exact thing they love.', search: text + forAge, exact: true },
-      { icon: '🎁', title: text + ' gift ideas', desc: 'Gift-ready picks and bundles for ' + text + ' fans.', search: text + ' gifts' + forAge, exact: true },
-      { icon: '🧩', title: text + ' accessories', desc: 'Add-ons and extras that go with it.', search: text + ' accessories', exact: true }
+      { icon: '🎯', title: kid ? T + ' sets ' + ageLabel : 'Top-rated ' + text + ' gifts', desc: kid ? 'Popular ' + text + ' picks sized right for their age, not too easy and not too hard.' : 'Well-reviewed ' + text + ' picks people actually use.', search: text + (kid ? ' set' : ' gifts') + forAge + under },
+      { icon: '🛠️', title: 'Creative ' + text + ' kits' + under, desc: 'Something to build, make or try, a fresh way to enjoy ' + text + '.', search: text + ' kit' + forAge + under },
+      { icon: '📚', title: T + ' books and activities', desc: 'Idea books, guides or activity books for a ' + text + ' fan.', search: text + ' activity book' + forAge },
+      { icon: '🧩', title: T + ' storage and extras', desc: 'Practical add-ons that make what they already have more fun to use.', search: text + ' storage accessories' }
     ];
   }
+
 
   function relWord(rel) {
     return ({ 'Spouse/Partner': 'your partner', 'Child': 'kids', 'Grandparent': 'grandparents', 'Grandchild': 'grandkids', 'Niece/Nephew': 'nieces and nephews', 'Teacher': 'teachers', 'Coworker': 'coworkers', 'Friend': 'friends', 'Sibling': 'siblings' })[rel] || (rel ? rel : '');
@@ -214,11 +223,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     const total = exact.length + ranked.length;
     $('resultsTitle').textContent = firstInterest ? total + ' ideas for "' + firstInterest + '"' : (anyFilter ? total + ' ideas matched' : 'Popular gift ideas');
 
+    const text0 = firstInterest;
     const exactHtml = exact.map(function (c, i) {
       return '<article class="gift-card' + (i === 0 ? ' top-pick' : '') + '">' +
         '<div class="gift-emoji" aria-hidden="true">' + c.icon + '</div>' +
-        '<h3>' + grEsc(c.title.charAt(0).toUpperCase() + c.title.slice(1)) + '</h3>' +
-        '<div class="gift-tags"><span class="pill pill-green">Exact match</span></div>' +
+        '<h3>' + grEsc(c.title) + '</h3>' +
+        '<div class="gift-tags"><span class="pill pill-green">Matches "' + grEsc(text0) + '"</span></div>' +
         '<p>' + grEsc(c.desc) + '</p>' +
         '<a class="btn btn-block" href="' + grAmazon(c.search) + '" target="_blank" rel="nofollow sponsored noopener">See options on Amazon</a>' +
         '<button class="btn btn-ghost btn-sm btn-block add-wish" type="button" data-wish="' + grEsc(c.title.charAt(0).toUpperCase() + c.title.slice(1)) + '" style="margin-top:6px">+ Wish list</button>' +

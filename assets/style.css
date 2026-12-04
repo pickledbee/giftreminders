@@ -542,3 +542,15 @@ h1, h2, .step-title { font-family: Georgia, "Iowan Old Style", "Palatino Linotyp
 .site-header .logo { min-width: 0; }
 @media (max-width: 480px) { .site-header .logo-text { font-size: 19px; } .site-header .logo-mark { width: 36px; height: 36px; } .site-header .logo { gap: 9px; } }
 @media (max-width: 370px) { .site-header .logo-text { font-size: 17px; } }
+
+/* ---------- Trust and clarity fixes (v6) ---------- */
+.promise { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+.promise li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: var(--ink-2); background: rgba(255, 255, 255, .7); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.promise b { color: var(--ink); }
+.add-person-big { border: 2px dashed var(--brand-200); background: var(--brand-50); color: var(--brand-dark); font-weight: 800; border-radius: 12px; width: 100%; cursor: pointer; }
+.family-tip { margin: 6px 0 4px; text-align: center; }
+.needs-confirm .next-steps li:first-child { background: #fff8e6; border: 2px solid var(--accent); }
+.needs-confirm .next-steps li:first-child::before { background: var(--accent); }
+.next-steps .must { color: var(--accent); }
+.spam-tip { display: block; margin-top: 8px; font-size: 14px; color: var(--ink-2); background: #fff; border-radius: 8px; padding: 8px 10px; }
+@media (max-width: 900px) { .promise li { font-size: 14px; padding: 8px 10px; } }
