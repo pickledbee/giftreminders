@@ -21,11 +21,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </script>
 <!-- End Google Analytics -->
 
+<link rel="canonical" href="https://weekaheadgifts.com/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gift Reminders | Never Miss a Birthday Again</title>
-<meta name="description" content="Add a birthday in 30 seconds. We email you 7 days before with gift ideas matched to that person. Free.">
+<title>Gift Reminders | Never Let Someone You Love Feel Forgotten</title>
+<meta name="description" content="Free birthday, anniversary and holiday reminders. We email you a week ahead with thoughtful gift ideas matched to each person.">
 <meta property="og:title" content="Gift Reminders | Never Miss a Birthday Again">
 <meta property="og:description" content="Free reminders a week before every birthday, anniversary and holiday, with gift ideas that fit.">
+<meta property="og:url" content="https://weekaheadgifts.com/">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Gift Reminders","alternateName":"WeekAheadGifts","url":"https://weekaheadgifts.com/","description":"Free birthday, anniversary and holiday reminders with gift ideas matched to each person."}</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
 <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -44,20 +48,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="container hero-grid">
       <div class="hero-copy">
         <span class="eyebrow">Free for families</span>
-        <h1>Never miss a birthday <span>or the perfect gift</span> again.</h1>
-        <p class="lead">Tell us whose birthday is coming. We email you <b>7 days before</b> with gift ideas picked for them. That's it.</p>
+        <h1 id="heroHead">Never let someone you love <span>feel forgotten.</span></h1>
+        <p class="lead">Remember every special occasion. Find thoughtful gifts. We email you <b>7 days before</b> with ideas picked for that person, automatically.</p>
+        <p class="tagline">You remember the people. We'll remember the dates.</p>
 
         <ol class="flow" aria-label="How it works">
-          <li><span class="flow-icon">✍️</span><span><b>Add a birthday</b><small>30 seconds, no password</small></span></li>
+          <li><span class="flow-icon">✍️</span><span><b>Add a birthday</b><small>Quick setup, no password</small></span></li>
           <li><span class="flow-icon">📬</span><span><b>Get an email 7 days before</b><small>Plus a nudge 2 days before</small></span></li>
           <li><span class="flow-icon">🎁</span><span><b>Tap a gift idea</b><small>Matched to their age and interests</small></span></li>
         </ol>
 
-        <div class="trust">
-          <span><i class="check">✓</i> Free</span>
-          <span><i class="check">✓</i> No app or password</span>
-          <span><i class="check">✓</i> Unsubscribe in one click</span>
-        </div>
+        <p class="trust-line">Free • Quick setup • No password</p>
         <a class="scroll-cue-link scroll-cue-desktop-link" href="#how">
           <span>Scroll down for more amazing features</span>
           <span class="scroll-arrow" aria-hidden="true">↓</span>
@@ -140,7 +141,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <input type="checkbox" id="holidays" checked>
               <span><b>Also remind me before holidays</b>Valentine's, Easter, Mother's Day, Father's Day and Christmas.</span>
             </label>
-            <button type="button" class="btn btn-lg btn-block" id="submitBtn" style="margin-top:18px">Start my free reminders</button>
+            <button type="button" class="btn btn-lg btn-block" id="submitBtn" style="margin-top:18px">Set up my free reminders</button>
             <div class="reassure">
               <span>🔒 Only emails about your dates</span>
               <span>🙅 Never sold</span>
@@ -169,6 +170,42 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </section>
 
+  <!-- INSTANT GIFT FINDER: value before any email -->
+  <section class="section section-soft" id="finder">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Shopping right now?</span>
+        <h2>Find a thoughtful gift in 10 seconds</h2>
+        <p class="lead">No email needed. Tap a few answers and ideas appear.</p>
+      </div>
+      <div class="finder">
+        <div class="finder-q">
+          <div class="fq"><b>Who is it for?</b><div class="chips chips-tight" id="fWho"></div></div>
+          <div class="fq"><b>How old?</b><div class="chips chips-tight" id="fAge"></div></div>
+          <div class="fq"><b>What do they love?</b>
+            <input id="fLove" type="text" maxlength="80" placeholder="Art, gardening, fishing...">
+            <div class="chips chips-tight chips-quick" id="fLoveChips"></div>
+          </div>
+          <div class="fq"><b>Budget</b><div class="chips chips-tight" id="fBudget"></div></div>
+        </div>
+        <div class="finder-out" aria-live="polite">
+          <div id="fEmpty" class="finder-empty">👈 Pick who it's for to see ideas.</div>
+          <div id="fResults" class="hidden">
+            <h3 id="fHead" class="finder-head"></h3>
+            <p class="finder-disc">These are general ideas, not specific products. Links open Amazon search results with current options and prices. As an Amazon Associate we earn from qualifying purchases, at no extra cost to you.</p>
+            <div id="fList" class="finder-list"></div>
+            <div class="finder-actions">
+              <button type="button" class="btn btn-lg" id="fRemind">🔔 Remind me before their birthday</button>
+              <a class="btn btn-outline" id="fMore" href="gifts.html">See more ideas</a>
+            </div>
+            <p class="small muted center" style="margin:8px 0 0">Your answers carry over, so you won't retype anything.</p>
+          </div>
+          <p class="small center" style="margin:10px 0 0" id="fGuides">Or read a <a href="guides.html">hand-picked gift guide</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- HOW IT WORKS -->
   <section class="section" id="how">
     <div class="container">
@@ -181,7 +218,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="timeline">
           <div class="tl-item">
             <div class="tl-day">Today</div>
-            <div><h3>You add Emma's birthday</h3><p class="muted">Her name, the date, and what she loves. Takes about 30 seconds.</p></div>
+            <div><h3>You add Emma's birthday</h3><p class="muted">Her name, the date, and what she loves. One short form.</p></div>
           </div>
           <div class="tl-item">
             <div class="tl-day">7 days before</div>
@@ -217,7 +254,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <p>Every email includes your private <b>My Reminders</b> link. Tap it to edit wish lists, save gift history, turn holiday emails on or off, or remove someone in seconds.</p>
         </div>
       </div>
-      <div class="center" style="margin-top:28px"><a class="btn btn-lg" href="#signup">Add my first birthday</a></div>
+      <div class="center" style="margin-top:28px"><a class="btn btn-lg" href="#signup">Set up my free reminders</a></div>
     </div>
   </section>
 
@@ -235,6 +272,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="card feature"><div class="icon">💌</div><div><h3>Share with Grandma</h3><p>Send one link so grandparents, aunts and uncles get the same reminder.</p></div></div>
         <div class="card feature"><div class="icon">📝</div><div><h3>Gift history</h3><p>Remember what you gave last year so you never give the same gift twice.</p></div></div>
         <div class="card feature"><div class="icon">📅</div><div><h3>Add to calendar</h3><p>One tap adds each date to Google Calendar, repeating every year.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUNDER -->
+  <section class="section" style="padding-bottom:0">
+    <div class="container narrow">
+      <div class="founder-card">
+        <div class="founder-mark" aria-hidden="true">B</div>
+        <div>
+          <span class="eyebrow">Why I built this</span>
+          <h2>Hi, I'm Bruce.</h2>
+          <p>I'm a dad of three in Wisconsin and a violin teacher. Between my kids, my family and my students, there are a lot of birthdays to keep track of.</p>
+          <p>Remembering the date is only half of it. The hard part is thinking of something they'll actually love, in time to get it. I built Gift Reminders to do both: one email a week ahead, with ideas picked for that person.</p>
+          <p>It's free, and I'll never sell your information.</p>
+          <p class="sig">Bruce, founder</p>
+        </div>
       </div>
     </div>
   </section>
@@ -275,21 +329,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="container">
       <div class="cta-band">
         <div>
-          <h2>Shopping for someone right now?</h2>
-          <p>Browse gift ideas by age, interest, person and budget.</p>
+          <h2>Make someone feel remembered this year</h2>
+          <p>Add one birthday today. We'll take care of the reminders from here.</p>
         </div>
-        <a class="btn btn-lg" href="gifts.html">Find a gift</a>
+        <div class="cta-pair">
+          <a class="btn btn-lg" href="#signup">Set up my free reminders</a>
+          <a class="btn btn-lg btn-on-dark" href="gifts.html">Browse gift ideas</a>
+        </div>
       </div>
     </div>
   </section>
 </main>
 
 <!-- Phone-only button that follows you down the page -->
-<a class="sticky-cta hidden" id="stickyCta" href="#signup">🎁 Add a birthday, it's free</a>
+<a class="sticky-cta hidden" id="stickyCta" href="#signup">🎁 Set up my free reminders</a>
 
 <footer id="site-footer"></footer>
 
 <script src="assets/app.js"></script>
+<script src="assets/gifts-data.js"></script>
 <script src="assets/signup.js"></script>
+<script src="assets/finder.js"></script>
 </body>
 </html>

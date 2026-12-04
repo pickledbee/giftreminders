@@ -24,6 +24,18 @@
     try { if (window.gtag) window.gtag('event', name, extra || {}); } catch (e) { /* ignore */ }
   }
 
+  /* ---------- Headline test: half see the new message, half the original ---------- */
+  (function headlineTest() {
+    let v = '';
+    try { v = localStorage.getItem('gr_head') || ''; } catch (e) { /* ignore */ }
+    if (v !== 'A' && v !== 'B') { v = Math.random() < 0.5 ? 'A' : 'B'; try { localStorage.setItem('gr_head', v); } catch (e) { /* ignore */ } }
+    if (q.get('head') === 'A' || q.get('head') === 'B') v = q.get('head');
+    const h = $('heroHead');
+    if (h && v === 'B') h.innerHTML = 'Never miss a birthday <span>or the perfect gift</span> again.';
+    window.__grHead = v;
+    track('headline_seen', { variant: v });
+  })();
+
   /* ---------- Build the dropdowns and chips ---------- */
   $('pMonth').insertAdjacentHTML('beforeend', GR.MONTHS.map(function (m, i) { return '<option value="' + (i + 1) + '">' + m + '</option>'; }).join(''));
   function fillDays() {
@@ -139,7 +151,7 @@
     if (top < 0 || top > window.innerHeight * 0.6) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
     const first = document.querySelector('.wizard .step[data-step="' + n + '"] input:not(.trap), .wizard .step[data-step="' + n + '"] select');
     if (first && !first.value && window.innerWidth > 900) setTimeout(function () { first.focus({ preventScroll: true }); }, 250);
-    track('signup_step', { step: n });
+    track('signup_step', { step: n, variant: window.__grHead });
   }
 
   function showMsg(text, ok) {
@@ -259,13 +271,13 @@
         holidays: $('holidays').checked, website: $('website').value, dates: people
       });
       try { localStorage.setItem('gr_me', JSON.stringify({ name: name, email: email })); } catch (e) { /* ignore */ }
-      track('sign_up', { method: 'website', people: people.length });
+      track('sign_up', { method: 'website', people: people.length, variant: window.__grHead });
       showSuccess(name, email, data.status);
     } catch (err) {
       showMsg(err.message || 'Something went wrong. Please try again.');
     } finally {
       btn.disabled = false;
-      btn.textContent = 'Start my free reminders';
+      btn.textContent = 'Set up my free reminders';
     }
   });
 
@@ -327,7 +339,7 @@
     banner.classList.remove('hidden');
     people = [{ person: q.get('p'), occasion: OCCASIONS.indexOf(q.get('o')) > -1 ? q.get('o') : 'Birthday', month: Number(q.get('m')), day: Number(q.get('d')), year: q.get('y') || '', relationship: 'Grandchild', budget: '$25-$50', interests: q.get('i') || '', wish: '' }];
     if (people[0].month && people[0].day) { go(3); } else { loadPerson(people[0]); people = []; go(1); }
-  } else if (q.get('p') || q.get('m')) {
+  } else if (q.get('p') || q.get('m') || q.get('i') || q.get('rel') || q.get('b')) {
     loadPerson({ person: q.get('p'), occasion: q.get('o'), month: q.get('m'), day: q.get('d'), interests: q.get('i'), relationship: q.get('rel'), budget: q.get('b'), wish: q.get('w') });
     go(q.get('p') && q.get('m') && q.get('d') ? 2 : 1);
   } else {
@@ -335,15 +347,33 @@
     step = 1;
   }
 
+  /* ---------- The gift finder hands its answers to the signup ---------- */
+  window.grPrefill = function (pre) {
+    const cur = readPerson();
+    $('wizardSteps').classList.remove('hidden');
+    $('successBox').classList.add('hidden');
+    editIndex = -1;
+    loadPerson(Object.assign(cur, pre));
+    go(1);
+    setTimeout(function () { if (!nameNow()) $('pPerson').focus({ preventScroll: true }); }, 400);
+  };
+
   /* ---------- Phone-only floating button when the form is off screen ---------- */
   const sticky = $('stickyCta');
   if (sticky && 'IntersectionObserver' in window) {
     let formVisible = true;
-    new IntersectionObserver(function (entries) {
-      formVisible = entries[0].isIntersecting;
+    let finderVisible = false;
+    const finder = $('finder');
+    function update() {
       const below = card.getBoundingClientRect().bottom < 0;
-      sticky.classList.toggle('hidden', formVisible || !below || !$('successBox').classList.contains('hidden'));
-    }, { threshold: 0.05 }).observe(card);
+      sticky.classList.toggle('hidden', formVisible || finderVisible || !below || !$('successBox').classList.contains('hidden'));
+    }
+    const io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.target === card) formVisible = en.isIntersecting; else finderVisible = en.isIntersecting; });
+      update();
+    }, { threshold: 0.05 });
+    io.observe(card);
+    if (finder) io.observe(finder);
     sticky.addEventListener('click', function () { track('sticky_cta_tap'); });
   }
 })();

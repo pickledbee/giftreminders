@@ -62,6 +62,7 @@ const LOGO_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-widt
             '<a href="index.html#signup">Get reminders</a>' +
             '<a href="gifts.html">Gift ideas</a>' +
             '<a href="wishlist.html">Make a wish list</a>' +
+            '<a href="guides.html">Gift guides</a>' +
             '<a href="gifts.html?holiday=christmas">Christmas gifts</a>' +
             '<a href="gifts.html?rel=Grandparent">Gifts for grandparents</a>' +
           '</div>' +
