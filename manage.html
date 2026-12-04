@@ -222,6 +222,7 @@
       });
 
       el.querySelector('.m-share').addEventListener('click', function () {
+        grCount('invite_family');
         grShare(grInviteLink({ person: p.name, occasion: p.occasion, month: p.month, day: p.day, year: p.year, interests: p.interests }, family.name),
           'Get a reminder before ' + p.name + "'s " + p.occasion.toLowerCase());
       });

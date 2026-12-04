@@ -405,8 +405,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     setTimeout(function () { try { v.play(); } catch (err) {} }, 500);
   }); });
   var started = false, done = false;
-  v.addEventListener('play', function () { if (!started) { started = true; track('video_play'); } });
-  v.addEventListener('ended', function () { if (!done) { done = true; track('video_complete'); } });
+  v.addEventListener('play', function () { if (!started) { started = true; track('video_play'); grCount('video_play'); } });
+  v.addEventListener('ended', function () { if (!done) { done = true; track('video_complete'); grCount('video_complete'); } });
 })();
 </script>
 </body>

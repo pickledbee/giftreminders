@@ -324,6 +324,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }
 
   $('createBtn').addEventListener('click', function () {
+    grCount('wishlist_created');
     if ($('wItem').value.trim()) addItem();
     readForm();
     const err = $('buildMsg');

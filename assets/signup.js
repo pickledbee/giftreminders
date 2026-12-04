@@ -165,6 +165,7 @@
     const first = document.querySelector('.wizard .step[data-step="' + n + '"] input:not(.trap), .wizard .step[data-step="' + n + '"] select');
     if (first && !first.value && window.innerWidth > 900) setTimeout(function () { first.focus({ preventScroll: true }); }, 250);
     track('signup_step', { step: n, variant: window.__grHead });
+    if (n === 2) grCount('signup_start');
   }
 
   function showMsg(text, ok) {
@@ -380,6 +381,7 @@
     $('successBox').querySelectorAll('[data-share]').forEach(function (b) {
       b.addEventListener('click', function () {
         const p = people[Number(b.getAttribute('data-share'))];
+        grCount('invite_family');
         grShare(grInviteLink(p, name), 'Get a reminder before ' + p.person + "'s " + p.occasion.toLowerCase());
       });
     });
@@ -388,6 +390,7 @@
 
   $('inviteFamily').addEventListener('click', function () {
     track('invite_family');
+    grCount('invite_family');
     grShare('https://weekaheadgifts.com/', 'I use Gift Reminders so I never forget a birthday. It emails you a week ahead with gift ideas. It\'s free.');
   });
 

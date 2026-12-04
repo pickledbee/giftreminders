@@ -94,6 +94,33 @@ async function grApi(action, payload) {
   return data;
 }
 
+/* ---------- Anonymous usage counts for the Stats page ----------
+   Sends only an event name, like "video_play". No names, emails or cookies.
+   Each browser counts once per visit per event. */
+function grCount(ev) {
+  try {
+    if (sessionStorage.getItem('grc_' + ev)) return;
+    sessionStorage.setItem('grc_' + ev, '1');
+  } catch (e) { /* storage blocked: still count */ }
+  const body = JSON.stringify({ action: 'count', event: ev });
+  try {
+    if (navigator.sendBeacon && navigator.sendBeacon(GR.WEB_APP_URL, new Blob([body], { type: 'text/plain' }))) return;
+  } catch (e) { /* fall through */ }
+  try { fetch(GR.WEB_APP_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: body }); } catch (e) { /* ignore */ }
+}
+
+(function countPage() {
+  const page = (location.pathname.split('/').pop() || 'index.html').replace('.html', '') || 'index';
+  const map = { index: 'visit_home', '': 'visit_home', gifts: 'visit_gifts', wishlist: 'visit_wishlist', manage: 'visit_manage' };
+  let ev = map[page];
+  if (!ev && (page === 'guides' || /gifts-for|gifts-under|anniversary-gifts/.test(page))) ev = 'visit_guides';
+  if (ev) grCount(ev);
+  document.addEventListener('click', function (e) {
+    const a = e.target.closest && e.target.closest('a[href*="amazon.com"]');
+    if (a) grCount('gift_click');
+  }, true);
+})();
+
 /* ---------- Small helpers ---------- */
 function grEsc(t) {
   return String(t === undefined || t === null ? '' : t).replace(/[&<>"']/g, function (c) {

@@ -127,7 +127,7 @@
     drawLoves();
     render();
     save();
-    if (!tracked && f.who) { tracked = true; track('finder_used'); }
+    if (!tracked && f.who) { tracked = true; track('finder_used'); grCount('finder_used'); }
   }
 
   $('fLove').addEventListener('input', function () { drawLoves(); render(); save(); });
