@@ -1,0 +1,349 @@
+/* =========================================================
+   Gift Reminders - 3-step signup on the home page
+   Step 1: who and when   Step 2: gift details (optional)   Step 3: your email
+   ========================================================= */
+(function () {
+  const $ = function (id) { return document.getElementById(id); };
+  const card = $('signup');
+  if (!card) return;
+
+  const OCCASIONS = ['Birthday', 'Anniversary', 'Other'];
+  const INTERESTS = ['LEGO', 'Books', 'Art', 'Sports', 'Video games', 'Music', 'Outdoors', 'Cooking', 'Animals', 'Science', 'Fashion', 'Tech'];
+  const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+  let people = [];        // everyone added so far
+  let editIndex = -1;     // which person step 1 and 2 are editing (-1 = a new one)
+  let step = 1;
+  let occasion = 'Birthday';
+  let budget = '$25-$50';
+  const q = new URLSearchParams(window.__grQuery || location.search);
+  const isInvite = !!(q.get('invite') && q.get('p'));
+
+  /* ---------- Analytics: see where people drop off (no names sent) ---------- */
+  function track(name, extra) {
+    try { if (window.gtag) window.gtag('event', name, extra || {}); } catch (e) { /* ignore */ }
+  }
+
+  /* ---------- Build the dropdowns and chips ---------- */
+  $('pMonth').insertAdjacentHTML('beforeend', GR.MONTHS.map(function (m, i) { return '<option value="' + (i + 1) + '">' + m + '</option>'; }).join(''));
+  function fillDays() {
+    const m = Number($('pMonth').value);
+    const max = m ? new Date(2024, m, 0).getDate() : 31; // 2024 is a leap year, so Feb 29 is allowed
+    const keep = $('pDay').value;
+    let html = '<option value="">Day</option>';
+    for (let d = 1; d <= max; d++) html += '<option value="' + d + '">' + d + '</option>';
+    $('pDay').innerHTML = html;
+    if (keep && Number(keep) <= max) $('pDay').value = keep;
+  }
+  fillDays();
+  $('pRel').innerHTML = grOptions(GR.RELATIONSHIPS, 'Child');
+
+  function chipRow(el, list, isOn, onTap) {
+    el.innerHTML = list.map(function (v) {
+      return '<button type="button" class="chip' + (isOn(v) ? ' on' : '') + '" data-v="' + grEsc(v) + '" aria-pressed="' + (isOn(v) ? 'true' : 'false') + '">' + grEsc(v) + '</button>';
+    }).join('');
+    el.querySelectorAll('.chip').forEach(function (b) {
+      b.addEventListener('click', function () { onTap(b.getAttribute('data-v')); });
+    });
+  }
+  function drawOccasions() {
+    chipRow($('occasionChips'), OCCASIONS, function (v) { return v === occasion; }, function (v) { occasion = v; drawOccasions(); updateWhen(); updatePreview(); });
+  }
+  function drawBudgets() {
+    chipRow($('budgetChips'), GR.BUDGETS, function (v) { return v === budget; }, function (v) { budget = v; drawBudgets(); updatePreview(); });
+  }
+  function interestList() {
+    return $('pInterests').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+  }
+  function drawInterests() {
+    const have = interestList().map(function (s) { return s.toLowerCase(); });
+    chipRow($('interestChips'), INTERESTS, function (v) { return have.indexOf(v.toLowerCase()) > -1; }, function (v) {
+      let list = interestList();
+      const i = list.map(function (s) { return s.toLowerCase(); }).indexOf(v.toLowerCase());
+      if (i > -1) list.splice(i, 1); else list.push(v);
+      $('pInterests').value = list.join(', ');
+      drawInterests(); updatePreview();
+    });
+  }
+  drawOccasions(); drawBudgets(); drawInterests();
+
+  /* ---------- Dates in plain words ---------- */
+  function fmt(d) { return DAY_NAMES[d.getDay()] + ', ' + GR.MONTHS[d.getMonth()] + ' ' + d.getDate(); }
+  function daysAway(d) { const t = new Date(); t.setHours(0, 0, 0, 0); return Math.round((d - t) / 86400000); }
+  function whenWords(d) {
+    const n = daysAway(d);
+    if (n === 0) return 'today';
+    if (n === 1) return 'tomorrow';
+    if (n < 7) return 'this ' + DAY_NAMES[d.getDay()];
+    if (n < 14) return 'next ' + DAY_NAMES[d.getDay()];
+    return 'on ' + GR.MONTHS[d.getMonth()] + ' ' + d.getDate();
+  }
+  function occasionWord(o) { return o === 'Other' ? 'special day' : o.toLowerCase(); }
+  function nameNow() { return $('pPerson').value.trim(); }
+  function possessive(n) { return n ? n + (/s$/i.test(n) ? "'" : "'s") : 'Their'; }
+
+  /* Step 1: tells them the exact day their email will arrive */
+  function updateWhen() {
+    const m = Number($('pMonth').value), d = Number($('pDay').value);
+    const line = $('whenLine');
+    if (!m || !d) { line.classList.add('hidden'); return; }
+    const date = grNextDate(m, d);
+    const away = daysAway(date);
+    const who = possessive(nameNow());
+    if (away > 7) {
+      const send = new Date(date.getTime() - 7 * 86400000);
+      line.innerHTML = '📬 We\'ll email you on <b>' + fmt(send) + '</b>, one week before ' + grEsc(who.toLowerCase() === 'their' ? 'their' : who) + ' ' + occasionWord(occasion) + ' (' + GR.MONTHS[m - 1] + ' ' + d + ').';
+    } else {
+      line.innerHTML = '⏰ That\'s ' + (away === 0 ? '<b>today</b>' : 'only <b>' + away + ' day' + (away === 1 ? '' : 's') + '</b> away') + '. After you sign up, tap Browse gift ideas to shop now. We\'ll remind you a week early every year after.';
+    }
+    line.classList.remove('hidden');
+  }
+
+  /* Step 2: a live mini version of the email they'll get */
+  function updatePreview() {
+    const n = nameNow() || 'Emma';
+    const m = Number($('pMonth').value) || 1, d = Number($('pDay').value) || 1;
+    const date = grNextDate(m, d);
+    const send = new Date(date.getTime() - 7 * 86400000);
+    const year = Number($('pYear').value);
+    const years = year > 1900 ? date.getFullYear() - year : 0;
+    let title;
+    if (occasion === 'Birthday' && years > 0) title = n + ' turns ' + years + ' ' + whenWords(date) + '!';
+    else if (occasion === 'Anniversary' && years > 0) title = years + ' years with ' + n + ' ' + whenWords(date) + '!';
+    else title = possessive(n) + ' ' + occasionWord(occasion) + ' is ' + whenWords(date) + '!';
+    $('pvMeta').textContent = daysAway(date) > 7 ? 'Arrives ' + fmt(send) + ' · 7 days ahead' : 'Arrives a week ahead every year';
+    $('pvTitle').textContent = title;
+    const ints = interestList();
+    $('pvLine').textContent = 'Gift ideas for someone who loves ' + (ints.length ? ints.slice(0, 3).join(', ') : 'surprises') + ' · ' + budget;
+    const wish = $('pWish').value.trim();
+    $('pvWish').classList.toggle('hidden', !wish);
+    $('pvWish').innerHTML = wish ? '<b>⭐ ' + grEsc(possessive(n)) + ' wish list</b>' + grEsc(wish.split(',').slice(0, 3).join(', ')) : '';
+    document.querySelectorAll('.who-name').forEach(function (el) {
+      el.textContent = nameNow() || (el.closest('label') ? 'They' : 'them');
+    });
+  }
+
+  /* ---------- Moving between steps ---------- */
+  function go(n) {
+    step = n;
+    document.querySelectorAll('.wizard .step').forEach(function (el) { el.classList.toggle('hidden', Number(el.getAttribute('data-step')) !== n); });
+    document.querySelectorAll('.progress-dot').forEach(function (el) {
+      const k = Number(el.getAttribute('data-dot'));
+      el.classList.toggle('on', k <= n);
+      el.classList.toggle('done', k < n);
+    });
+    hideMsg();
+    if (n === 2) updatePreview();
+    if (n === 3) drawPeople();
+    const top = card.getBoundingClientRect().top;
+    if (top < 0 || top > window.innerHeight * 0.6) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const first = document.querySelector('.wizard .step[data-step="' + n + '"] input:not(.trap), .wizard .step[data-step="' + n + '"] select');
+    if (first && !first.value && window.innerWidth > 900) setTimeout(function () { first.focus({ preventScroll: true }); }, 250);
+    track('signup_step', { step: n });
+  }
+
+  function showMsg(text, ok) {
+    const msg = $('formMsg');
+    msg.textContent = text;
+    msg.className = 'alert ' + (ok ? 'alert-ok' : 'alert-err');
+  }
+  function hideMsg() { $('formMsg').className = 'alert hidden'; }
+
+  function readPerson() {
+    return {
+      person: nameNow(), occasion: occasion,
+      month: Number($('pMonth').value), day: Number($('pDay').value),
+      year: $('pYear').value.trim(), relationship: $('pRel').value, budget: budget,
+      interests: $('pInterests').value.trim(), wish: $('pWish').value.trim()
+    };
+  }
+  function loadPerson(p) {
+    p = p || {};
+    $('pPerson').value = p.person || '';
+    occasion = OCCASIONS.indexOf(p.occasion) > -1 ? p.occasion : 'Birthday';
+    $('pMonth').value = p.month ? String(p.month) : '';
+    fillDays();
+    $('pDay').value = p.day ? String(p.day) : '';
+    $('pYear').value = p.year || '';
+    $('pRel').value = GR.RELATIONSHIPS.indexOf(p.relationship) > -1 ? p.relationship : 'Child';
+    budget = GR.BUDGETS.indexOf(p.budget) > -1 ? p.budget : '$25-$50';
+    $('pInterests').value = p.interests || '';
+    $('pWish').value = (p.wish || '').slice(0, 300);
+    drawOccasions(); drawBudgets(); drawInterests(); updateWhen();
+  }
+
+  function checkStep1() {
+    if (!nameNow()) { showMsg('Please type their name.'); $('pPerson').focus(); return false; }
+    if (!$('pMonth').value) { showMsg('Please pick the month.'); $('pMonth').focus(); return false; }
+    if (!$('pDay').value) { showMsg('Please pick the day.'); $('pDay').focus(); return false; }
+    return true;
+  }
+
+  function savePerson() {
+    const p = readPerson();
+    if (editIndex > -1 && people[editIndex]) people[editIndex] = p; else people.push(p);
+    editIndex = -1;
+  }
+
+  /* Step 3 list of everyone added */
+  function drawPeople() {
+    const box = $('peopleList');
+    box.innerHTML = people.map(function (p, i) {
+      return '<div class="person-chip">' +
+        '<span class="pc-icon">' + (p.occasion === 'Anniversary' ? '💍' : p.occasion === 'Other' ? '⭐' : '🎂') + '</span>' +
+        '<span class="pc-text"><b>' + grEsc(p.person) + '</b><small>' + grEsc(p.occasion) + ' · ' + GR.MONTHS[p.month - 1] + ' ' + p.day + '</small></span>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-edit="' + i + '">Edit</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm pc-remove" data-remove="' + i + '" aria-label="Remove ' + grEsc(p.person) + '">✕</button>' +
+      '</div>';
+    }).join('');
+    box.querySelectorAll('[data-edit]').forEach(function (b) {
+      b.addEventListener('click', function () { editIndex = Number(b.getAttribute('data-edit')); loadPerson(people[editIndex]); go(1); });
+    });
+    box.querySelectorAll('[data-remove]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        people.splice(Number(b.getAttribute('data-remove')), 1);
+        if (!people.length) { loadPerson({}); go(1); } else drawPeople();
+      });
+    });
+  }
+
+  /* ---------- Button wiring ---------- */
+  card.addEventListener('input', hideMsg);
+  card.addEventListener('change', hideMsg);
+  $('pMonth').addEventListener('change', function () { fillDays(); updateWhen(); });
+  $('pDay').addEventListener('change', updateWhen);
+  $('pPerson').addEventListener('input', function () { updateWhen(); });
+  ['pYear', 'pWish', 'pRel'].forEach(function (id) { $(id).addEventListener('input', updatePreview); });
+  $('pInterests').addEventListener('input', function () { drawInterests(); updatePreview(); });
+
+  $('next1').addEventListener('click', function () { if (checkStep1()) go(2); });
+  $('next2').addEventListener('click', function () { savePerson(); go(3); });
+  document.querySelectorAll('[data-back]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      const to = Number(b.getAttribute('data-back'));
+      if (to === 2 && people.length) { editIndex = people.length - 1; loadPerson(people[editIndex]); }
+      go(to);
+    });
+  });
+  $('addPerson').addEventListener('click', function () { editIndex = -1; loadPerson({}); go(1); });
+
+  // Enter key moves forward instead of doing nothing
+  card.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' || e.target.tagName === 'BUTTON') return;
+    e.preventDefault();
+    if (step === 1) $('next1').click(); else if (step === 2) $('next2').click(); else $('submitBtn').click();
+  });
+
+  /* ---------- Remember name and email on this device ---------- */
+  try {
+    const saved = JSON.parse(localStorage.getItem('gr_me') || '{}');
+    if (saved.name) $('name').value = saved.name;
+    if (saved.email) $('email').value = saved.email;
+  } catch (e) { /* storage blocked, that's fine */ }
+
+  /* ---------- Send it ---------- */
+  $('submitBtn').addEventListener('click', async function () {
+    hideMsg();
+    const name = $('name').value.trim();
+    const email = $('email').value.trim();
+    if (!people.length) { go(1); return showMsg('Add at least one person first.'); }
+    if (!name) { $('name').focus(); return showMsg('Please enter your first name.'); }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('email').focus(); return showMsg('Please check your email address.'); }
+
+    const btn = $('submitBtn');
+    btn.disabled = true;
+    btn.textContent = 'Saving...';
+    try {
+      const data = await grApi('signup', {
+        name: name, email: email, source: 'website', invite: isInvite ? (q.get('from') || 'family') : '',
+        holidays: $('holidays').checked, website: $('website').value, dates: people
+      });
+      try { localStorage.setItem('gr_me', JSON.stringify({ name: name, email: email })); } catch (e) { /* ignore */ }
+      track('sign_up', { method: 'website', people: people.length });
+      showSuccess(name, email, data.status);
+    } catch (err) {
+      showMsg(err.message || 'Something went wrong. Please try again.');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Start my free reminders';
+    }
+  });
+
+  function showSuccess(name, email, status) {
+    $('wizardSteps').classList.add('hidden');
+    $('inviteBanner').classList.add('hidden');
+    $('successBox').classList.remove('hidden');
+
+    // The first reminder they'll get, so "what happens next" has a real date
+    const soonest = people.map(function (p) {
+      const date = grNextDate(p.month, p.day);
+      return { p: p, date: date, send: new Date(date.getTime() - 7 * 86400000) };
+    }).sort(function (a, b) { return a.date - b.date; })[0];
+    const firstEmail = daysAway(soonest.date) > 7
+      ? 'On <b>' + fmt(soonest.send) + '</b> we\'ll email you gift ideas for ' + grEsc(soonest.p.person) + '.'
+      : grEsc(possessive(soonest.p.person)) + ' day is coming up fast. <a href="gifts.html?' + grQuery({ interest: (soonest.p.interests || '').split(',')[0].trim(), rel: soonest.p.relationship, budget: soonest.p.budget }) + '">Browse gift ideas now</a>.';
+
+    const steps = [];
+    if (status === 'Active') {
+      $('successTitle').textContent = 'Saved! You\'re all set.';
+    } else {
+      $('successTitle').textContent = 'Last step: check your email';
+      steps.push('Open the email we just sent to <b>' + grEsc(email) + '</b> and tap <b>Confirm my email</b>. Not there in 2 minutes? Check your spam folder.');
+    }
+    steps.push(firstEmail);
+    steps.push('Tap a gift idea and you\'re done. It repeats every year on its own.');
+    $('nextSteps').innerHTML = steps.map(function (s) { return '<li><span>' + s + '</span></li>'; }).join('');
+
+    $('successPeople').innerHTML =
+      '<p class="small muted" style="margin-bottom:6px">Optional extras:</p>' +
+      people.map(function (p, i) {
+        return '<div class="share-row"><div><b>' + grEsc(p.person) + '</b><div class="small muted">' + grEsc(p.occasion) + ' · ' + GR.MONTHS[p.month - 1] + ' ' + p.day + '</div></div>' +
+          '<div class="share-actions">' +
+            '<a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="' + grCalendarLink(p) + '">📅 Add to calendar</a>' +
+            '<button class="btn btn-sm" type="button" data-share="' + i + '">💌 Remind family too</button>' +
+          '</div></div>';
+      }).join('');
+    $('successBox').querySelectorAll('[data-share]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        const p = people[Number(b.getAttribute('data-share'))];
+        grShare(grInviteLink(p, name), 'Get a reminder before ' + p.person + "'s " + p.occasion.toLowerCase());
+      });
+    });
+    card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  $('againBtn').addEventListener('click', function () {
+    $('successBox').classList.add('hidden');
+    $('wizardSteps').classList.remove('hidden');
+    people = []; editIndex = -1;
+    loadPerson({}); go(1);
+  });
+
+  /* ---------- Links from other pages, emails and family invites ---------- */
+  if (isInvite) {
+    const banner = $('inviteBanner');
+    const from = q.get('from') || 'Your family';
+    banner.textContent = '💌 ' + from + ' wants you to get a reminder before ' + q.get('p') + "'s " + (q.get('o') || 'birthday').toLowerCase() + '. Just add your name and email below.';
+    banner.classList.remove('hidden');
+    people = [{ person: q.get('p'), occasion: OCCASIONS.indexOf(q.get('o')) > -1 ? q.get('o') : 'Birthday', month: Number(q.get('m')), day: Number(q.get('d')), year: q.get('y') || '', relationship: 'Grandchild', budget: '$25-$50', interests: q.get('i') || '', wish: '' }];
+    if (people[0].month && people[0].day) { go(3); } else { loadPerson(people[0]); people = []; go(1); }
+  } else if (q.get('p') || q.get('m')) {
+    loadPerson({ person: q.get('p'), occasion: q.get('o'), month: q.get('m'), day: q.get('d'), interests: q.get('i'), relationship: q.get('rel'), budget: q.get('b'), wish: q.get('w') });
+    go(q.get('p') && q.get('m') && q.get('d') ? 2 : 1);
+  } else {
+    loadPerson({});
+    step = 1;
+  }
+
+  /* ---------- Phone-only floating button when the form is off screen ---------- */
+  const sticky = $('stickyCta');
+  if (sticky && 'IntersectionObserver' in window) {
+    let formVisible = true;
+    new IntersectionObserver(function (entries) {
+      formVisible = entries[0].isIntersecting;
+      const below = card.getBoundingClientRect().bottom < 0;
+      sticky.classList.toggle('hidden', formVisible || !below || !$('successBox').classList.contains('hidden'));
+    }, { threshold: 0.05 }).observe(card);
+    sticky.addEventListener('click', function () { track('sticky_cta_tap'); });
+  }
+})();
