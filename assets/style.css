@@ -554,3 +554,4 @@ h1, h2, .step-title { font-family: Georgia, "Iowan Old Style", "Palatino Linotyp
 .next-steps .must { color: var(--accent); }
 .spam-tip { display: block; margin-top: 8px; font-size: 14px; color: var(--ink-2); background: #fff; border-radius: 8px; padding: 8px 10px; }
 @media (max-width: 900px) { .promise li { font-size: 14px; padding: 8px 10px; } }
+.name-hint { font-size: 13px; color: var(--muted); margin: 6px 0 0; }

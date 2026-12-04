@@ -185,7 +185,7 @@
   }
 
   function checkStep1() {
-    if (!nameNow()) { showMsg('Please type their name.'); $('pPerson').focus(); return false; }
+    if (!nameNow()) { showMsg('Please type a first name or nickname.'); $('pPerson').focus(); return false; }
     if (!$('pMonth').value) { showMsg('Please pick the month.'); $('pMonth').focus(); return false; }
     if (!$('pDay').value) { showMsg('Please pick the day.'); $('pDay').focus(); return false; }
     return true;
