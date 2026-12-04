@@ -646,3 +646,16 @@ h1, h2, .step-title { font-family: Georgia, "Iowan Old Style", "Palatino Linotyp
   .finder-empty { padding: 0; }
   .finder-empty img { aspect-ratio: 16 / 9; max-height: none; }
 }
+
+/* ---------- Family picture at the top (v13) ---------- */
+.hero-side { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.hero-photo { margin: 0; position: relative; }
+.hero-photo img { display: block; width: 100%; height: auto; border-radius: 20px; box-shadow: 0 18px 44px rgba(20, 40, 28, .18); }
+.hero-photo figcaption { position: absolute; left: 16px; bottom: 16px; background: rgba(22, 68, 41, .9); color: #fffaf0; font-family: Georgia, serif; font-style: italic; font-weight: 700; padding: 8px 14px; border-radius: 999px; font-size: 16px; }
+.hero-photo-m { display: none; }
+.founder-solo { grid-template-columns: 1fr; max-width: 760px; }
+@media (max-width: 900px) {
+  .hero-photo-d { display: none; }
+  .hero-photo-m { display: block; margin: 4px 0 16px; }
+  .hero-photo-m img { aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; }
+}
