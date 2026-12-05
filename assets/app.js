@@ -105,6 +105,11 @@ async function grApi(action, payload) {
    Each browser counts once per visit per event. */
 function grCount(ev) {
   try {
+    // The owner's own visits: open any page once with ?notrack=1 to stop counting this browser (?notrack=0 to undo).
+    const nt = new URLSearchParams(location.search).get('notrack');
+    if (nt === '1') localStorage.setItem('gr_notrack', '1');
+    if (nt === '0') localStorage.removeItem('gr_notrack');
+    if (localStorage.getItem('gr_notrack') === '1') return;
     if (sessionStorage.getItem('grc_' + ev)) return;
     sessionStorage.setItem('grc_' + ev, '1');
   } catch (e) { /* storage blocked: still count */ }
