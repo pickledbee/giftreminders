@@ -54,7 +54,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="hero-copy">
         <a class="video-box" href="#video" id="videoBox">
           <span class="video-box-play" aria-hidden="true">▶</span>
-          <span><b>Click here for the explainer video</b><small>72 seconds, sound on</small></span>
+          <span><b>Click here for the explainer video</b><small>Not sure yet? 72 seconds, sound on</small></span>
         </a>
         <span class="eyebrow">Free for family &amp; friends</span>
         <h1 id="heroHead">Never let someone you love <span>feel forgotten.</span></h1>
@@ -102,7 +102,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <!-- STEP 1 -->
           <div class="step" data-step="1">
-            <h2 class="step-title">Whose day should we remind you about?</h2>
+            <h2 class="step-title">Whose birthday is coming up?</h2>
             <label for="pPerson">First name or nickname</label>
             <input id="pPerson" type="text" maxlength="60" placeholder="Emma, Em, Grandpa..." autocomplete="off">
             <p class="name-hint">🔒 No last names or photos. Reminders only go to you, never to them.</p>
@@ -280,6 +280,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </video>
         </div>
         <p class="video-note">▶ 72 seconds · turn your sound on 🔊 · captions included</p>
+        <a class="btn btn-lg video-cta" href="#signup" id="videoCta">🎂 Add your first birthday, free</a>
       </div>
       <div class="how-grid">
         <div class="timeline">
@@ -466,7 +467,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }); });
   var started = false, done = false;
   v.addEventListener('play', function () { if (!started) { started = true; track('video_play'); grCount('video_play'); } });
-  v.addEventListener('ended', function () { if (!done) { done = true; track('video_complete'); grCount('video_complete'); } });
+  v.addEventListener('ended', function () { if (!done) { done = true; track('video_complete'); grCount('video_complete'); } var c = document.getElementById('videoCta'); if (c) { c.classList.add('pulse'); c.scrollIntoView({ behavior: 'smooth', block: 'center' }); } });
+  var cta = document.getElementById('videoCta');
+  if (cta) cta.addEventListener('click', function (e) {
+    e.preventDefault();
+    track('video_cta');
+    try { v.pause(); } catch (err) {}
+    document.getElementById('signup').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(function () { var n = document.getElementById('pPerson'); if (n) n.focus({ preventScroll: true }); }, 600);
+  });
 })();
 </script>
 </body>
