@@ -67,6 +67,7 @@ const LOGO_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-widt
             '<a href="wishlist.html">Make a wish list</a>' +
             '<a href="guides.html">Gift guides</a>' +
             '<a href="clever-amazon-finds.html">Clever Amazon finds</a>' +
+            '<a href="christmas-gift-ideas.html">Christmas gift ideas</a>' +
             '<a href="gifts.html?holiday=christmas">Christmas gifts</a>' +
             '<a href="gifts.html?rel=Grandparent">Gifts for grandparents</a>' +
           '</div>' +
@@ -221,7 +222,7 @@ function grOptions(list, selected) {
   const when = now.away === 0 ? 'is today!' : now.away === 1 ? 'is tomorrow!' : 'is in ' + now.away + ' days.';
   el.className = 'season';
   el.innerHTML = '<div class="container"><span>' + now.icon + ' <b>' + now.name + ' ' + when + '</b> <span class="season-line">' + now.line + '</span></span>' +
-    '<a href="gifts.html?holiday=' + now.key + '">Shop ' + now.name + ' ideas</a>' +
+    '<a href="' + ({ christmas: 'christmas-gift-ideas.html', valentines: 'valentines-day-gift-ideas.html', easter: 'easter-basket-ideas.html', mothersday: 'mothers-day-gift-ideas.html', fathersday: 'fathers-day-gift-ideas.html' }[now.key] || ('gifts.html?holiday=' + now.key)) + '">Shop ' + now.name + ' ideas</a>' +
     '<a class="season-2" href="index.html#signup">Remind me every year</a></div>';
 })();
 

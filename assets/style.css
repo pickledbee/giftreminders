@@ -659,3 +659,12 @@ h1, h2, .step-title { font-family: Georgia, "Iowan Old Style", "Palatino Linotyp
   .hero-photo-m { display: block; margin: 4px 0 16px; }
   .hero-photo-m img { aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; }
 }
+
+/* ---------- Guide tiles (v14) ---------- */
+.guide-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.guide-tile { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px; text-decoration: none; color: var(--ink); box-shadow: var(--shadow); }
+.guide-tile:hover { border-color: var(--brand-200); background: var(--brand-50); }
+.guide-tile span { font-size: 26px; }
+.guide-tile b { font-size: 15px; line-height: 1.3; }
+@media (max-width: 900px) { .guide-tiles { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .guide-tiles { grid-template-columns: 1fr; gap: 8px; } .guide-tile { padding: 12px; } }
