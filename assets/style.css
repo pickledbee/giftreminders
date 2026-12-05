@@ -690,3 +690,16 @@ h1, h2, .step-title { font-family: Georgia, "Iowan Old Style", "Palatino Linotyp
   .hero-v3 .scroll-cue-link { order: 11; margin-top: 14px; }
   .hero-v3 .hero-copy > .eyebrow { display: none; }
 }
+
+/* ---------- Before-you-go nudge (v16) ---------- */
+.nudge { position: fixed; z-index: 80; left: 50%; bottom: 20px; transform: translateX(-50%); width: min(460px, calc(100% - 24px)); background: #fff; border: 2px solid var(--brand); border-radius: 18px; padding: 18px 18px 16px; box-shadow: 0 20px 50px rgba(15, 40, 25, .3); animation: nudge-in .35s ease-out; }
+.nudge.hidden { display: none; }
+@keyframes nudge-in { from { transform: translate(-50%, 30px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .nudge { animation: none; } }
+.nudge-x { position: absolute; top: 6px; right: 8px; width: 36px; height: 36px; border: 0; background: none; font-size: 26px; color: var(--muted); cursor: pointer; line-height: 1; }
+.nudge-title { font-family: Georgia, serif; font-weight: 700; font-size: 20px; padding-right: 30px; color: var(--ink); }
+.nudge-sub { margin: 4px 0 10px; color: var(--ink-2); font-size: 14.5px; }
+.nudge-row { display: flex; gap: 8px; }
+.nudge-row input { flex: 1; margin: 0; min-width: 0; }
+.nudge-row .btn { white-space: nowrap; }
+.video-cta { max-width: 360px; font-size: 17px; padding-left: 14px; padding-right: 14px; }

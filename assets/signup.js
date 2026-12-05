@@ -342,7 +342,6 @@
     const name = $('name').value.trim();
     const email = $('email').value.trim();
     if (!people.length) { go(1); return showMsg('Add at least one person first.'); }
-    if (!name) { $('name').focus(); return showMsg('Please enter your first name.'); }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('email').focus(); return showMsg('Please check your email address.'); }
 
     const btn = $('submitBtn');

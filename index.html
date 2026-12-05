@@ -169,7 +169,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <p class="small muted family-tip">👨‍👩‍👧 Add your whole family now. You only confirm your email once for everyone.</p>
 
             <div class="row">
-              <div><label for="name">Your first name</label><input id="name" type="text" autocomplete="given-name" maxlength="80" placeholder="Jessica"></div>
+              <div><label for="name">Your first name <span class="opt">(optional)</span></label><input id="name" type="text" autocomplete="given-name" maxlength="80" placeholder="Jessica"></div>
               <div><label for="email">Your email</label><input id="email" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com"></div>
             </div>
             <input class="trap" id="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -444,6 +444,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </section>
 </main>
 
+<!-- One gentle "before you go" nudge, once per visit, easy to close -->
+<div class="nudge hidden" id="nudge" role="dialog" aria-labelledby="nudgeTitle">
+  <button type="button" class="nudge-x" id="nudgeClose" aria-label="Close">×</button>
+  <div class="nudge-title" id="nudgeTitle">🎂 Before you go: whose birthday is next?</div>
+  <p class="nudge-sub">Type one name. We'll email you gift ideas a week before. Free.</p>
+  <form class="nudge-row" id="nudgeForm">
+    <input id="nudgeName" type="text" maxlength="60" placeholder="Mom, Em, Grandpa..." autocomplete="off" aria-label="First name or nickname">
+    <button type="submit" class="btn">Remind me →</button>
+  </form>
+</div>
+
 <!-- Phone-only button that follows you down the page -->
 <a class="sticky-cta hidden" id="stickyCta" href="#signup">🎁 Set up my free reminders</a>
 
@@ -454,6 +465,36 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script src="assets/angles.js"></script>
 <script src="assets/signup.js"></script>
 <script src="assets/finder.js"></script>
+<script>
+(function nudge() {
+  var box = document.getElementById('nudge'); if (!box) return;
+  function seen() { try { return sessionStorage.getItem('gr_nudge') === '1'; } catch (e) { return false; } }
+  function mark() { try { sessionStorage.setItem('gr_nudge', '1'); } catch (e) {} }
+  function started() { var n = document.getElementById('pPerson'); return (n && n.value.trim()) || !document.getElementById('successBox').classList.contains('hidden') || document.querySelector('.wizard .step[data-step="1"]').classList.contains('hidden'); }
+  function formOnScreen() { var r = document.getElementById('signup').getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }
+  function show() {
+    if (seen() || started() || formOnScreen()) return;
+    mark(); box.classList.remove('hidden');
+    try { if (window.gtag) gtag('event', 'nudge_shown'); } catch (e) {}
+  }
+  function hide() { box.classList.add('hidden'); }
+  var loaded = Date.now();
+  // Computers: when the mouse heads for the tab bar or back button.
+  document.addEventListener('mouseout', function (e) { if (!e.relatedTarget && e.clientY <= 0 && Date.now() - loaded > 6000) show(); });
+  // Phones: once, after 30 seconds of looking around without starting.
+  if (matchMedia('(max-width: 900px)').matches) setTimeout(show, 30000);
+  document.getElementById('nudgeClose').addEventListener('click', hide);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+  document.getElementById('nudgeForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('nudgeName').value.trim();
+    hide();
+    try { if (window.gtag) gtag('event', 'nudge_used'); } catch (err) {}
+    if (window.grPrefill) window.grPrefill(name ? { person: name } : {});
+    setTimeout(function () { var m = document.getElementById(name ? 'pMonth' : 'pPerson'); if (m) m.focus({ preventScroll: true }); }, 600);
+  });
+})();
+</script>
 <script>
 (function () {
   var v = document.getElementById('howVideo'), link = document.getElementById('watchVideo');
