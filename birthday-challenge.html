@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-MP3DHD57');</script>
+<!-- End Google Tag Manager -->
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DW6H86B5SJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DW6H86B5SJ');
+</script>
+<!-- End Google Analytics -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Birthday Challenge: How Many Birthdays Can You Remember? | Gift Reminders</title>
+<meta name="description" content="A 30-second challenge: think of five people you love. How many of their birthdays do you know without looking? Free, no signup, nothing saved.">
+<link rel="canonical" href="https://weekaheadgifts.com/birthday-challenge.html">
+<meta property="og:title" content="How many birthdays can you remember?">
+<meta property="og:description" content="Think of five people you love. How many of their birthdays do you know without looking? Take the 30-second Birthday Challenge.">
+<meta property="og:url" content="https://weekaheadgifts.com/birthday-challenge.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gift Reminders">
+<meta property="og:image" content="https://weekaheadgifts.com/assets/img/social-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .ch-card { max-width: 640px; margin: 0 auto; }
+  .ch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .ch-row:last-child { border-bottom: 0; }
+  .ch-who { font-weight: 700; font-size: 18px; }
+  .ch-who small { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
+  .ch-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .ch-btns .chip[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .ch-btns .chip.no[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); }
+  .ch-swap { background: none; border: 0; color: var(--brand); font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; padding: 4px 0; }
+  .ch-bar { height: 12px; background: var(--line); border-radius: 999px; overflow: hidden; margin: 6px 0 4px; }
+  .ch-bar span { display: block; height: 100%; width: 0; background: var(--brand); transition: width .3s; }
+  .ch-result { text-align: center; padding: 8px 0 4px; }
+  .ch-score { font-size: 64px; font-weight: 800; color: var(--brand); line-height: 1; margin: 8px 0; }
+  .ch-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+  .chip:focus-visible, .ch-swap:focus-visible, .btn:focus-visible { outline: 3px solid var(--brand-200); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+  <section class="page-hero"><div class="container narrow center">
+    <span class="eyebrow">🎂 The Birthday Challenge</span>
+    <h1 style="font-size:clamp(30px,5vw,46px)">How many birthdays can you remember?</h1>
+    <p class="lead">Think of five people you love. For each one, answer honestly: do you know their birthday without looking it up? It takes 30 seconds. Nothing is saved, and no names or dates are needed.</p>
+  </div></section>
+
+  <section class="section" style="padding-top:24px">
+    <div class="container">
+      <div class="card ch-card" id="chCard">
+        <div class="small muted" id="chCount">0 of 5 answered</div>
+        <div class="ch-bar" aria-hidden="true"><span id="chBar"></span></div>
+        <div id="chList"></div>
+        <div id="chResult" class="ch-result hidden" role="status" aria-live="polite"></div>
+        <div class="ch-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="chReset">↺ Start over</button>
+        </div>
+      </div>
+      <p class="small muted center" style="margin-top:14px">Someone on the list doesn't fit your family? Tap "Pick someone else" to swap them.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container narrow">
+      <h2>Why this matters</h2>
+      <p>Most of us know a few birthdays by heart and are fuzzy on the rest. Remembering the date is only half of it. The other half is remembering early enough to find something they will love.</p>
+      <p>That's what Gift Reminders does: one free email a week before each birthday, with gift ideas picked for that person. No app and no password.</p>
+      <div class="cta-band" style="margin-top:24px">
+        <div><h2>You remember the people. We'll remember the dates.</h2><p>Add a birthday in under a minute. Free.</p></div>
+        <a class="btn btn-lg" href="index.html#signup" data-cta="bottom">Set up free birthday reminders</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  // Five people. Each "Pick someone else" swaps in the next person from the pool.
+  var START = ['Your mom', 'Your dad', 'Your closest friend', 'Another close relative', 'One more person you love'];
+  var POOL = ['A grandparent', 'A brother or sister', 'Your spouse or partner', 'A cousin', 'An aunt or uncle', 'A favorite teacher or coach', 'A coworker you like', 'A neighbor', 'A godparent', 'A niece or nephew'];
+  var rows, answers, poolAt;
+  var list = document.getElementById('chList');
+  function track(n, x) { try { if (window.gtag) gtag('event', n, x || {}); } catch (e) {} }
+
+  function reset() {
+    rows = START.slice(); answers = [null, null, null, null, null]; poolAt = 0;
+    render(); document.getElementById('chResult').classList.add('hidden');
+  }
+
+  function render() {
+    list.innerHTML = rows.map(function (who, i) {
+      var a = answers[i];
+      return '<div class="ch-row">' +
+        '<div class="ch-who">' + grEsc(who) + '<small>Do you know their birthday without looking?</small>' +
+          '<button type="button" class="ch-swap" data-swap="' + i + '">Pick someone else</button></div>' +
+        '<div class="ch-btns" role="group" aria-label="' + grEsc(who) + '">' +
+          '<button type="button" class="chip" data-i="' + i + '" data-v="1" aria-pressed="' + (a === 1) + '">✓ Yes, I know it</button>' +
+          '<button type="button" class="chip no" data-i="' + i + '" data-v="0" aria-pressed="' + (a === 0) + '">Not sure</button>' +
+        '</div></div>';
+    }).join('');
+    var done = answers.filter(function (x) { return x !== null; }).length;
+    document.getElementById('chCount').textContent = done + ' of 5 answered';
+    document.getElementById('chBar').style.width = (done * 20) + '%';
+    if (done === 5) showResult();
+  }
+
+  function showResult() {
+    var score = answers.reduce(function (s, x) { return s + x; }, 0);
+    var msg = score === 5
+      ? '<h2>Great memory!</h2><p>Now make sure you have enough time to find the perfect gifts. We\'ll email you a week before each one, with ideas picked for that person.</p>'
+      : '<h2>You have enough to remember already.</h2><p>Let us remember the dates for you. We\'ll email you a week before each birthday, with gift ideas picked for that person.</p>';
+    var box = document.getElementById('chResult');
+    box.innerHTML = '<div class="small muted">Your score</div><div class="ch-score">' + score + '/5</div>' + msg +
+      '<div class="ch-actions">' +
+        '<a class="btn btn-lg" href="index.html#signup" data-cta="result">Set up free birthday reminders</a>' +
+        '<button type="button" class="btn btn-outline btn-lg" id="chShare">📣 Challenge a friend</button>' +
+      '</div>';
+    box.classList.remove('hidden');
+    document.getElementById('chShare').addEventListener('click', function () {
+      track('share_clicked', { source: 'challenge' }); grCount('challenge_share');
+      grShare('https://weekaheadgifts.com/birthday-challenge.html', 'I remembered ' + score + ' out of 5 birthdays. How many can you remember?');
+    });
+    track('challenge_completed', { score: score }); grCount('challenge_done');
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  list.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.hasAttribute('data-swap')) {
+      var i = Number(b.getAttribute('data-swap'));
+      rows[i] = POOL[poolAt % POOL.length]; poolAt++; answers[i] = null;
+      document.getElementById('chResult').classList.add('hidden');
+      render();
+      var again = list.querySelector('[data-swap="' + i + '"]'); if (again) again.focus();
+      return;
+    }
+    var idx = Number(b.getAttribute('data-i'));
+    var wasDone = answers.indexOf(null) === -1;
+    answers[idx] = Number(b.getAttribute('data-v'));
+    if (wasDone) document.getElementById('chResult').classList.add('hidden');
+    render();
+    var same = list.querySelector('[data-i="' + idx + '"][data-v="' + answers[idx] + '"]'); if (same && answers.indexOf(null) !== -1) same.focus();
+  });
+  document.getElementById('chReset').addEventListener('click', function () { reset(); track('challenge_reset'); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-cta]');
+    if (a) { track('challenge_signup_click', { from: a.getAttribute('data-cta') }); grCount('challenge_signup_click'); }
+  });
+  reset();
+  track('challenge_started');
+})();
+</script>
+</body>
+</html>

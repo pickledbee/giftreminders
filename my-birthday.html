@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-MP3DHD57');</script>
+<!-- End Google Tag Manager -->
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DW6H86B5SJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DW6H86B5SJ');
+</script>
+<!-- End Google Analytics -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Share Your Birthday With Family and Friends | Gift Reminders</title>
+<meta name="description" content="Make a link that lets family and friends get a free reminder a week before your birthday. They choose to sign up. No app, no password, and your birth year stays private.">
+<link rel="canonical" href="https://weekaheadgifts.com/my-birthday.html">
+<meta property="og:title" content="Share your birthday with the people who love you">
+<meta property="og:description" content="One link. Family and friends can choose to get a reminder a week before your birthday. Free.">
+<meta property="og:url" content="https://weekaheadgifts.com/my-birthday.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gift Reminders">
+<meta property="og:image" content="https://weekaheadgifts.com/assets/img/social-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+  <section class="page-hero"><div class="container narrow center">
+    <span class="eyebrow">🎂 Share your birthday</span>
+    <h1 style="font-size:clamp(30px,5vw,46px)">Help the people you love remember your birthday</h1>
+    <p class="lead">Make one link and send it to family and friends. Anyone who taps it can choose to get a free reminder a week before your birthday. Nobody is signed up unless they say yes.</p>
+  </div></section>
+
+  <section class="section" style="padding-top:24px">
+    <div class="container">
+      <div class="form-card" style="max-width:560px;margin:0 auto">
+        <div id="mbForm">
+          <label for="mbName">Your first name or nickname</label>
+          <input id="mbName" type="text" maxlength="40" placeholder="Bruce, Grandma Jo..." autocomplete="given-name">
+          <div class="row">
+            <div><label for="mbMonth">Birthday month</label><select id="mbMonth"><option value="">Month</option></select></div>
+            <div><label for="mbDay">Day</label><select id="mbDay"><option value="">Day</option></select></div>
+          </div>
+          <label for="mbLove">Things you love <span class="opt">(optional)</span></label>
+          <input id="mbLove" type="text" maxlength="80" placeholder="Coffee, gardening, mystery books">
+          <p class="field-note">This helps their reminder suggest gifts you'd actually like. We never ask for your birth year.</p>
+          <div id="mbMsg" class="alert alert-err hidden" role="alert"></div>
+          <button type="button" class="btn btn-lg btn-block" id="mbMake" style="margin-top:16px">Make my birthday link</button>
+        </div>
+
+        <div id="mbDone" class="hidden">
+          <h2 style="font-size:24px">Your link is ready 🎉</h2>
+          <p class="muted">Here's what people will see when they open it:</p>
+          <div class="alert alert-info" id="mbPreview" style="margin-top:0"></div>
+          <label for="mbLink">Your link</label>
+          <input id="mbLink" type="text" readonly>
+          <div class="hero-ctas" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+            <button type="button" class="btn btn-lg" id="mbShare">💌 Send my link</button>
+            <button type="button" class="btn btn-outline btn-lg" id="mbCopy">Copy link</button>
+          </div>
+          <p class="small muted" style="margin-top:14px">Want to change something? <button type="button" id="mbEdit" style="padding:0;border:0;background:none;color:var(--brand);text-decoration:underline;cursor:pointer;font:inherit">Edit your details</button></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container narrow">
+      <h2>How it works</h2>
+      <ol>
+        <li>You make a link with your first name and birthday.</li>
+        <li>You text or email it to family and friends.</li>
+        <li>Anyone who wants a reminder adds their own email and confirms it.</li>
+        <li>A week before your birthday, they get an email with gift ideas based on what you love.</li>
+      </ol>
+      <h2>What stays private</h2>
+      <p>The link only holds your first name, the month and day, and the interests you typed. No birth year, last name, email or address. Your name is removed from the page address before our analytics load, and nobody gets reminders unless they choose to sign up.</p>
+      <div class="cta-band" style="margin-top:24px">
+        <div><h2>Remember everyone else's birthdays too</h2><p>Get a free email a week before each one, with gift ideas.</p></div>
+        <a class="btn btn-lg" href="index.html#signup">Set up my free reminders</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function track(n, x) { try { if (window.gtag) gtag('event', n, x || {}); } catch (e) {} }
+  $('mbMonth').insertAdjacentHTML('beforeend', GR.MONTHS.map(function (m, i) { return '<option value="' + (i + 1) + '">' + m + '</option>'; }).join(''));
+  function fillDays() {
+    var m = Number($('mbMonth').value), max = m ? new Date(2024, m, 0).getDate() : 31, keep = $('mbDay').value, h = '<option value="">Day</option>';
+    for (var d = 1; d <= max; d++) h += '<option value="' + d + '">' + d + '</option>';
+    $('mbDay').innerHTML = h; if (keep && Number(keep) <= max) $('mbDay').value = keep;
+  }
+  fillDays(); $('mbMonth').addEventListener('change', fillDays);
+
+  var link = '', first = '';
+  $('mbMake').addEventListener('click', function () {
+    first = $('mbName').value.trim();
+    var m = Number($('mbMonth').value), d = Number($('mbDay').value), love = $('mbLove').value.trim();
+    var err = !first ? 'Please add your first name.' : (!m || !d) ? 'Please pick your birthday month and day.' : '';
+    if (err) { $('mbMsg').textContent = err; $('mbMsg').classList.remove('hidden'); return; }
+    $('mbMsg').classList.add('hidden');
+    link = 'https://weekaheadgifts.com/index.html?' + grQuery({ invite: '1', self: '1', from: first, p: first, o: 'Birthday', m: m, d: d, i: love }) + '#signup';
+    $('mbLink').value = link;
+    $('mbPreview').textContent = '🎂 ' + first + ' shared their birthday with you: ' + GR.MONTHS[m - 1] + ' ' + d + '. Add your email and we\'ll send you a reminder a week before, with gift ideas.';
+    $('mbForm').classList.add('hidden'); $('mbDone').classList.remove('hidden');
+    track('birthday_link_created'); grCount('birthday_link_created');
+  });
+  $('mbShare').addEventListener('click', function () {
+    track('share_clicked', { source: 'my_birthday' }); grCount('birthday_link_shared');
+    grShare(link, 'Never forget my birthday 😄 Tap this to get a free reminder a week before. You can use it for your own family\'s birthdays too.');
+  });
+  $('mbCopy').addEventListener('click', function () { grCopy(link, 'Link copied. Paste it in a text or email.'); grCount('birthday_link_shared'); });
+  $('mbLink').addEventListener('focus', function () { this.select(); });
+  $('mbEdit').addEventListener('click', function () { $('mbDone').classList.add('hidden'); $('mbForm').classList.remove('hidden'); $('mbName').focus(); });
+})();
+</script>
+</body>
+</html>

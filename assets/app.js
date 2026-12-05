@@ -65,6 +65,8 @@ const LOGO_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-widt
             '<a href="index.html#signup">Get reminders</a>' +
             '<a href="gifts.html">Gift ideas</a>' +
             '<a href="wishlist.html">Make a wish list</a>' +
+            '<a href="my-birthday.html">Share your birthday</a>' +
+            '<a href="birthday-challenge.html">The Birthday Challenge</a>' +
             '<a href="guides.html">Gift guides</a>' +
             '<a href="clever-amazon-finds.html">Clever Amazon finds</a>' +
             '<a href="christmas-gift-ideas.html">Christmas gift ideas</a>' +
@@ -74,6 +76,7 @@ const LOGO_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-widt
           '<div><h4>Help</h4>' +
             '<a href="manage.html">My reminders</a>' +
             '<a href="index.html#faq">FAQ</a>' +
+            '<a href="birthday-reminders-without-an-app.html">Reminders without an app</a>' +
             '<a href="privacy.html">Privacy and disclosures</a>' +
           '</div>' +
         '</div>' +
@@ -114,9 +117,9 @@ function grCount(ev) {
 
 (function countPage() {
   const page = (location.pathname.split('/').pop() || 'index.html').replace('.html', '') || 'index';
-  const map = { index: 'visit_home', '': 'visit_home', gifts: 'visit_gifts', wishlist: 'visit_wishlist', manage: 'visit_manage' };
+  const map = { index: 'visit_home', '': 'visit_home', gifts: 'visit_gifts', wishlist: 'visit_wishlist', manage: 'visit_manage', 'birthday-challenge': 'visit_challenge', 'my-birthday': 'visit_my_birthday' };
   let ev = map[page];
-  if (!ev && (page === 'guides' || /gifts-for|gifts-under|anniversary-gifts/.test(page))) ev = 'visit_guides';
+  if (!ev && (page === 'guides' || /gifts-for|gifts-under|anniversary-gifts|gift-ideas|basket-ideas|amazon-finds/.test(page))) ev = 'visit_guides';
   if (ev) grCount(ev);
   document.addEventListener('click', function (e) {
     const a = e.target.closest && e.target.closest('a[href*="amazon.com"]');

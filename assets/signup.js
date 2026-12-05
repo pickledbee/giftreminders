@@ -470,9 +470,14 @@
   if (isInvite) {
     const banner = $('inviteBanner');
     const from = q.get('from') || 'Your family';
-    banner.textContent = '💌 ' + from + ' wants you to get a reminder before ' + q.get('p') + "'s " + (q.get('o') || 'birthday').toLowerCase() + '. Just add your name and email below.';
+    const isSelf = q.get('self') === '1'; // someone shared their OWN birthday from my-birthday.html
+    const m0 = Number(q.get('m')), d0 = Number(q.get('d'));
+    banner.textContent = isSelf
+      ? '🎂 ' + q.get('p') + ' shared their birthday with you' + (m0 && d0 ? ': ' + GR.MONTHS[m0 - 1] + ' ' + d0 : '') + ". Add your email and we'll send you a reminder a week before, with gift ideas."
+      : '💌 ' + from + ' wants you to get a reminder before ' + q.get('p') + "'s " + (q.get('o') || 'birthday').toLowerCase() + '. Just add your name and email below.';
     banner.classList.remove('hidden');
-    people = [{ person: q.get('p'), occasion: OCCASIONS.indexOf(q.get('o')) > -1 ? q.get('o') : 'Birthday', month: Number(q.get('m')), day: Number(q.get('d')), year: q.get('y') || '', relationship: 'Grandchild', budget: '$25-$50', interests: q.get('i') || '', wish: '' }];
+    track(isSelf ? 'birthday_link_opened' : 'invite_opened');
+    people = [{ person: q.get('p'), occasion: OCCASIONS.indexOf(q.get('o')) > -1 ? q.get('o') : 'Birthday', month: m0, day: d0, year: isSelf ? '' : (q.get('y') || ''), relationship: isSelf ? 'Friend' : 'Grandchild', budget: '$25-$50', interests: q.get('i') || '', wish: '' }];
     if (people[0].month && people[0].day) { go(3); } else { loadPerson(people[0]); people = []; go(1); }
   } else if (q.get('p') || q.get('m') || q.get('i') || q.get('rel') || q.get('b')) {
     loadPerson({ person: q.get('p'), occasion: q.get('o'), month: q.get('m'), day: q.get('d'), interests: q.get('i'), relationship: q.get('rel'), budget: q.get('b'), wish: q.get('w') });
