@@ -726,3 +726,14 @@ h1, h2, .step-title { font-family: Georgia, "Iowan Old Style", "Palatino Linotyp
 .agree a { color: var(--muted); }
 .guide-byline { font-size: 13.5px; color: var(--muted); margin: 8px 0 0; }
 .guide-byline a { color: var(--muted); }
+
+/* Phase 2: richer gift cards and guide sharing */
+.gift-card { position: relative; }
+.gc-badge { position: absolute; top: 14px; right: 14px; background: var(--brand-50, #eaf4ee); color: var(--brand); font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+.gc-meta { list-style: none; padding: 0; margin: 0 0 14px; font-size: 14px; color: var(--ink-2); }
+.gc-meta li { margin: 4px 0; }
+.gc-meta:empty { display: none; }
+.gc-local { margin-top: auto; font-size: 14px; font-weight: 600; color: var(--brand); flex: 0; }
+.guide-share { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 10px; margin: 24px 0 0; }
+.guide-share > span { font-weight: 700; margin-right: 4px; }
+.guide-share .btn { width: auto; flex: 0 0 auto; }
