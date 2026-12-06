@@ -688,7 +688,7 @@ h1, h2, .step-title { font-family: Georgia, "Iowan Old Style", "Palatino Linotyp
   .hero-v3 .hero-ctas { order: 9; }
   .hero-v3 .promise { order: 10; }
   .hero-v3 .scroll-cue-link { order: 11; margin-top: 14px; }
-  .hero-v3 .hero-copy > .eyebrow { display: none; }
+  .hero-v3 .hero-copy > .eyebrow { order: 0; margin-bottom: 6px; font-size: 12px; }
 }
 
 /* ---------- Before-you-go nudge (v16) ---------- */
@@ -716,3 +716,13 @@ h1, h2, .step-title { font-family: Georgia, "Iowan Old Style", "Palatino Linotyp
 .art-cta { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; background: var(--brand-50); border: 2px dashed var(--brand-200); border-radius: 16px; padding: 16px; }
 .art-cta div { flex: 1 1 240px; }
 @media (max-width: 480px) { .art-item, .art-free { grid-template-columns: 1fr; gap: 6px; padding: 14px; } .art-num { width: 38px; height: 38px; font-size: 18px; } }
+
+/* ---------- Trust pages and fine print (v18) ---------- */
+.prose h2 { font-size: 22px; margin: 26px 0 8px; }
+.prose p, .prose li { color: var(--ink-2); line-height: 1.65; }
+.prose ul { padding-left: 20px; }
+.prose li + li { margin-top: 6px; }
+.agree { font-size: 12.5px; color: var(--muted); text-align: center; margin: 10px 0 0; }
+.agree a { color: var(--muted); }
+.guide-byline { font-size: 13.5px; color: var(--muted); margin: 8px 0 0; }
+.guide-byline a { color: var(--muted); }

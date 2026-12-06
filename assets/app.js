@@ -62,27 +62,27 @@ const LOGO_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-widt
             '<p class="small" style="max-width:340px">Free birthday, anniversary and holiday reminders with gift ideas matched to each person. Never scramble for a gift again.</p>' +
           '</div>' +
           '<div><h4>Explore</h4>' +
-            '<a href="index.html#signup">Get reminders</a>' +
+            '<a href="index.html#signup">Get free reminders</a>' +
+            '<a href="index.html#finder">Gift finder</a>' +
             '<a href="gifts.html">Gift ideas</a>' +
-            '<a href="wishlist.html">Make a wish list</a>' +
-            '<a href="my-birthday.html">Share your birthday</a>' +
-            '<a href="birthday-challenge.html">The Birthday Challenge</a>' +
             '<a href="guides.html">Gift guides</a>' +
-            '<a href="clever-amazon-finds.html">Clever Amazon finds</a>' +
-            '<a href="christmas-gift-ideas.html">Christmas gift ideas</a>' +
-            '<a href="gifts.html?holiday=christmas">Christmas gifts</a>' +
-            '<a href="gifts.html?rel=Grandparent">Gifts for grandparents</a>' +
+            '<a href="wishlist.html">Make a wish list</a>' +
+            '<a href="birthday-challenge.html">The Birthday Challenge</a>' +
+            '<a href="my-birthday.html">Share your birthday</a>' +
           '</div>' +
-          '<div><h4>Help</h4>' +
+          '<div><h4>Help and trust</h4>' +
             '<a href="manage.html">My reminders</a>' +
             '<a href="index.html#faq">FAQ</a>' +
-            '<a href="birthday-reminders-without-an-app.html">Reminders without an app</a>' +
+            '<a href="about.html">About</a>' +
+            '<a href="how-we-pick-gift-ideas.html">How we pick gift ideas</a>' +
             '<a href="privacy.html">Privacy and disclosures</a>' +
+            '<a href="terms.html">Terms of use</a>' +
           '</div>' +
         '</div>' +
         '<div class="footer-bottom">' +
           '<span>&copy; ' + new Date().getFullYear() + ' ' + GR.COMPANY + '. All rights reserved.</span>' +
           '<span>As an Amazon Associate we earn from qualifying purchases.</span>' +
+          '<span>Product and brand names belong to their owners and don\'t imply endorsement.</span>' +
         '</div>' +
       '</div>';
   }
