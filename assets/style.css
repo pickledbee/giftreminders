@@ -748,3 +748,4 @@ h1, h2, .step-title { font-family: Georgia, "Iowan Old Style", "Palatino Linotyp
 .sponsor-text span { color: var(--ink-2); font-size: 15px; }
 .sponsor-cta { flex: 0 0 auto; background: #15803d; color: #fff; font-weight: 700; padding: 10px 16px; border-radius: 10px; white-space: nowrap; }
 @media (max-width: 600px) { .sponsor-banner { flex-wrap: wrap; padding-top: 28px; } .sponsor-cta { width: 100%; text-align: center; } }
+.sponsor-top { margin: 18px 0; }
