@@ -870,3 +870,6 @@ h1, h2, .step-title { font-family: Georgia, "Iowan Old Style", "Palatino Linotyp
   .wg-idea small { font-size: 11px; display: inline-block; line-height: 1.3; }
   .wg-list-title { margin-top: 44px; }
 }
+
+a.wg-idea { display: block; text-decoration: none; color: inherit; }
+a.wg-idea:hover b { color: #1d4ed8; }

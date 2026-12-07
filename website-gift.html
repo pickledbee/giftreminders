@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-MP3DHD57');</script>
+<!-- End Google Tag Manager -->
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DW6H86B5SJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DW6H86B5SJ');
+</script>
+<!-- End Google Analytics -->
+
+<link rel="canonical" href="https://weekaheadgifts.com/website-gift.html">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Give the Gift of a Website | Gift Reminders</title>
+<meta name="description" content="Tell me about the family website you would like to give, from a recipe book to a tribute page. Free, no-pressure questionnaire.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<link rel="stylesheet" href="assets/style.css?v=20261207c">
+
+<style>
+  .wf-wrap { max-width: 780px; margin: 0 auto; }
+  .wf-hero { text-align: center; }
+  .wf-hero h1 { font-size: clamp(30px, 4.5vw, 44px); }
+  .wf-steps { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+  .wf-steps span { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; font-weight: 700; font-size: 14px; color: var(--ink-2); }
+  .wf-ideas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+  .wf-ideas label { margin: 0; display: flex; align-items: center; gap: 8px; border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; font-weight: 600; color: var(--ink); cursor: pointer; background: #fff; font-size: 14px; }
+  .wf-ideas label:hover { border-color: #93c5fd; }
+  .wf-ideas input { accent-color: #1d4ed8; width: 18px; height: 18px; flex: 0 0 auto; }
+  .wf-ideas label.on { border-color: #1d4ed8; background: #eff6ff; }
+  .wf-checks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
+  .wf-checks label { margin: 0; display: flex; align-items: center; gap: 8px; font-weight: 500; color: var(--ink); font-size: 15px; }
+  .wf-checks input { width: 18px; height: 18px; accent-color: #1d4ed8; }
+  .wf-num { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: #1d4ed8; color: #fff; font-size: 15px; font-weight: 800; }
+  .req { color: #b91c1c; }
+  .wf-done { text-align: center; padding: 30px 10px; }
+  .wf-done .big { font-size: 60px; }
+  @media (max-width: 640px) { .wf-ideas { grid-template-columns: 1fr 1fr; } .wf-checks { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MP3DHD57"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<header id="site-header"></header>
+
+<main>
+  <section class="page-hero">
+    <div class="container wf-wrap wf-hero">
+      <span class="eyebrow">🎁 Give the gift of a website</span>
+      <h1>Tell me about the website you'd like to give</h1>
+      <p class="lead" style="margin:0 auto;max-width:620px">About 3 minutes. There's no cost or commitment. I'll read it and reach out to talk it through.</p>
+      <div class="wf-steps"><span>1. Your idea</span><span>2. Who it's for</span><span>3. How to reach you</span></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:36px">
+    <div class="container wf-wrap">
+      <form class="form-card" id="wfForm" novalidate>
+
+        <div class="form-section">
+          <div class="form-title"><span class="wf-num">1</span> The website idea</div>
+          <label>Which kind of website? <span class="opt">(pick one, or Something else)</span></label>
+          <div class="wf-ideas" id="ideas"></div>
+          <label for="describe">Describe your idea</label>
+          <textarea id="describe" maxlength="2000" rows="5" placeholder="Example: A website with my mom's recipes and the stories behind them, so the grandkids can make them someday."></textarea>
+          <label>What would you like on it? <span class="opt">(check any)</span></label>
+          <div class="wf-checks" id="features"></div>
+          <div class="row">
+            <div>
+              <label for="ready">Photos and stories ready?</label>
+              <select id="ready"><option value="">Choose one</option><option>Yes, I have them ready</option><option>Some of them</option><option>Not yet</option><option>I need help gathering them</option></select>
+            </div>
+            <div>
+              <label for="updater">Who will add to it later?</label>
+              <select id="updater"><option value="">Choose one</option><option>Nobody, it's finished as a gift</option><option>Me</option><option>The person I'm giving it to</option><option>The whole family</option><option>Not sure yet</option></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="form-title"><span class="wf-num">2</span> Who it's for</div>
+          <div class="row">
+            <div><label for="giftFor">Their name or nickname</label><input id="giftFor" type="text" maxlength="80" placeholder="Grandma Jo"></div>
+            <div>
+              <label for="relationship">They are my...</label>
+              <select id="relationship"><option value="">Choose one</option><option>Mom</option><option>Dad</option><option>Grandparent</option><option>Spouse/Partner</option><option>Child</option><option>Sibling</option><option>Whole family</option><option>Friend</option><option>Other</option></select>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label for="occasion">Occasion</label>
+              <select id="occasion"><option value="">Choose one</option><option>Christmas</option><option>Birthday</option><option>Anniversary</option><option>Mother's Day</option><option>Father's Day</option><option>Graduation</option><option>Wedding</option><option>New baby</option><option>Memorial or tribute</option><option>Family reunion</option><option>Just because</option></select>
+            </div>
+            <div><label for="needBy">Date you'd like it by <span class="opt">(optional)</span></label><input id="needBy" type="date"></div>
+          </div>
+          <div class="row">
+            <div>
+              <label for="budget">Budget in mind <span class="opt">(optional)</span></label>
+              <select id="budget"><option value="">Not sure yet</option><option>Under $100</option><option>$100-$250</option><option>$250-$500</option><option>$500+</option></select>
+            </div>
+            <div><label for="domain">Have a web address in mind? <span class="opt">(optional)</span></label><input id="domain" type="text" maxlength="120" placeholder="millerfamilycookbook.com"></div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="form-title"><span class="wf-num">3</span> How to reach you</div>
+          <div class="row">
+            <div><label for="name">Your name <span class="req">*</span></label><input id="name" type="text" autocomplete="name" maxlength="80" placeholder="Jessica Miller"></div>
+            <div><label for="email">Email <span class="req">*</span></label><input id="email" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com"></div>
+          </div>
+          <div class="row">
+            <div><label for="phone">Phone <span class="opt">(optional)</span></label><input id="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="(920) 555-0123"></div>
+            <div>
+              <label for="contactBy">Best way to reach you</label>
+              <select id="contactBy"><option>Email</option><option>Phone call</option><option>Text message</option></select>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label for="bestTime">Best time</label>
+              <select id="bestTime"><option value="">Anytime</option><option>Mornings</option><option>Afternoons</option><option>Evenings</option><option>Weekends</option></select>
+            </div>
+            <div>
+              <label for="heard">How did you hear about this?</label>
+              <select id="heard"><option value="">Choose one</option><option>Gift Reminders website</option><option>A reminder email</option><option>Facebook</option><option>Instagram</option><option>Pinterest</option><option>A friend or family member</option><option>Other</option></select>
+            </div>
+          </div>
+          <label for="extra">Anything else? <span class="opt">(optional)</span></label>
+          <textarea id="extra" maxlength="1500" rows="3" placeholder="Questions, ideas, or things to keep a surprise."></textarea>
+          <input class="trap" id="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        </div>
+
+        <button type="submit" class="btn btn-lg btn-block btn-zazzle" id="wfBtn">Send my website idea</button>
+        <div id="wfMsg" class="alert alert-err hidden" role="status"></div>
+        <p class="hint center">I'll only use this to talk with you about your website. It's never sold or shared. <a href="privacy.html">Privacy</a></p>
+      </form>
+
+      <div id="wfDone" class="form-card wf-done hidden">
+        <div class="big">🎉</div>
+        <h2>Thank you! I got your idea.</h2>
+        <p class="lead">I'll reach out soon to talk it through. Check your email for a confirmation.</p>
+        <a class="btn btn-outline" href="index.html">Back to Gift Reminders</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="assets/app.js?v=20261207c"></script>
+<script>
+  /* ============================================================
+     WEBSITE REQUEST FORM
+     Paste the web app URL from the separate "Website Requests"
+     Apps Script project between the quotes below.
+     Until it's filled in, the form opens an email with the answers instead.
+     ============================================================ */
+  const WR_URL = '';
+  const WR_EMAIL = 'stradman100@gmail.com';
+
+  const $ = function (id) { return document.getElementById(id); };
+  const IDEAS = [['📖','Family recipe book'],['🌳','Family history and tree'],['👶',"Baby's first year"],['🕯️','In loving memory'],['🎨',"Kids' art gallery"],['💍','Our love story'],['🏕️','Family reunion hub'],['🎙️',"Grandpa's stories"],['🏒',"Kid's sports page"],['🎓','Graduation tribute'],['✈️','Family trip journal'],['🎄','Holiday letter website'],['✨','Something else']];
+  const FEATURES = ['Photo gallery','Family stories','Recipes','Videos or voice recordings','Family tree','Calendar or event dates','Guestbook for messages','Its own web address (.com)'];
+
+  $('ideas').innerHTML = IDEAS.map(function (x) {
+    return '<label><input type="radio" name="idea" value="' + grEsc(x[1]) + '"> <span>' + x[0] + ' ' + grEsc(x[1]) + '</span></label>';
+  }).join('');
+  $('features').innerHTML = FEATURES.map(function (f) {
+    return '<label><input type="checkbox" name="feature" value="' + grEsc(f) + '"> ' + grEsc(f) + '</label>';
+  }).join('');
+  function markIdeas() { document.querySelectorAll('#ideas label').forEach(function (l) { l.classList.toggle('on', l.querySelector('input').checked); }); }
+  $('ideas').addEventListener('change', markIdeas);
+
+  // Coming from an idea card on the home page? Pre-select it.
+  const pre = new URLSearchParams(location.search).get('idea');
+  if (pre) {
+    const r = document.querySelector('#ideas input[value="' + pre.replace(/"/g, '') + '"]');
+    if (r) { r.checked = true; markIdeas(); }
+  }
+
+  function collect() {
+    const idea = document.querySelector('#ideas input:checked');
+    return {
+      action: 'websiteRequest',
+      idea: idea ? idea.value : '',
+      describe: $('describe').value.trim(),
+      features: Array.from(document.querySelectorAll('#features input:checked')).map(function (c) { return c.value; }),
+      ready: $('ready').value, updater: $('updater').value,
+      giftFor: $('giftFor').value.trim(), relationship: $('relationship').value, occasion: $('occasion').value,
+      needBy: $('needBy').value, budget: $('budget').value, domain: $('domain').value.trim(),
+      name: $('name').value.trim(), email: $('email').value.trim(), phone: $('phone').value.trim(),
+      contactBy: $('contactBy').value, bestTime: $('bestTime').value, heard: $('heard').value,
+      extra: $('extra').value.trim(), website: $('website').value
+    };
+  }
+
+  function fail(msg, focusId) {
+    $('wfMsg').textContent = msg; $('wfMsg').classList.remove('hidden');
+    if (focusId) $(focusId).focus();
+  }
+
+  $('wfForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    $('wfMsg').classList.add('hidden');
+    const d = collect();
+    if (!d.describe && !d.idea) return fail('Please pick an idea or describe the website you have in mind.', 'describe');
+    if (!d.name) return fail('Please enter your name.', 'name');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return fail('Please enter a valid email so I can reach you.', 'email');
+
+    // Not connected yet: open an email with all the answers filled in.
+    if (WR_URL.indexOf('script.google.com') === -1) {
+      const lines = ['Website idea: ' + d.idea, 'Describe: ' + d.describe, 'Features: ' + d.features.join(', '), 'Photos ready: ' + d.ready,
+        'Who updates: ' + d.updater, 'Gift for: ' + d.giftFor + ' (' + d.relationship + ')', 'Occasion: ' + d.occasion, 'Needed by: ' + d.needBy,
+        'Budget: ' + d.budget, 'Web address: ' + d.domain, '', 'Name: ' + d.name, 'Email: ' + d.email, 'Phone: ' + d.phone,
+        'Best way: ' + d.contactBy + ', ' + d.bestTime, 'Heard about it: ' + d.heard, 'Anything else: ' + d.extra];
+      location.href = 'mailto:' + WR_EMAIL + '?subject=' + encodeURIComponent('Website gift idea from ' + d.name) + '&body=' + encodeURIComponent(lines.join('\n'));
+      return;
+    }
+
+    const btn = $('wfBtn');
+    btn.disabled = true; btn.textContent = 'Sending...';
+    try {
+      const res = await fetch(WR_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) });
+      const out = await res.json();
+      if (!out.ok) throw new Error(out.error || 'Something went wrong. Please try again.');
+      $('wfForm').classList.add('hidden');
+      $('wfDone').classList.remove('hidden');
+      $('wfDone').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      try { if (window.gtag) gtag('event', 'website_request'); } catch (x) { /* ignore */ }
+    } catch (err) {
+      fail(err.message + ' You can also email ' + WR_EMAIL + '.');
+    } finally {
+      btn.disabled = false; btn.textContent = 'Send my website idea';
+    }
+  });
+</script>
+</body>
+</html>
