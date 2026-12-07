@@ -166,11 +166,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>
   /* ============================================================
      WEBSITE REQUEST FORM
-     Paste the web app URL from the separate "Website Requests"
-     Apps Script project between the quotes below.
-     Until it's filled in, the form opens an email with the answers instead.
+     Sends answers to the Gift Reminders Apps Script (action: websiteRequest),
+     which saves them to the Website Requests tab and emails Bruce.
+     If that ever fails, it opens an email with the answers instead.
      ============================================================ */
-  const WR_URL = '';
   const WR_EMAIL = 'stradman100@gmail.com';
 
   const $ = function (id) { return document.getElementById(id); };
@@ -222,21 +221,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     if (!d.name) return fail('Please enter your name.', 'name');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return fail('Please enter a valid email so I can reach you.', 'email');
 
-    // Not connected yet: open an email with all the answers filled in.
-    if (WR_URL.indexOf('script.google.com') === -1) {
+    // Backup plan: open an email with all the answers filled in.
+    function emailInstead() {
       const lines = ['Website idea: ' + d.idea, 'Describe: ' + d.describe, 'Features: ' + d.features.join(', '), 'Photos ready: ' + d.ready,
         'Who updates: ' + d.updater, 'Gift for: ' + d.giftFor + ' (' + d.relationship + ')', 'Occasion: ' + d.occasion, 'Needed by: ' + d.needBy,
         'Budget: ' + d.budget, 'Web address: ' + d.domain, '', 'Name: ' + d.name, 'Email: ' + d.email, 'Phone: ' + d.phone,
         'Best way: ' + d.contactBy + ', ' + d.bestTime, 'Heard about it: ' + d.heard, 'Anything else: ' + d.extra];
       location.href = 'mailto:' + WR_EMAIL + '?subject=' + encodeURIComponent('Website gift idea from ' + d.name) + '&body=' + encodeURIComponent(lines.join('\n'));
-      return;
     }
 
     const btn = $('wfBtn');
     btn.disabled = true; btn.textContent = 'Sending...';
     try {
-      const res = await fetch(WR_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) });
-      const out = await res.json();
+      let out;
+      try {
+        const res = await fetch(GR.WEB_APP_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) });
+        out = await res.json();
+      } catch (netErr) { out = { ok: false, error: 'Unknown action' }; }
+      if (!out.ok && /unknown action/i.test(out.error || '')) { emailInstead(); return; }
       if (!out.ok) throw new Error(out.error || 'Something went wrong. Please try again.');
       $('wfForm').classList.add('hidden');
       $('wfDone').classList.remove('hidden');
