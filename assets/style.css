@@ -773,3 +773,30 @@ h1, h2, .step-title { font-family: Georgia, "Iowan Old Style", "Palatino Linotyp
   .sponsor-top .sponsor-text b { font-size: 19px; }
   .sponsor-top .sponsor-cta { width: 100%; text-align: center; margin-top: 4px; }
 }
+
+/* ---------- Reading Connections banner (home page) ---------- */
+.rc-banner { position: relative; display: flex; align-items: center; gap: 18px; margin: 18px 0; padding: 32px 26px 22px; border-radius: 20px; text-decoration: none; color: #fff; overflow: hidden;
+  background: linear-gradient(115deg, #f97316 0%, #ec4899 50%, #8b5cf6 100%); box-shadow: 0 12px 32px rgba(236, 72, 153, .35); transition: transform .15s, box-shadow .15s; }
+.rc-banner::before { content: ""; position: absolute; inset: 0; background: radial-gradient(380px 160px at 12% 0%, rgba(255, 255, 255, .35), transparent 70%), radial-gradient(300px 140px at 95% 100%, rgba(253, 224, 71, .35), transparent 70%); pointer-events: none; }
+.rc-banner::after { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .28), transparent); transform: skewX(-20deg); pointer-events: none; }
+.rc-banner:hover { transform: translateY(-3px); box-shadow: 0 18px 44px rgba(236, 72, 153, .45); }
+.rc-tag { position: absolute; top: 10px; right: 12px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: rgba(0, 0, 0, .2); padding: 3px 9px; border-radius: 999px; z-index: 1; }
+.rc-icon { position: relative; z-index: 1; flex: 0 0 68px; height: 68px; border-radius: 18px; background: #fff; display: grid; place-items: center; font-size: 38px; box-shadow: 0 4px 14px rgba(0, 0, 0, .18); }
+.rc-text { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.rc-text b { font-size: 23px; line-height: 1.2; letter-spacing: -.01em; text-shadow: 0 1px 2px rgba(0, 0, 0, .15); }
+.rc-text span { font-size: 16px; color: #fff7ed; }
+.rc-cta { position: relative; z-index: 1; flex: 0 0 auto; background: #fde047; color: #7c2d12; font-size: 17px; font-weight: 800; padding: 13px 22px; border-radius: 12px; box-shadow: 0 4px 0 #ca8a04; white-space: nowrap; }
+.rc-banner:hover .rc-cta { background: #facc15; }
+@media (prefers-reduced-motion: no-preference) {
+  .rc-banner::after { animation: sponsor-shine 4.5s ease-in-out .5s infinite; }
+  .rc-cta { animation: sponsor-pulse 2.4s ease-in-out infinite; }
+  .rc-icon { animation: rc-bob 3s ease-in-out infinite; }
+}
+@keyframes rc-bob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-4px) rotate(-4deg); } }
+@media (max-width: 600px) {
+  .rc-banner { flex-wrap: wrap; padding: 34px 18px 18px; gap: 14px; }
+  .rc-icon { flex-basis: 56px; height: 56px; font-size: 30px; }
+  .rc-text { flex-basis: calc(100% - 70px); }
+  .rc-text b { font-size: 20px; }
+  .rc-cta { width: 100%; text-align: center; }
+}
