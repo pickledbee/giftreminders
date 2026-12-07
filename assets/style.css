@@ -737,3 +737,14 @@ h1, h2, .step-title { font-family: Georgia, "Iowan Old Style", "Palatino Linotyp
 .guide-share { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 10px; margin: 24px 0 0; }
 .guide-share > span { font-weight: 700; margin-right: 4px; }
 .guide-share .btn { width: auto; flex: 0 0 auto; }
+
+/* ---------- Sponsor banner ---------- */
+.sponsor-banner { position: relative; display: flex; align-items: center; gap: 16px; margin: 28px 0 0; padding: 20px 22px; border-radius: 18px; text-decoration: none; color: var(--ink); background: linear-gradient(135deg, #ecfdf5, #f0fdf4 55%, #fefce8); border: 1px solid #bbf7d0; box-shadow: var(--shadow); transition: transform .15s, box-shadow .15s; }
+.sponsor-banner:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.sponsor-tag { position: absolute; top: 8px; right: 12px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #6b7280; }
+.sponsor-icon { flex: 0 0 52px; height: 52px; border-radius: 14px; background: #fff; display: grid; place-items: center; font-size: 28px; }
+.sponsor-text { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.sponsor-text b { font-size: 17px; }
+.sponsor-text span { color: var(--ink-2); font-size: 15px; }
+.sponsor-cta { flex: 0 0 auto; background: #15803d; color: #fff; font-weight: 700; padding: 10px 16px; border-radius: 10px; white-space: nowrap; }
+@media (max-width: 600px) { .sponsor-banner { flex-wrap: wrap; padding-top: 28px; } .sponsor-cta { width: 100%; text-align: center; } }
