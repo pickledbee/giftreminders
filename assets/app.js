@@ -7,6 +7,8 @@ const GR = {
   WEB_APP_URL: 'https://script.google.com/macros/s/AKfycbzvM_OAK02LXEfuZNRMttbZQllP2ZE7JkrMamdJrTHSseKVA_DFwKEyZGqMwgFQgIFNXw/exec',
   // Your Amazon Associates tracking ID
   AMAZON_TAG: 'bumblepickleb-20',
+  // Your Zazzle Ambassador ID (personalized gifts)
+  ZAZZLE_ID: '238151359965367235',
   SITE_NAME: 'Gift Reminders',
   COMPANY: 'Gift Reminders',
   MONTHS: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
@@ -81,7 +83,7 @@ const LOGO_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-widt
         '</div>' +
         '<div class="footer-bottom">' +
           '<span>&copy; ' + new Date().getFullYear() + ' ' + GR.COMPANY + '. All rights reserved.</span>' +
-          '<span>As an Amazon Associate we earn from qualifying purchases.</span>' +
+          '<span>As an Amazon Associate we earn from qualifying purchases. We also earn a commission on Zazzle purchases.</span>' +
           '<span>Product and brand names belong to their owners and don\'t imply endorsement.</span>' +
         '</div>' +
       '</div>';
@@ -142,6 +144,18 @@ function grEsc(t) {
 function grAmazon(query) {
   return 'https://www.amazon.com/s?k=' + encodeURIComponent(query) + '&tag=' + GR.AMAZON_TAG;
 }
+
+// Zazzle search link with your Ambassador ID (rf=) so personalized-gift sales are credited to you.
+function grZazzle(query) {
+  return 'https://www.zazzle.com/s/' + encodeURIComponent(String(query).trim()).replace(/%20/g, '+') + '?rf=' + GR.ZAZZLE_ID;
+}
+
+// The right store link for a gift idea: Zazzle ideas go to Zazzle, everything else to Amazon.
+function grStore(g, search) {
+  if (g && g.store === 'zazzle') return { href: grZazzle(search || g.q), label: 'Personalize it on Zazzle', store: 'zazzle' };
+  return { href: grAmazon(search || (g && g.q) || ''), label: 'See options on Amazon', store: 'amazon' };
+}
+
 
 function grQuery(obj) {
   return Object.keys(obj).filter(function (k) { return obj[k] !== '' && obj[k] !== null && obj[k] !== undefined; })

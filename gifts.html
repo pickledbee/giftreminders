@@ -35,7 +35,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:site_name" content="Gift Reminders">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
-<link rel="stylesheet" href="assets/style.css?v=20261206d">
+<link rel="stylesheet" href="assets/style.css?v=20261207a">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -43,7 +43,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-<div class="disclosure-bar">As an Amazon Associate we earn from qualifying purchases. It never costs you extra.</div>
+<div class="disclosure-bar">As an Amazon Associate we earn from qualifying purchases. We also earn from Zazzle purchases. It never costs you extra.</div>
 <header id="site-header"></header>
 <div id="season-bar"></div>
 
@@ -135,8 +135,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 <footer id="site-footer"></footer>
 
-<script src="assets/app.js?v=20261206d"></script>
-<script src="assets/gifts-data.js?v=20261206d"></script>
+<script src="assets/app.js?v=20261207a"></script>
+<script src="assets/gifts-data.js?v=20261207a"></script>
 <script src="assets/angles.js"></script>
 <script>
   const $ = function (id) { return document.getElementById(id); };
@@ -278,7 +278,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       const g = x.g;
       let search = g.q;
       // Make the search specific, e.g. "playstation 5" + "gaming accessories".
-      f.terms.forEach(function (t) {
+      if (g.store !== 'zazzle') f.terms.forEach(function (t) {
         const hit = g.words.filter(function (w) { return t.indexOf(w) > -1 && t.length > w.length; })[0];
         const low = search.toLowerCase();
         if (hit && low.indexOf(t) === -1 && low.indexOf(hit) === -1) search = t + ' ' + search;
@@ -291,7 +291,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         '<div class="gift-tags">' + g.budget.map(function (b) { return '<span class="pill">' + grEsc(b) + '</span>'; }).join('') +
           (f.holiday && g.hol && g.hol.indexOf(f.holiday) > -1 ? '<span class="pill pill-orange">' + hol.icon + ' ' + grEsc(hol.name) + '</span>' : '') + '</div>' +
         '<p>' + grEsc(g.desc) + '</p>' +
-        '<a class="btn btn-block" href="' + grAmazon(search) + '" target="_blank" rel="nofollow sponsored noopener">See options on Amazon</a>' +
+        '<a class="btn btn-block' + (g.store === 'zazzle' ? ' btn-zazzle' : '') + '" href="' + grStore(g, search).href + '" target="_blank" rel="nofollow sponsored noopener">' + grStore(g, search).label + '</a>' +
         '<button class="btn btn-ghost btn-sm btn-block add-wish" type="button" data-wish="' + grEsc(g.title) + '" style="margin-top:6px">☆ Save to my wish list</button>' +
       '</article>';
     }).join('') : '<div class="card center" style="grid-column:1/-1"><p class="lead">No exact matches.</p><p class="muted">Try clearing a filter or search below.</p></div>';
@@ -300,8 +300,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     let sq = firstInterest ? firstInterest + ' gifts' : (hol ? hol.name + ' gifts' : 'gift ideas');
     if (f.age !== null && f.age < 18) sq += ' for ' + f.age + ' year old';
     else if (f.rel && f.rel !== 'Child') sq += ' for ' + relWord(f.rel).replace('your ', '');
-    $('moreBox').innerHTML = '<h3>Want even more choices?</h3><p class="muted">See everything Amazon has for this search.</p>' +
+    const zq = (firstInterest ? firstInterest : (f.rel ? relWord(f.rel).replace('your ', '') : 'gift')) + ' personalized gifts';
+    $('moreBox').innerHTML = '<h3>Want even more choices?</h3><p class="muted">See everything Amazon has, or make it one-of-a-kind with their name or photo on Zazzle.</p>' +
+      '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">' +
       '<a class="btn btn-outline" href="' + grAmazon(sq) + '" target="_blank" rel="nofollow sponsored noopener">Search Amazon for "' + grEsc(sq) + '"</a>' +
+      '<a class="btn btn-zazzle" href="' + grZazzle(zq) + '" target="_blank" rel="nofollow sponsored noopener">Personalized gifts on Zazzle</a>' +
+      '</div>' +
       (typeof FREE_IDEAS !== 'undefined' ? '<div class="free-ideas" style="text-align:left;margin-top:22px"><h4>💌 Thoughtful ideas that cost nothing</h4><p class="small muted" style="margin:0 0 8px">The best gift is often you. Pair any of these with a present, or give them on their own.</p><div class="free-grid">' +
         FREE_IDEAS.map(function (x) { return '<div class="free-card"><span>' + x.icon + '</span><b>' + x.title + '</b><small>' + x.desc + '</small></div>'; }).join('') + '</div></div>' : '');
 

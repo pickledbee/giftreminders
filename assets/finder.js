@@ -109,7 +109,7 @@
       return '<div class="f-item"><div class="gift-emoji" aria-hidden="true">' + x.g.icon + '</div><div>' +
         '<h4>' + grEsc(x.g.title) + '</h4>' +
         '<p class="f-why">' + grEsc(x.g.desc) + (x.why.length ? ' <span>Why: ' + x.why.slice(0, 3).join(', ') + '.</span>' : '') + '</p>' +
-        '<a class="btn btn-outline" href="' + grAmazon(search) + '" target="_blank" rel="nofollow sponsored noopener" data-idea="' + grEsc(x.g.title) + '">See options on Amazon</a>' +
+        '<a class="btn btn-outline" href="' + grStore(x.g, search).href + '" target="_blank" rel="nofollow sponsored noopener" data-idea="' + grEsc(x.g.title) + '">' + grStore(x.g, search).label + '</a>' +
       '</div></div>';
     }).join('') : '<p class="muted">No close matches yet. Try another interest, or <a href="' + grAmazon((love || 'gift') + ' gifts') + '" target="_blank" rel="nofollow sponsored noopener">search Amazon for "' + grEsc(love || 'gift') + ' gifts"</a>.</p>';
     $('fMore').href = 'gifts.html?' + grQuery({ rel: f.who, age: f.age, interest: $('fLove').value.trim(), budget: f.budget });
