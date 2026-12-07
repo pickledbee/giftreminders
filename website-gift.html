@@ -238,7 +238,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         const res = await fetch(GR.WEB_APP_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) });
         out = await res.json();
       } catch (netErr) { out = { ok: false, error: 'Unknown action' }; }
-      if (!out.ok && /unknown action/i.test(out.error || '')) { emailInstead(); return; }
+      if (!out.ok && /unknown action/i.test(out.error || '')) throw new Error("Sorry, that didn't go through. Please try again in a few minutes.");
       if (!out.ok) throw new Error(out.error || 'Something went wrong. Please try again.');
       $('wfForm').classList.add('hidden');
       $('wfDone').classList.remove('hidden');
