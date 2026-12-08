@@ -128,11 +128,43 @@ function grCount(ev) {
   let ev = map[page];
   if (!ev && (page === 'guides' || /gifts-for|gifts-under|anniversary-gifts|gift-ideas|basket-ideas|amazon-finds/.test(page))) ev = 'visit_guides';
   if (ev) grCount(ev);
+  // Extra anonymous counts for the Stats page: which page, where the visit came from,
+  // what kind of device, and first visit or returning. Short labels only, never names.
+  const slug = page.toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 60) || 'index';
+  grCount('page:' + slug);
+  try {
+    if (!sessionStorage.getItem('gr_visit')) {
+      sessionStorage.setItem('gr_visit', '1');
+      grCount('src:' + visitSource());
+      const w = Math.min(screen.width || innerWidth, innerWidth);
+      grCount('dev:' + (w < 600 ? 'mobile' : w < 1024 && matchMedia('(pointer: coarse)').matches ? 'tablet' : 'desktop'));
+      grCount('visitor:' + (localStorage.getItem('gr_seen') ? 'return' : 'new'));
+      localStorage.setItem('gr_seen', '1');
+    }
+  } catch (e) { /* storage blocked: skip the extras */ }
   document.addEventListener('click', function (e) {
     const a = e.target.closest && e.target.closest('a[href*="amazon.com"]');
-    if (a) grCount('gift_click');
+    if (a) { grCount('gift_click'); grCount('amz:' + slug); }
   }, true);
 })();
+
+// Where this visit came from, as one short word.
+function visitSource() {
+  const q = new URLSearchParams(location.search);
+  const med = (q.get('utm_medium') || '').toLowerCase();
+  const src = (q.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 30);
+  if (med === 'email' || src === 'reminder' || src === 'holiday') return 'email';
+  let host = '';
+  try { host = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : ''; } catch (e) { host = ''; }
+  const known = [[/google\./, 'google'], [/bing\./, 'bing'], [/duckduckgo\./, 'duckduckgo'], [/yahoo\./, 'yahoo'],
+    [/facebook\.|fb\.|messenger\./, 'facebook'], [/pinterest\.|pin\.it/, 'pinterest'], [/instagram\./, 'instagram'],
+    [/(^|\.)t\.co$|twitter\.|(^|\.)x\.com$/, 'x'], [/reddit\./, 'reddit'], [/youtube\.|youtu\.be/, 'youtube'],
+    [/mail\.|outlook\./, 'email']];
+  for (let i = 0; i < known.length; i++) if (known[i][0].test(host)) return known[i][1];
+  if (src && /^(facebook|fb|pinterest|instagram|google|bing|reddit|youtube|x|twitter|email|tiktok)$/.test(src)) return src === 'fb' ? 'facebook' : src === 'twitter' ? 'x' : src;
+  if (host && host !== location.hostname) return 'other-site';
+  return 'direct';
+}
 
 /* ---------- Small helpers ---------- */
 function grEsc(t) {
