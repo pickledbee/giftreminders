@@ -74,7 +74,15 @@ const GIFTS = [
   { icon: '🌹', title: 'Valentine gift for her', desc: 'Flowers that last, chocolates or a keepsake.', q: 'valentines day gifts for her', ages: [16, 110], rel: ['Spouse/Partner'], words: ['romantic', 'flowers', 'valentine'], budget: ['$25-$50', '$50-$100'], hol: ['valentines'] },
   { icon: '🍎', title: 'Teacher thank-you', desc: 'A nice mug, tumbler or desk plant.', q: 'teacher appreciation gifts', ages: [20, 99], rel: ['Teacher'], words: ['teacher', 'school', 'coffee'], budget: ['Under $25'], hol: ['christmas'] },
   { icon: '💼', title: 'Desk upgrade', desc: 'Desk organizer, phone stand or a good pen.', q: 'office desk gifts', ages: [18, 99], rel: ['Coworker', 'Friend', 'Dad', 'Spouse/Partner'], words: ['office', 'work', 'tech', 'desk'], budget: ['Under $25', '$25-$50'] },
-  { icon: '🎁', title: 'Amazon gift card', desc: 'Always fits, arrives instantly by email.', q: 'amazon gift card', ages: [10, 110], rel: [], words: ['gift card', 'anything', 'last minute'], budget: ['Under $25', '$25-$50', '$50-$100', '$100+'] }
+  { icon: '🎁', title: 'Amazon gift card', desc: 'Always fits, arrives instantly by email.', q: 'amazon gift card', ages: [10, 110], rel: [], words: ['gift card', 'anything', 'last minute'], budget: ['Under $25', '$25-$50', '$50-$100', '$100+'] },
+  // Pets: matched when the person is saved as a pet (relationship Other, interests like Dog, Cat or Pets)
+  { icon: '🦴', title: 'Tough chew toy for the dog', desc: 'A durable toy sized for their mouth. Pick one bigger than they can swallow.', q: 'durable dog chew toy', ages: [0, 25], rel: ['Other'], words: ['dog', 'dogs', 'puppy', 'pets', 'pet', 'gotcha day'], budget: ['Under $25'] },
+  { icon: '🎂', title: 'Dog birthday cake mix', desc: 'A dog-safe cake you bake at home. Check the label, and skip anything with xylitol.', q: 'dog birthday cake mix', ages: [0, 25], rel: ['Other'], words: ['dog', 'dogs', 'puppy', 'pets', 'pet', 'birthday'], budget: ['Under $25'] },
+  { icon: '🧩', title: 'Dog puzzle feeder', desc: 'Makes them sniff and work for treats. Great for smart or bored dogs.', q: 'dog puzzle toy treat', ages: [0, 25], rel: ['Other'], words: ['dog', 'dogs', 'puppy', 'pets', 'pet'], budget: ['Under $25', '$25-$50'] },
+  { icon: '🧣', title: 'Birthday bandana', desc: 'A soft bandana for the party photos.', q: 'dog birthday bandana', ages: [0, 25], rel: ['Other'], words: ['dog', 'dogs', 'puppy', 'cat', 'cats', 'pets', 'pet', 'birthday', 'gotcha day'], budget: ['Under $25'] },
+  { icon: '🪶', title: 'Feather wand cat toy', desc: 'Most cats love to chase it. Put it away after play so strings are not swallowed.', q: 'cat wand toy feather', ages: [0, 25], rel: ['Other'], words: ['cat', 'cats', 'kitten', 'pets', 'pet', 'gotcha day'], budget: ['Under $25'] },
+  { icon: '🪟', title: 'Cat window perch', desc: 'A sunny seat to watch birds. Check the weight limit before you buy.', q: 'cat window perch', ages: [0, 25], rel: ['Other'], words: ['cat', 'cats', 'kitten', 'pets', 'pet'], budget: ['$25-$50'] },
+  { icon: '🌿', title: 'Catnip or silvervine toys', desc: 'Not every cat reacts to catnip. Silvervine works for many cats that ignore it.', q: 'silvervine catnip toys', ages: [0, 25], rel: ['Other'], words: ['cat', 'cats', 'kitten', 'pets', 'pet', 'birthday'], budget: ['Under $25'] },
 ];
 
 const HOLIDAY_INFO = {

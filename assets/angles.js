@@ -106,7 +106,7 @@ const ANGLES = {
 };
 
 // Returns specific ideas for what they typed, matched to age. Empty if we don't know the interest.
-function grAngles(text, age, budget) {
+function grAngles(text, age, budget, rel) {
   const t = (text || '').toLowerCase().trim();
   if (!t) return [];
   let found = null;
@@ -115,6 +115,19 @@ function grAngles(text, age, budget) {
     return false;
   });
   if (!found) return [];
+  // A pet saved as "Other" who loves dogs or cats is the pet itself: show pet gifts, not kid gifts.
+  if (rel === 'Other' && found === ANGLES.animals) {
+    const cat = /cat|kitten/.test(t);
+    return (cat ? [
+      { icon: '🧶', title: 'Cat toy variety pack', desc: 'Balls, mice and crinkle toys to find their favorite.', search: 'cat toy variety pack' },
+      { icon: '🕳️', title: 'Crinkle cat tunnel', desc: 'A hiding place and a racetrack in one.', search: 'cat tunnel crinkle' },
+      { icon: '🐟', title: 'Cat treat sampler', desc: 'A few flavors for a birthday treat.', search: 'cat treats variety pack' }
+    ] : [
+      { icon: '🎁', title: 'Dog birthday toy bundle', desc: 'A few new toys to open on their day.', search: 'dog birthday toy gift set' },
+      { icon: '👅', title: 'Lick mat for treats', desc: 'Spread on something dog-safe. Calming and slow.', search: 'dog lick mat' },
+      { icon: '🍪', title: 'Dog treat sampler', desc: 'A special treat they only get on big days.', search: 'dog treats variety pack' }
+    ]);
+  }
   const group = age === null || age === undefined || age === '' ? 'any' : (age < 13 ? 'kid' : age < 18 ? 'teen' : age >= 65 ? 'senior' : 'adult');
   const fits = function (w) {
     if (w === 'any' || group === 'any') return true;
@@ -155,7 +168,7 @@ function grIdeasFor(p, n) {
   const interest = String(p.interests || '').split(',')[0].trim();
   const out = [], seen = {};
   function add(x) { const k = x.title.toLowerCase(); if (!seen[k] && out.length < n) { seen[k] = 1; out.push(x); } }
-  (typeof grAngles === 'function' ? grAngles(interest, age, p.budget) : []).forEach(add);
+  (typeof grAngles === 'function' ? grAngles(interest, age, p.budget, p.relationship) : []).forEach(add);
   if (typeof GIFTS !== 'undefined') {
     const forAge = age !== null && age < 18 ? ' for ' + age + ' year old' : '';
     GIFTS.map(function (g) {

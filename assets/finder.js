@@ -85,7 +85,7 @@
     $('fHead').textContent = head;
     const age = f.age === '' ? null : Number(f.age);
     // Specific, age-aware angles for what they love (e.g. gardening for a grandparent)
-    const angles = grAngles(love, age, f.budget).map(function (a) {
+    const angles = grAngles(love, age, f.budget, f.who).map(function (a) {
       return { g: { icon: a.icon, title: a.title, desc: a.desc, q: a.search, ages: [0, 120] }, why: [], hit: true, search: true };
     });
     if (angles.length) {

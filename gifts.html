@@ -146,6 +146,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   const wish = (q.get('wish') || '').split('|').map(function (t) { return t.trim(); }).filter(Boolean);
 
   fRel.insertAdjacentHTML('beforeend', grOptions(GR.RELATIONSHIPS.filter(function (r) { return r !== 'Other'; })));
+  fRel.insertAdjacentHTML('beforeend', '<option value="Other">A pet or someone else</option>');
   fBudget.insertAdjacentHTML('beforeend', grOptions(GR.BUDGETS));
   fHoliday.insertAdjacentHTML('beforeend', Object.keys(HOLIDAY_INFO).map(function (k) { return '<option value="' + k + '">' + HOLIDAY_INFO[k].name + '</option>'; }).join(''));
 
@@ -194,7 +195,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   // Cards built from exactly what they typed, so a search is never off-topic.
   function exactCards(text, f) {
-    const known = typeof grAngles === 'function' ? grAngles(text, f.age, f.budget) : [];
+    const known = typeof grAngles === 'function' ? grAngles(text, f.age, f.budget, f.rel) : [];
     if (known.length) return known;
     // Specific angles on what they typed, so it never just repeats their word back.
     const T = text.charAt(0).toUpperCase() + text.slice(1);
@@ -214,7 +215,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
   function relWord(rel) {
-    return ({ 'Spouse/Partner': 'your partner', 'Child': 'kids', 'Grandparent': 'grandparents', 'Grandchild': 'grandkids', 'Niece/Nephew': 'nieces and nephews', 'Teacher': 'teachers', 'Coworker': 'coworkers', 'Friend': 'friends', 'Sibling': 'siblings' })[rel] || (rel ? rel : '');
+    return ({ 'Spouse/Partner': 'your partner', 'Child': 'kids', 'Grandparent': 'grandparents', 'Grandchild': 'grandkids', 'Niece/Nephew': 'nieces and nephews', 'Teacher': 'teachers', 'Coworker': 'coworkers', 'Friend': 'friends', 'Sibling': 'siblings', 'Other': 'someone special' })[rel] || (rel ? rel : '');
   }
 
   function render() {
