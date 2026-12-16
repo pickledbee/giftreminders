@@ -53,9 +53,21 @@ const LOGO_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-widt
   }
 
   // Kate Stenson Music banner, right under the header on every public page (not the private My Reminders page).
+  // Same size and style as the Reading Connections banner, in Kate's purple colors.
   if (header && page !== 'manage.html') {
-    header.insertAdjacentHTML('afterend', '<div class="promo-banner" style="display:flex;justify-content:center;padding:12px 16px 4px">' +
-      '<a href="https://katestensonmusic.com/" target="_blank" rel="noopener noreferrer sponsored" style="display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;max-width:468px;min-height:58px;box-sizing:border-box;padding:8px 14px;border-radius:12px;background:linear-gradient(90deg,#6D28D9 0%,#9333EA 50%,#EC4899 100%);text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,sans-serif;box-shadow:0 4px 12px rgba(109,40,217,0.25);"><span style="display:flex;align-items:center;gap:10px;min-width:0;"><span style="width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.35);display:flex;align-items:center;justify-content:center;color:#FDE047;flex-shrink:0;"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></span><span style="min-width:0;display:block;"><span style="display:block;font-size:14.5px;font-weight:700;color:#ffffff;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Hire a Live Violinist &amp; Singer</span><span style="display:block;font-size:11px;font-weight:500;color:rgba(255,255,255,0.95);line-height:1.25;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Kate Stenson Music &bull; Weddings &amp; Parties (NE WI)</span></span></span><span style="flex-shrink:0;padding:6px 12px;border-radius:999px;background:#FDE047;color:#1E1B4B;font-size:11px;font-weight:800;white-space:nowrap;">Visit Website &rarr;</span></a>' + '</div>');
+    header.insertAdjacentHTML('afterend',
+      '<div class="container">' +
+        '<a class="rc-banner kate-banner" href="https://katestensonmusic.com/" target="_blank" rel="noopener noreferrer sponsored">' +
+          '<span class="rc-icon kate-icon" aria-hidden="true"><svg width="60%" height="60%" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></span>' +
+          '<span class="rc-text">' +
+            '<span class="rc-tag">Live music</span>' +
+            '<b>Hire a Live Violinist &amp; Singer</b>' +
+            '<span class="rc-long">Kate Stenson Music &bull; Weddings, parties and events in Northeast Wisconsin</span>' +
+            '<span class="rc-short">Weddings &amp; parties in NE Wisconsin</span>' +
+          '</span>' +
+          '<span class="rc-cta kate-cta">Visit website &rarr;</span>' +
+        '</a>' +
+      '</div>');
   }
 
   const footer = document.getElementById('site-footer');
