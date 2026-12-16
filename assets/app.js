@@ -58,7 +58,7 @@ const LOGO_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-widt
     header.insertAdjacentHTML('afterend',
       '<div class="container">' +
         '<a class="rc-banner kate-banner" href="https://katestensonmusic.com/" target="_blank" rel="noopener noreferrer sponsored">' +
-          '<span class="rc-icon kate-icon" aria-hidden="true"><svg width="60%" height="60%" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></span>' +
+          '<span class="rc-icon kate-icon"><img src="assets/img/kate-violin.webp" alt="Violin" width="52" height="52"></span>' +
           '<span class="rc-text">' +
             '<span class="rc-tag">Live music</span>' +
             '<b>Hire a Live Violinist &amp; Singer</b>' +
